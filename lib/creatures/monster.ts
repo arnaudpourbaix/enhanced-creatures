@@ -186,4 +186,6 @@ export enum MonsterEnum {
   IceTroll = 184,
   SpectralHarpist = 185,
   ShadowMastiff = 186,
+  FrostSalamander = 187,
+  Osyluth = 188,
 }

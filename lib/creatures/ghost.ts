@@ -169,6 +169,8 @@ export function ghost(entry: CreatureEntry<Creature>): Creature {
           "helm15",
           "B1-10",
           "B1-8",
+          "HELMNOAN",
+          "SW1H55",
         ],
       },
       script: {
@@ -191,7 +193,10 @@ export function ghost(entry: CreatureEntry<Creature>): Creature {
   ghost.setBehavior({
     abilities: { entries: [{ power: entry.spell(Ids.GhostFearAura) }] },
   });
-  ghost.setAdjustments([]);
+  ghost.setAdjustments([
+    // Alabaster Sands' drowned paladin, a quest giver: keeps its file's alignment
+    { files: ["L#ASGHO"], data: { alignment: "CHAOTIC_GOOD" } },
+  ]);
   return ghost;
 }
 

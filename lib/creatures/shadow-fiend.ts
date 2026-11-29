@@ -7,6 +7,7 @@ import responseFactory from "../src/factories/response.factory";
 import triggerFactory from "../src/factories/trigger.factory";
 import { ScriptTarget } from "../src/model/constants";
 import { Creature } from "../src/model/creature/creature";
+import type { CreatureDataItems } from "../src/model/creature/data";
 import type { CreatureEntry } from "../src/model/creature/entry";
 import { JEWEL_SLOTS } from "../src/model/creature/item";
 import { CreatureKin, kinOf } from "../src/model/creature/kin";
@@ -125,9 +126,11 @@ export function shadowFiend(entry: CreatureEntry<Creature>, shadeKin: ShadeKin):
   fiend.turnedAsUndead = true;
   fiend.turnAs = "special";
   fiend.setAdjustments([{ files: ["SDSHADFI"], data: { level1: 12 } }]);
-  shadowCreatureVariant(fiend);
+  const elite = eliteEquipment(fiend);
+  shadowCreatureVariant(fiend, elite);
   saarixalVariant(fiend, shadeKin);
   demishadowVariant(fiend, { magicJar: jar.file, leap: fiendLeap });
+  devilShadeVariant(fiend, elite);
   return fiend;
 }
 
@@ -202,13 +205,11 @@ const APPEAR_FROM_SHADOWS: PartialCustomCode = {
 };
 
 /**
- * Rasaad's quest boss, a game-only elite shadow fiend, never below its own files: 110 HP, AC -3,
- * THAC0 9, Strength 16, immune to acid and to weapons below +2. It keeps its own Demishadow
- * Monsters (OHRDEMI, summoning two OHRSHFIE). OHRSHAD2 is the neutral one met in dialog: its MINHP1
- * stays, as the story needs it alive. As a boss, one more attack than an ordinary fiend (4: three
- * claws and a bite), its claws draining a level as a wraith's do (its file's WRAITH1).
+ * What the game's elite fiends (Shadow Creature, Devil Shade) have over an ordinary one, from their
+ * files: claws draining a level as a wraith's do (WRAITH1), immunity to acid and to weapons below
+ * +2 (IMMUNE2).
  */
-function shadowCreatureVariant(fiend: Creature) {
+function eliteEquipment(fiend: Creature): CreatureDataItems {
   const touch = fiend.addSpell({
     name: "monster.shadowFiend.ability.touch.name",
     description: "monster.shadowFiend.ability.touch.description",
@@ -229,13 +230,30 @@ function shadowCreatureVariant(fiend: Creature) {
     equipped: false,
     castSpell: { spell: touch.file },
   });
-  const bossTrait = fiend.addItem({
+  const eliteTrait = fiend.addItem({
     stringRef: fiend.items.find((i) => i.trait)?.stringRef,
     immunities: ["acid", "plusOneWeapons"],
     effects: [],
     category: ItemCategoryEnum.Rings,
     icon: MonsterItemIconEnum.Traits,
   }).file;
+  return {
+    remove: ["immune2", "wraith1"],
+    equipped: [
+      { file: drainingClaws.file, slot: "WEAPON1" },
+      { file: eliteTrait, slot: JEWEL_SLOTS },
+    ],
+  };
+}
+
+/**
+ * Rasaad's quest boss, a game-only elite shadow fiend, never below its own files: 110 HP, AC -3,
+ * THAC0 9, Strength 16, immune to acid and to weapons below +2. It keeps its own Demishadow
+ * Monsters (OHRDEMI, summoning two OHRSHFIE). OHRSHAD2 is the neutral one met in dialog: its MINHP1
+ * stays, as the story needs it alive. As a boss, one more attack than an ordinary fiend (4: three
+ * claws and a bite), its claws draining a level as a wraith's do (its file's WRAITH1).
+ */
+function shadowCreatureVariant(fiend: Creature, elite: CreatureDataItems) {
   return fiend.variant("Shadow Creature", {
     data: {
       level1: 14, // 115 HP: its file's 110 at least
@@ -243,19 +261,34 @@ function shadowCreatureVariant(fiend: Creature) {
       apr: 3, // and the off-hand bite: its file's 4
       strength: 16,
       morale: 18,
-      items: {
-        remove: ["immune2", "wraith1"],
-        equipped: [
-          { file: drainingClaws.file, slot: "WEAPON1" },
-          { file: bossTrait, slot: JEWEL_SLOTS },
-        ],
-      },
+      items: elite,
       spells: {
         memorized: [{ file: SPELLS.Innate.ShadowCreatureDemiShadow.file, memorizedCount: 1 }],
       },
     },
     files: ["OHRSHAD1", "OHRSHAD2", "OHRSHAD3"],
     behavior: { customCodes: [APPEAR_FROM_SHADOWS] },
+  });
+}
+
+/**
+ * Devil Shade, a game-only elite shadow fiend (Watcher's Keep, Hexxat's quest, Sellswords), never
+ * below its files: 110 HP, AC -3, THAC0 5, 4 attacks, Strength 16. Their scripts' call for two
+ * shadow fiends at half HP isn't kept, nor their healing: no power of the fiend, and not a unique
+ * boss's.
+ */
+function devilShadeVariant(fiend: Creature, elite: CreatureDataItems) {
+  return fiend.variant("Devil Shade", {
+    data: {
+      level1: 14, // 115 HP: its files' 110 at least
+      ac: 0, // -3 with incorporeal's +3, as its files
+      apr: 3, // and the off-hand bite: its files' 4
+      strength: 16,
+      morale: 20,
+      items: elite,
+      script: { remove: ["shadfi02", "ohhshfi2"] },
+    },
+    files: ["SHADFI02", "OHHSHFI2", "O#LLSHAD"],
   });
 }
 
