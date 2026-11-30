@@ -17,7 +17,7 @@
 
 <body>
   <header class="site-nav">
-    <a class="brand" href="index.html">&#9876; Enhanced Creatures <span class="version">v0.5.0</span></a>
+    <a class="brand" href="index.html">&#9876; Enhanced Creatures <span class="version">v0.6.0</span></a>
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="monsters.html">Monsters</a></li>
@@ -31,6 +31,69 @@
 <p>All notable changes to Enhanced Creatures are documented here.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
 <h2>[Unreleased]</h2>
+<h2>[0.6.0] - 2026-11-30</h2>
+<h3>Added</h3>
+<ul>
+<li>Doc: show long spell renew periods in turns</li>
+<li>HP: drop the constitution hit point house rule</li>
+<li>Spells: combo groups, random combo pick, spellbook level check</li>
+<li>Dashboard: experience tab</li>
+<li>XP: a power level or a tag on every created spell</li>
+<li>Strength: 2e strengths recorded next to the 3e/5e ones, <code>strengthEdition</code> setting (3e+ by default)</li>
+<li>XP: <code>experience2e</code> setting, base creatures play their 2e book XP instead of the formula (off by default)</li>
+<li>Dashboard: XP proposals with the threat comparison and both strength editions, legend of the experience statuses</li>
+<li>XP: round damage tiers and refined DMG rows</li>
+<li>Spells: spell schools, specialist spellbooks and thematic combos</li>
+<li>Docs: sidebar sub-categories for entries sharing a base name</li>
+<li>Grab: a save every round, release on the grabber&#39;s death</li>
+<li>Ankheg: its bite seizes the victim, crushed and dissolved by acid every round it stays held; the grip&#39;s damage comes with each round&#39;s failed save</li>
+<li>Revenant: Revenant and the SotSC ettin revenant</li>
+<li>Copy: --install runs WeiDU for component 999, --start launches the game</li>
+<li>Grab: vampiric wolf trips and grasps, Strength check escape, generic trip</li>
+<li>Revenant: a strangled victim can&#39;t attack nor cast</li>
+<li>Docs: Cat sidebar group replaces Lion</li>
+<li>Shadow-fiend: Shadow Fiend, PnP cat +1s, Strength tab on the dashboard</li>
+<li>Shadow-fiend: Shadow Creature boss variant, demishadow summons</li>
+<li>Undead: giant skeleton, wraith and zombie file reviews; edited scripts count as handled</li>
+<li>Shade: Blackhearts shades, quasi-real images, currentHpPercent</li>
+<li>Shadow-fiend: quasi-real demishadow fiends; shade images as a base power</li>
+<li>Copy: uninstall command for component 999</li>
+<li>Shade: quasi-real damage by belief; shadow images open the fight</li>
+<li>Map more undead to their PnP templates</li>
+<li>Shade kin, Saarixal variant, more undead mappings, ISNF spectre</li>
+<li>Shadowed Soul keeps its SoD powers, ISNF Selene&#39;s Voice, zombie items</li>
+<li>Toggle unvalidated-creature and trait-override warnings, summary line in terminal</li>
+<li>Lady of the Bones as a ghost sirine, Ixjan as a ghoul lord</li>
+<li>Devil Shades as elite shadow fiends, Alabaster Sands&#39; ghost</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Skeleton: mage and cleric variants move to their own entries</li>
+<li>XP: experience of adjusted creatures now follows the AD&amp;D 2e DMG rule (Hit Dice + special abilities), even when that gives less XP than the original game; a few story bosses (Bodhi in her lair) keep their original XP</li>
+<li>2e strengths found, and the design to keep them next to the 3e/5e ones</li>
+<li>XP: the threat system is a comparison only</li>
+<li>Skeleton: Skeleton Archer, Mage and Cleric names</li>
+<li>Plan: vampiric wolf grab rework</li>
+<li>Shade: drop class-level TODOs (level 10 is the caster level)</li>
+<li>Use factory for magic resistance</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Doc: Attacks list the main hand before the off-hand</li>
+<li>Doc: attacks go to Common to all only as a whole set</li>
+<li>Ooze: puddings and mustard jelly split again</li>
+<li>Docs: creature search finds monsters with adjustments</li>
+<li>Doc: hide the engine&#39;s TRUECLASS kit</li>
+<li>Vampire: the abomination extends the Ravenloft age table</li>
+<li>Treants</li>
+<li>Copy monster issue with spaces</li>
+<li>Shadow-fiend: hiding works, magic jar backfire is a 1-round &quot;Stunned!&quot; pause</li>
+<li>Spell combo warnings, combos keep their spells&#39; allies check</li>
+<li>Sound Burst falls back to Agannazar&#39;s Scorcher, not Deafness</li>
+<li>No &quot;has no name&quot; warning for a union spell protection&#39;s rows</li>
+<li>No &quot;isn&#39;t memorized&quot; warning for abilities without memorizedSpellCheck</li>
+<li>Apply variant/adjustment script edits, re-equipped items aren&#39;t drift</li>
+</ul>
 <h2>[0.5.0] - 2026-11-04</h2>
 <h3>Added</h3>
 <ul>
