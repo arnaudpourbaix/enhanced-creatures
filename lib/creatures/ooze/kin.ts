@@ -131,6 +131,12 @@ export class Slime extends Creature {
       id,
       description,
       name: "monster.ooze.ability.split.name",
+      xpAbility: "specialDefense",
+      // memorized once: the script casts it while memorized (HaveSpellRES) and removes it, and the
+      // split copies drop it (removeMemorized), so a split ooze never splits again
+      memorizedCount: 1,
+      // cast on being hit, by its own triggers
+      role: "reactive",
       icon: SPELLS.Wizard.MirrorImages.file,
       headers: [
         {
@@ -211,6 +217,7 @@ export class OozeKin extends CreatureKin {
     return this.addSpell({
       id: SlimeIds.ToxicVapors,
       name: "monster.ooze.ability.toxicVapors.name",
+      xpAbility: "specialAttack",
       // an aura: always first, never held back (user)
       role: "reactive",
       keywords: ["area", "aura"],

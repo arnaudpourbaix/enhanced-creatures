@@ -43,6 +43,7 @@ class SwordSpider extends Spider {
       stringRef: p.impale ? "monster.spider.ability.impale.name" : "monster.spider.weapon.leg",
       icon: MonsterItemIconEnum.Wolf,
       equippedSlot: p.equipped ? ["WEAPON1"] : undefined,
+      natural: true,
       header: {
         type: ItemAbilityTypeEnum.Melee,
         diceThrown: p.impale ? 8 : 2,
@@ -123,7 +124,7 @@ class SwordSpiderEntry extends CreatureEntry<SwordSpider> {
         charisma: 4,
         ac: 3,
         apr: 2,
-        xpv: 2000,
+        xpv2e: 2000,
         alignment: "CHAOTIC_EVIL",
         morale: 13,
         general: "MONSTER",
@@ -170,8 +171,8 @@ class SwordSpiderEntry extends CreatureEntry<SwordSpider> {
     });
     sword.setAdjustments([
       { files: ["PLYSPID"], data: { script: { location: "None" } } },
-      { files: ["L0SPID"], data: { level1: 16, xpv: 4000 } },
-      { files: ["OHHSPI03"], data: { level1: 15, xpv: 4000 } },
+      { files: ["L0SPID"], data: { level1: 16 } },
+      { files: ["OHHSPI03"], data: { level1: 15 } },
     ]);
     sword.variant("Lightning Sword Spider", {
       files: ["WISPID03"],

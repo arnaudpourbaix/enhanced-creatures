@@ -34,7 +34,7 @@ class LionEntry extends CreatureEntry<Cat> {
         charisma: 8,
         ac: 5,
         apr: 3,
-        xpv: 650,
+        xpv2e: 650,
         alignment: "NEUTRAL",
         morale: 9,
         general: "ANIMAL",
@@ -59,9 +59,11 @@ class LionEntry extends CreatureEntry<Cat> {
       id: CatIds.LionLeap,
       ...dices,
       range: 30,
+      // rear claws 1d6+1 each
       rear: {
         diceThrown: 1,
         diceSize: 6,
+        damageBonus: 1,
       },
     });
     lion.setBehavior({

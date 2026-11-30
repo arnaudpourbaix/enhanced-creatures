@@ -40,7 +40,7 @@ class EttercapEntry extends CreatureEntry<Ettercap> {
         charisma: 8,
         ac: 6,
         apr: 3,
-        xpv: 650,
+        xpv2e: 650,
         alignment: "NEUTRAL_EVIL",
         morale: 13,
         general: "MONSTER",
@@ -63,6 +63,7 @@ class EttercapEntry extends CreatureEntry<Ettercap> {
         stringRef: "common.naturalWeapon.claws",
         icon: MonsterItemIconEnum.Wolf,
         equippedSlot: ["WEAPON1"],
+        natural: true,
         header: {
           type: ItemAbilityTypeEnum.Melee,
           diceThrown: 1,
@@ -78,6 +79,7 @@ class EttercapEntry extends CreatureEntry<Ettercap> {
         stringRef: "common.naturalWeapon.jaws",
         icon: MonsterItemIconEnum.Jaws,
         equippedSlot: ["SHIELD"],
+        natural: true,
         header: {
           type: ItemAbilityTypeEnum.Melee,
           diceThrown: 1,

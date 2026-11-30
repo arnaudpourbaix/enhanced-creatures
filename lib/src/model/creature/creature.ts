@@ -1,25 +1,30 @@
 import { MonsterItemIconEnum } from "../../../config/item";
+import { WARNING_CONFIG } from "../../../config/warning-config";
 import { MonsterEnum } from "../../../creatures/monster";
 import { EntryEnum } from "../../../creatures/entry";
 import { TranslationKey } from "../../../translations/i18n";
 import creatureFactory from "../../factories/creature.factory";
 import targetService from "../../services/baf/target.service";
 import grabService from "../../services/effects/grab.service";
+import tripService from "../../services/effects/trip.service";
+import effectService from "../../services/effects/effect.service";
 import translationService from "../../services/translation.service";
 import logService from "../../services/log.service";
 import { ResourceScope } from "../../services/utils/misc.func";
 import utils from "../../services/utils/utils.service";
+import type {
+  ExperienceConflict,
+  ExperienceRow,
+} from "../../services/experience/experience.service";
+import type { ExperienceScore } from "../../services/experience/experience-table";
 import { ImmunityName } from "../final/immunity";
 import { StringReference } from "../final/stringref";
 import { ClassIdentifier } from "../ids/class";
 import { Effect, EffectFile } from "../spell-item/effect";
 import {
   AbilityDamageTypeEnum,
-  EffectTargetEnum,
-  EffectTimingEnum,
   ItemAbilityFlagEnum,
   ItemAbilityTypeEnum,
-  ItemCategoryEnum,
   PnPPoisonType,
 } from "../spell-item/effect.enums";
 import {
@@ -35,7 +40,7 @@ import { NATURAL_WEAPONS, NaturalWeaponKind } from "../../../config/natural-weap
 import poisonService from "../../services/effects/poison.service";
 import variantFactory from "../../factories/variant.factory";
 import type { TurnUndeadType } from "../../../creatures/types/turn-level";
-import { AbstractCreature } from "./abstract-creature";
+import { AbstractCreature, traitEffect } from "./abstract-creature";
 import { CreatureAdjustment, PartialCreatureAdjustment } from "./adjustment";
 import type { Variant, VariantInput } from "./variant";
 import { CreatureAttack, CreatureAttackAction, PartialCreatureAttack } from "./attack";
@@ -44,10 +49,12 @@ import { CreatureData, MainCreatureData } from "./data";
 import { CreatureFile } from "./game";
 import { InputCreatureData } from "./data-input";
 import { CreatureGrabConfig } from "./grab";
-import { ItemSlot, JEWEL_SLOTS } from "./item";
+import { CreatureTripConfig } from "./trip";
+import { ItemSlot } from "./item";
 import { AbilityEntry, CreatureAbility } from "./ability";
 import { State } from "../../state";
 import type { CreatureScript } from "../../services/baf/script-plan.service";
+import type { HandWrittenBehavior } from "../../services/baf/script-view.service";
 
 export interface NaturalWeaponOptions {
   /** Default: the kind's shared name (NATURAL_WEAPONS). */
@@ -70,6 +77,7 @@ export interface NaturalWeaponOptions {
   castSpells?: WeaponCastSpell[];
   poison?: { poisonType: PnPPoisonType; saveBonus?: number };
   grab?: CreatureGrabConfig;
+  trip?: CreatureTripConfig;
 }
 
 // Drops undefined-valued keys, so a natural weapon carries no explicit undefined:
@@ -121,6 +129,8 @@ export class Creature extends AbstractCreature implements BaseCreature {
   /** Its BAF scripts, planned at validation (see ScriptPlanService) */
   scripts: CreatureScript[] = [];
   effectFiles: EffectFile[] = [];
+  /** Effects added to the trait before it exists: addTrait() or finalizeTrait() takes them */
+  private pendingTraitEffects: Effect[] = [];
 
   /**
    * Immunity names pushed onto data.immunities purely to satisfy an engine restriction (e.g.
@@ -151,8 +161,24 @@ export class Creature extends AbstractCreature implements BaseCreature {
    * a creature copied from it resolves its entries again
    */
   handWrittenAbilities?: CreatureAbility[];
+  /**
+   * Its own behavior before its scripted variants' was added to it (see
+   * CreatureFactory.takeHandWritten): a creature copied from it has none of its variants
+   */
+  ownBehavior?: HandWrittenBehavior;
   /** Undead (or made undead by an adjustment): PnP "turned as" row, when harder to turn than its Hit Dice. */
   turnAs?: TurnUndeadType;
+  /**
+   * Turned like an undead without being one (PnP "special": a shadow fiend, a fiend of the Lower
+   * Planes): General UNDEAD and the turn level of its `turnAs` row, none of the undead type's traits.
+   */
+  turnedAsUndead?: boolean;
+  /** XP of each creature file scope, by status (see ExperienceService). Set after validation. */
+  experience: ExperienceRow[] = [];
+  /** The base creature's book XP against its formula score; set only when they disagree. */
+  baseExperience?: ExperienceConflict;
+  /** The base creature's formula score, whatever its book XP (see ExperienceService.apply). */
+  baseScore?: ExperienceScore;
 
   // Not actually useless: narrows the base class's plain `number` id parameter to MonsterEnum,
   // so `new Creature(id)` only accepts valid monster ids.
@@ -211,10 +237,10 @@ export class Creature extends AbstractCreature implements BaseCreature {
     return this.hasImmunity("seeInvisible");
   }
 
-  /** Immune to `name`, through its own immunities or its trait's (see addTrait) */
+  /** Immune to `name`, through its own immunities or its traits' (see addTrait, Item.shared) */
   hasImmunity(name: string): boolean {
-    const trait = this.items.find((item) => item.trait);
-    return utils.hasImmunity([...this.data.immunities, ...(trait?.immunities ?? [])], name);
+    const traits = this.traits.flatMap((trait) => trait.immunities);
+    return utils.hasImmunity([...this.data.immunities, ...traits], name);
   }
 
   override addSpell(spell: PartialSpell): Spell {
@@ -258,13 +284,16 @@ export class Creature extends AbstractCreature implements BaseCreature {
   override addWeapon({
     weapon,
     grab,
+    trip,
     castSpells,
   }: {
     weapon: PartialWeapon;
     grab?: CreatureGrabConfig;
+    trip?: CreatureTripConfig;
     castSpells?: WeaponCastSpell[];
   }) {
     const result = super.addWeapon({ weapon, castSpells });
+    if (trip) tripService.attachTripToWeapon(this, result, trip);
     if (grab) grabService.attachGrabToWeapon(this, result, grab);
     return result;
   }
@@ -288,6 +317,8 @@ export class Creature extends AbstractCreature implements BaseCreature {
         equippedSlot: slot === null ? [] : [slot],
         immunities: o.immunities,
         doc: o.doc,
+        natural: true,
+        naturalWeaponKind: kind,
         header: definedOnly<PartialWeapon["header"]>({
           type: ItemAbilityTypeEnum.Melee,
           diceThrown: o.diceThrown,
@@ -303,8 +334,48 @@ export class Creature extends AbstractCreature implements BaseCreature {
         }),
       }),
       grab: o.grab,
+      trip: o.trip,
       castSpells,
     });
+  }
+
+  /**
+   * Effects a shared mechanism adds to the creature's trait (a grab's release on death), whether
+   * the entry adds its trait before or after: into the trait when there is one, else kept for
+   * addTrait(), or for the trait finalizeTrait() creates when the entry adds none.
+   */
+  addTraitEffects(effects: Effect[]): void {
+    const trait = this.items.find((i) => i.trait);
+    if (!trait) {
+      this.pendingTraitEffects.push(...effects);
+      return;
+    }
+    trait.effects.push(
+      ...effectService.getEffects(effects.map(traitEffect), {
+        file: trait.file,
+      }),
+    );
+  }
+
+  /**
+   * Creates the trait for the effects added to it when the entry adds no trait of its own. A
+   * creature wearing a shared trait (a revenant) gets it copied into this one instead, rather than
+   * two "<Monster> Traits" rings: a shared trait can't take the creature's own effects.
+   */
+  finalizeTrait(): void {
+    if (!this.pendingTraitEffects.length || this.items.some((i) => i.trait)) return;
+    const equipped = this.data.items.equipped;
+    const sharedIndex = equipped.findIndex(
+      (e) => State.items.find((i) => i.file === e.file)?.shared,
+    );
+    if (sharedIndex === -1) {
+      this.addTrait({});
+      return;
+    }
+    const shared = State.items.find((i) => i.file === equipped[sharedIndex].file)!;
+    equipped.splice(sharedIndex, 1);
+    this.pendingTraitEffects = [...shared.effects, ...this.pendingTraitEffects];
+    this.addTrait({ immunities: [...shared.immunities] });
   }
 
   addTrait(payload: {
@@ -318,29 +389,57 @@ export class Creature extends AbstractCreature implements BaseCreature {
     ]);
     const traitItem = this.items.find((s) => s.trait);
     if (traitItem) throw new Error("Already has a trait defined");
+    // a copy's inherited trait (createFrom) gives way to its own; a shared one never does
     const traitIndex = this.data.items.equipped.findIndex((e) => {
       const i = State.items.find((i) => i.file === e.file);
-      return !!i && i.trait;
+      return !!i && i.trait && !i.shared;
     });
     if (traitIndex !== -1) {
-      logService.warn(`Override existing trait: ${this.data.items.equipped[traitIndex].file}`);
+      if (WARNING_CONFIG.traitOverrides)
+        logService.warn(`Override existing trait: ${this.data.items.equipped[traitIndex].file}`);
       this.data.items.equipped.splice(traitIndex, 1);
     }
-    const item = this.addItem({
+    const item = this.createTraitItem({
       stringRef,
       description: payload.description,
-      effects: (payload.effects ?? []).map((e) => ({
-        ...e,
-        timing: EffectTimingEnum.InstantWhileEquipped,
-        target: EffectTargetEnum.Self,
-      })),
+      effects: [...this.pendingTraitEffects, ...(payload.effects ?? [])],
       immunities: payload.immunities,
-      equippedSlot: payload.equippedSlot ? [payload.equippedSlot] : JEWEL_SLOTS,
-      category: ItemCategoryEnum.Rings,
-      icon: MonsterItemIconEnum.Traits,
+      equippedSlot: payload.equippedSlot,
     });
-    item.trait = true;
+    this.pendingTraitEffects = [];
     return item;
+  }
+
+  /**
+   * Whether it wields a grabbing weapon: equipped by the base or one of its adjustments (a script
+   * view's adjustments are its files', so a variant's grip isn't its base script's).
+   */
+  wieldsGrab(): boolean {
+    return this.wields("grab");
+  }
+
+  /** Whether it wields a tripping weapon (see wieldsGrab). */
+  wieldsTrip(): boolean {
+    return this.wields("trip");
+  }
+
+  private wields(attack: "grab" | "trip"): boolean {
+    const equipped = new Set(
+      [this.data.items.equipped, ...this.adjustments.map((a) => a.data.items.equipped)]
+        .flat()
+        .map((e) => e.file.toUpperCase()),
+    );
+    return this.items.some(
+      (item) =>
+        item[attack] && (item.equippedSlot.length > 0 || equipped.has(item.file.toUpperCase())),
+    );
+  }
+
+  /** Its trait items: its own and the shared ones it equips (see Item.shared). */
+  get traits(): Item[] {
+    const equipped = new Set(this.data.items.equipped.map((e) => e.file.toUpperCase()));
+    const shared = State.items.filter((i) => i.shared && equipped.has(i.file.toUpperCase()));
+    return [...this.items.filter((item) => item.trait), ...shared];
   }
 
   validate() {

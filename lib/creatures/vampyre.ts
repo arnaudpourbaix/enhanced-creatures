@@ -32,7 +32,7 @@ export function vampyre(entry: CreatureEntry<Creature>): Creature {
       charisma: 18,
       ac: 4,
       apr: 3,
-      xpv: 2000,
+      xpv2e: 2000,
       alignment: "CHAOTIC_EVIL",
       morale: 12,
       general: "MONSTER",
@@ -64,6 +64,7 @@ export function vampyre(entry: CreatureEntry<Creature>): Creature {
       {
         spell: {
           name: "monster.vampyre.ability.bite.name",
+          xpAbility: "specialAttack",
           description: "monster.vampyre.ability.bite.description",
           secondaryType: ItemAbilitySecondaryTypeEnum.OffensiveDamage,
           headers: [{ type: ItemAbilityTypeEnum.Melee, range: 5, effects: biteEffects(6) }],

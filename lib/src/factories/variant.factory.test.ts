@@ -185,6 +185,34 @@ describe("variantFactory.add", () => {
   });
 });
 
+describe("variant newFiles", () => {
+  const NEW_FILE = "JACM9999";
+
+  it("registers the new file on the creature and makes it a member", () => {
+    const get = captureAdjustments();
+    const creature = fakeCreature();
+    const variant = variantFactory.add(creature, "young", {
+      data: { level1: 7 },
+      files: ["GRON"],
+      newFiles: [{ files: [NEW_FILE.toLowerCase()], copyFrom: "GRON" }],
+    });
+    expect(creature.fileNames).toContain(NEW_FILE);
+    expect(creature.newFiles).toEqual([{ files: [NEW_FILE.toLowerCase()], copyFrom: "GRON" }]);
+    expect(variant.files).toEqual(["GRON", NEW_FILE]);
+    expect(get()).toEqual([{ files: ["GRON", NEW_FILE.toLowerCase()], data: { level1: 7 } }]);
+  });
+
+  it("lets an adjust entry target a new file", () => {
+    const get = captureAdjustments();
+    variantFactory.add(fakeCreature(), "young", {
+      data: { level1: 7 },
+      newFiles: [{ files: [NEW_FILE], copyFrom: "GRON" }],
+      adjust: [{ files: [NEW_FILE], summon: true }],
+    });
+    expect(get()).toEqual([{ files: [NEW_FILE], summon: true, data: { level1: 7 } }]);
+  });
+});
+
 describe("derived variant (Variant.variant)", () => {
   it("merges the parent's data underneath the child's, in one adjustment", () => {
     const spy = vi.spyOn(creatureFactory, "setAdjustments").mockImplementation(() => undefined);
@@ -302,15 +330,46 @@ describe("scripted variants", () => {
   });
 });
 
+describe("declared xpAbilities", () => {
+  it("an adjust entry's list replaces the variant's", () => {
+    const get = captureAdjustments();
+    variantFactory.add(fakeCreature(), GREATER_GHAST, {
+      data: { xpAbilities: ["swallowsWhole"] },
+      files: ["GRON", "GMAYOR"],
+      adjust: [{ files: ["GMAYOR"], data: { xpAbilities: ["flies"] } }],
+    });
+    expect(get()).toEqual([
+      { files: ["GRON"], data: { xpAbilities: ["swallowsWhole"] } },
+      { files: ["GMAYOR"], data: { xpAbilities: ["flies"] } },
+    ]);
+  });
+});
+
+describe("strength2e", () => {
+  it("an adjust entry's strength2e replaces the variant's, no field leaks", () => {
+    const get = captureAdjustments();
+    variantFactory.add(fakeCreature(), GREATER_GHAST, {
+      data: { strength2e: { strength: 18, exceptionalStrength: 100, hit: 1, source: "chief" } },
+      files: ["GRON", "GMAYOR"],
+      adjust: [{ files: ["GMAYOR"], data: { strength2e: { source: "no bonus" } } }],
+    });
+    expect(get()[1].data.strength2e).toEqual({ source: "no bonus" });
+  });
+});
+
 describe("sub-variant spells", () => {
   it("a sub-variant's spellbooks replace its parent's", () => {
     captureAdjustments();
     const parent = variantFactory.add(fakeCreature(), "mage", {
-      data: { spells: { spellbooks: [{ mod: "SpellRevisions", memorized: [{ file: "SPWI112" }] }] } },
+      data: {
+        spells: { spellbooks: [{ mod: "SpellRevisions", memorized: [{ file: "SPWI112" }] }] },
+      },
       files: ["GRON"],
     });
     const child = parent.variant("archmage", {
-      data: { spells: { spellbooks: [{ mod: "SpellRevisions", memorized: [{ file: "SPWI912" }] }] } },
+      data: {
+        spells: { spellbooks: [{ mod: "SpellRevisions", memorized: [{ file: "SPWI912" }] }] },
+      },
       files: ["GMAYOR"],
     });
     expect(child.data.spells?.spellbooks).toEqual([

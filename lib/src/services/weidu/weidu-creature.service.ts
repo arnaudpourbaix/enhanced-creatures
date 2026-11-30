@@ -1,4 +1,4 @@
-import { GLOBAL_CONFIG } from "../../../config/generate";
+import { TPA_CONSTANTS } from "../../../config/constants";
 import {
   MOD_LAYER_ORDER,
   resolveWeiduCheck,
@@ -61,10 +61,20 @@ class WeiduCreatureService extends AbstractWeiduService {
     weiduGroupService.createOrUpdateMainFile(utils.getCreatureFolder(creature), creature);
   }
 
+  /**
+   * The base's script edits, then each adjustment's (variants expand to adjustments); an
+   * adjustment's game scope carries over to its edits that don't name their own.
+   */
   private handleScriptEdits(lines: CodeLine[], creature: Creature) {
-    if (!creature.data.script.edits) return;
-    for (const edit of creature.data.script.edits) {
+    for (const edit of creature.data.script.edits ?? []) {
       this.handleScriptEdit(lines, edit);
+    }
+    for (const adjustment of creature.adjustments) {
+      // Test fixtures built with `as unknown as CreatureAdjustment` may omit the script.
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      for (const edit of adjustment.data.script?.edits ?? []) {
+        this.handleScriptEdit(lines, { ...edit, game: edit.game ?? adjustment.game });
+      }
     }
   }
 
@@ -84,12 +94,24 @@ class WeiduCreatureService extends AbstractWeiduService {
     for (const text of edit.removeBlocks ?? []) {
       this.removeBlocksContaining(lines, t + 4, text);
     }
+    if (edit.prepend) this.prependBlocks(lines, t + 4, edit.prepend);
     this.add(lines, `END`, t + 3);
     this.add(lines, `BUT_ONLY`, t + 2);
     this.add(lines, `END`, t + 1);
     this.add(lines, `END`, t);
     if (edit.game) this.add(lines, `END`, 0);
     this.add(lines, ``, 0);
+  }
+
+  /** Inserts BAF blocks at the top of the decompiled script. */
+  private prependBlocks(lines: CodeLine[], tab: number, baf: string) {
+    if (/[~%]/.test(baf)) {
+      throw new Error(`A prepended script block can't contain ~ or %: ${baf}`);
+    }
+    const text = `${baf.trim().split(/\r?\n/).join(CR)}${CR}${CR}`;
+    this.add(lines, `SPRINT ec_top ~${text}~`, tab);
+    this.add(lines, `INSERT_BYTES 0 STRING_LENGTH ~%ec_top%~`, tab);
+    this.add(lines, `WRITE_ASCIIE 0 ~%ec_top%~`, tab);
   }
 
   /**
@@ -636,14 +658,19 @@ class WeiduCreatureService extends AbstractWeiduService {
     const newFiles = [...new Set(creature.newFiles.flatMap((f) => f.files))];
     const scriptName = this.getScriptName(creature, {});
     const summonScriptName = this.getScriptName(creature, { summon: true });
+    const baseSkipFiles = new Set(
+      [...allSummonFiles, ...locationFiles, ...noScriptFiles, ...variantFiles].map((f) =>
+        f.toUpperCase(),
+      ),
+    );
     this.patchScript({
       lines,
       tab,
       script: scriptName,
       slot: creature.data.script.location,
-      removeScripts: creature.data.script.remove,
+      removeScripts: this.removeScriptsFor(creature, (f) => !baseSkipFiles.has(f)),
       files: [],
-      skipFiles: [...allSummonFiles, ...locationFiles, ...noScriptFiles, ...variantFiles],
+      skipFiles: [...baseSkipFiles],
       forceFiles: newFiles,
       logging: creature.logging,
     });
@@ -653,7 +680,7 @@ class WeiduCreatureService extends AbstractWeiduService {
         tab,
         script: summonScriptName,
         slot: creature.data.script.location,
-        removeScripts: creature.data.script.remove,
+        removeScripts: this.removeScriptsFor(creature, summonFiles),
         files: summonFiles,
         skipFiles: [],
         forceFiles: newFiles,
@@ -669,7 +696,7 @@ class WeiduCreatureService extends AbstractWeiduService {
           script,
           tab: tab + 1,
           slot: creature.data.script.location,
-          removeScripts: creature.data.script.remove,
+          removeScripts: this.removeScriptsFor(creature, files),
           skipFiles: [],
           forceFiles: newFiles,
           logging: creature.logging,
@@ -744,12 +771,27 @@ class WeiduCreatureService extends AbstractWeiduService {
           forceFiles,
           script: name,
           slot: creature.data.script.location,
-          removeScripts: creature.data.script.remove,
+          removeScripts: this.removeScriptsFor(creature, files),
           skipFiles: [],
           logging: creature.logging,
         });
       }
     }
+  }
+
+  /**
+   * Scripts to remove from `files` (a list, or a test for the base assignment's files): the
+   * creature's, plus those of every adjustment (variants included) touching one of them.
+   */
+  private removeScriptsFor(creature: Creature, files: string[] | ((file: string) => boolean)) {
+    const touches =
+      typeof files === "function"
+        ? files
+        : (f: string) => files.some((file) => file.toUpperCase() === f);
+    const scripts = creature.adjustments
+      .filter((a) => a.files.some((f) => touches(f.toUpperCase())))
+      .flatMap((a) => a.data.script.remove);
+    return [...new Set([...creature.data.script.remove, ...scripts])];
   }
 
   private patchScript(p: {
@@ -773,8 +815,8 @@ class WeiduCreatureService extends AbstractWeiduService {
     // weidu-creature.service.test.ts's audit note), so this condition is always true - kept
     // as documentation of intent rather than simplified away.
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-    if (p.removeScripts.length || GLOBAL_CONFIG.tpaConstants.genericScriptsToRemove) {
-      const scripts = [...p.removeScripts, ...GLOBAL_CONFIG.tpaConstants.genericScriptsToRemove];
+    if (p.removeScripts.length || TPA_CONSTANTS.genericScriptsToRemove) {
+      const scripts = [...p.removeScripts, ...TPA_CONSTANTS.genericScriptsToRemove];
       this.add(p.lines, `CLEAR_ARRAY skipFiles`, p.tab);
       this.add(p.lines, `CLEAR_ARRAY removeScripts`, p.tab);
       this.add(p.lines, `CLEAR_ARRAY files`, p.tab);
@@ -782,10 +824,8 @@ class WeiduCreatureService extends AbstractWeiduService {
       removeScripts = " removeScripts";
     }
     let removeScriptsRegexp = "";
-    if (GLOBAL_CONFIG.tpaConstants.genericScriptsToRemoveRx.length) {
-      const pattern = GLOBAL_CONFIG.tpaConstants.genericScriptsToRemoveRx
-        .map((rx) => rx.source)
-        .join("\\|");
+    if (TPA_CONSTANTS.genericScriptsToRemoveRx.length) {
+      const pattern = TPA_CONSTANTS.genericScriptsToRemoveRx.map((rx) => rx.source).join("\\|");
       removeScriptsRegexp = ` removeScriptsRegexp="^${pattern}$"`;
     }
     if (p.skipFiles.length && !p.files.length) {
@@ -916,6 +956,13 @@ class WeiduCreatureService extends AbstractWeiduService {
       // scripts and targeting rely on - never overwrite it with the creature's regular gender.
       if (p.summon && data.key === "gender") continue;
       this.writeCreatureDataField(p.lines, p.tab, p.data, data);
+    }
+    if (p.data.currentHpPercent !== undefined) {
+      this.add(
+        p.lines,
+        `WRITE_SHORT 0x24 (SHORT_AT 0x26 * ${p.data.currentHpPercent} / 100) // currentHpPercent`,
+        p.tab,
+      );
     }
     this.removeItems(p.lines, p.tab, p.data);
     this.addItemSlots({

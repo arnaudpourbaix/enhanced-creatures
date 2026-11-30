@@ -12,6 +12,24 @@ export default {
     wyvern: "Wyvern",
     zombie: "Zombie",
   },
+  usage: {
+    fromHiding: "from hiding",
+  },
+  group: {
+    bear: "Bear",
+    cat: "Great Cat",
+    dog: "Dog",
+    golem: "Golem",
+    horror: "Horror",
+    hound: "Hound",
+    jelly: "Jelly",
+    ogre: "Ogre",
+    pudding: "Pudding",
+    skeleton: "Skeleton",
+    slime: "Slime",
+    spider: "Spider",
+    wolf: "Wolf",
+  },
   types: {
     aberration: {
       name: "Aberration",

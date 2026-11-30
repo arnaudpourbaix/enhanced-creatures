@@ -154,362 +154,362 @@ Constitution points can be regained at the rate of 1 per week; a heal spell rest
 @10124 = ~Fear Aura~
 @10125 = ~Ankheg~
 @10126 = ~Mandibles~
-@10127 = ~Digestive Enzymes~
-@10128 = ~The ankheg can secret acidic digestive enzymes to cause an additional 1d4 points of damage per round for 4 rounds.~
-@10129 = ~Stream of acidic enzymes~
-@10130 = ~The ankheg can squirt a stream of acidic enzymes once every six hours to a distance of 30 feet.
+@10127 = ~Stream of acidic enzymes~
+@10128 = ~The ankheg can squirt a stream of acidic enzymes once every six hours to a distance of 30 feet.
 A victim struck by the stream of acidic enzymes suffers 8d4 points of damage (half damage if the victim rolls a successful saving throw vs. poison).
 It uses this attack technique only when desperate.~
-@10131 = ~Any creature, that can see and within 30 feet of the basilisk, must save vs petrify at -4.
+@10129 = ~Any creature, that can see and within 30 feet of the basilisk, must save vs petrify at -4.
 On a failed save, the creature magically begins to turn to stone and is restrained.
 It must repeat the saving throw at the end of its next turn. On a success, the effect ends. On a failure, the creature is petrified until freed by the greater restoration spell or other magic.~
-@10132 = ~Lesser Basilisk~
-@10133 = ~Greater Basilisk~
-@10134 = ~Petrifying Gaze~
-@10135 = ~Any creature, that can see and within 30 feet of the basilisk, must save vs petrify at -4. On a failed save, the creature is petrified until freed by the greater restoration spell or other magic.~
-@10136 = ~Any creature, that can see and within 30 feet of the basilisk, must save vs petrify at -4. On a failed save, the creature magically begins to turn to stone and is restrained.
+@10130 = ~Lesser Basilisk~
+@10131 = ~Greater Basilisk~
+@10132 = ~Petrifying Gaze~
+@10133 = ~Any creature, that can see and within 30 feet of the basilisk, must save vs petrify at -4. On a failed save, the creature is petrified until freed by the greater restoration spell or other magic.~
+@10134 = ~Any creature, that can see and within 30 feet of the basilisk, must save vs petrify at -4. On a failed save, the creature magically begins to turn to stone and is restrained.
 It must repeat the saving throw on the next round. On a success, the effect ends. On a failure, the creature is petrified until freed by the greater restoration spell or other magic.~
-@10137 = ~Petrified~
-@10138 = ~Turning to stone~
-@10139 = ~Foul Breath~
-@10140 = ~All creatures within 5 feet must roll successful saving throws vs. poison (with a +2 bonus) or die (check each round of exposure).~
-@10141 = ~Carrion Crawler~
-@10142 = ~Tentacles~
-@10143 = ~Black Bear~
-@10144 = ~Brown Bear~
-@10145 = ~Cave Bear~
-@10146 = ~Polar Bear~
-@10147 = ~Grizzly Bear~
-@10148 = ~Hug~
-@10149 = ~Improved stream of frost~
-@10150 = ~Unleash a stream of frost, causing 6d4 points of damage to everything within 10 feet. A save vs. breath weapon is allowed for half damage. Affected creatures are also paralyzed for one turn (saves vs paralyze at -2)~
-@10151 = ~Cheetah~
-@10152 = ~Jaguar~
-@10153 = ~Leopard~
-@10154 = ~Lion~
-@10155 = ~Giant Lynx~
-@10156 = ~Mountain Lion~
-@10157 = ~Spotted Lion~
-@10158 = ~Wild Tiger~
-@10159 = ~Hellcat~
-@10160 = ~Displacer Beast~
-@10161 = ~Burst Of Speed~
-@10162 = ~Run at triple speed (45 feet per round) for three rounds. The cat must rest 3 turns before sprinting again.~
-@10163 = ~Leap~
-@10164 = ~Leap on its target and strike with both forepaws and both rear claws.~
-@10165 = ~Leap Attack~
-@10166 = ~Tentacles~
-@10167 = ~Helmed Horror~
-@10168 = ~Battle Horror~
-@10169 = ~Doom Sayer~
-@10170 = ~Doom Guard~
-@10171 = ~Flaming Greatsword~
-@10172 = ~Long Sword~
-@10173 = ~Plate Mail~
-@10174 = ~Helmet~
-@10175 = ~Wild Dog~
-@10176 = ~War Dog~
-@10177 = ~Blink Dog~
-@10178 = ~Spectral Hound~
-@10179 = ~Hell Hound~
-@10180 = ~Moon Dog~
-@10181 = ~Blink~
-@10182 = ~Astral Plane Shift~
-@10183 = ~Breath Fire~
-@10184 = ~Hell hounds attack first by breathing fire at an opponent up to 10 yards away. The fire causes 1 point of damage for each of the hell hound·s Hit Dice. A successful saving throw vs. breath weapon cuts the damage in half~
-@10185 = ~Dryad~
-@10186 = ~Hamadryad~
-@10187 = ~Sirine~
-@10188 = ~Nymph~
-@10189 = ~Nereid~
-@10190 = ~Resistance to magic (50%)
+@10135 = ~Petrified~
+@10136 = ~Turning to stone~
+@10137 = ~Foul Breath~
+@10138 = ~All creatures within 5 feet must roll successful saving throws vs. poison (with a +2 bonus) or die (check each round of exposure).~
+@10139 = ~Carrion Crawler~
+@10140 = ~Tentacles~
+@10141 = ~Black Bear~
+@10142 = ~Brown Bear~
+@10143 = ~Cave Bear~
+@10144 = ~Polar Bear~
+@10145 = ~Grizzly Bear~
+@10146 = ~Hug~
+@10147 = ~Improved stream of frost~
+@10148 = ~Unleash a stream of frost, causing 6d4 points of damage to everything within 10 feet. A save vs. breath weapon is allowed for half damage. Affected creatures are also paralyzed for one turn (saves vs paralyze at -2)~
+@10149 = ~Cheetah~
+@10150 = ~Jaguar~
+@10151 = ~Leopard~
+@10152 = ~Lion~
+@10153 = ~Giant Lynx~
+@10154 = ~Mountain Lion~
+@10155 = ~Spotted Lion~
+@10156 = ~Wild Tiger~
+@10157 = ~Hellcat~
+@10158 = ~Displacer Beast~
+@10159 = ~Burst Of Speed~
+@10160 = ~Run at triple speed (45 feet per round) for three rounds. The cat must rest 3 turns before sprinting again.~
+@10161 = ~Leap~
+@10162 = ~Leap on its target and strike with both forepaws and both rear claws.~
+@10163 = ~Leap Attack~
+@10164 = ~Tentacles~
+@10165 = ~Helmed Horror~
+@10166 = ~Battle Horror~
+@10167 = ~Doom Sayer~
+@10168 = ~Doom Guard~
+@10169 = ~Flaming Greatsword~
+@10170 = ~Long Sword~
+@10171 = ~Plate Mail~
+@10172 = ~Helmet~
+@10173 = ~Wild Dog~
+@10174 = ~War Dog~
+@10175 = ~Blink Dog~
+@10176 = ~Spectral Hound~
+@10177 = ~Hell Hound~
+@10178 = ~Moon Dog~
+@10179 = ~Blink~
+@10180 = ~Astral Plane Shift~
+@10181 = ~Breath Fire~
+@10182 = ~Hell hounds attack first by breathing fire at an opponent up to 10 yards away. The fire causes 1 point of damage for each of the hell hound·s Hit Dice. A successful saving throw vs. breath weapon cuts the damage in half~
+@10183 = ~Dryad~
+@10184 = ~Hamadryad~
+@10185 = ~Sirine~
+@10186 = ~Nymph~
+@10187 = ~Nereid~
+@10188 = ~Resistance to magic (50%)
 +4 to AC when attacked (Nereid gets a saving throw vs. poison to avoid damage from a weapon)~
-@10191 = ~Sirine Touch~
-@10192 = ~Dryad Charm~
-@10193 = ~Entangle~
-@10194 = ~Hamadryad can cast Entangle as the priest spell, but it won't affect its allies since her affinity with nature.~
-@10195 = ~Speak With Plants~
-@10196 = ~Immunity to entangle spell for 10 rounds.
+@10189 = ~Sirine Touch~
+@10190 = ~Dryad Charm~
+@10191 = ~Entangle~
+@10192 = ~Hamadryad can cast Entangle as the priest spell, but it won't affect its allies since her affinity with nature.~
+@10193 = ~Speak With Plants~
+@10194 = ~Immunity to entangle spell for 10 rounds.
 The caster can question plants as to whether or not creatures have passed through them, cause thickets to part to enable easy passage, require vines to entangle pursuers, and command similar services.~
-@10197 = ~Animal Friendship~
-@10198 = ~The caster can use this spell to attract up to 2 Hit Dice of animal(s) per experience level he possesses (save vs spell to negate).~
-@10199 = ~Detect snares and pits~
-@10200 = ~When cast, all traps concealed -normally or magically- of magical or mechanical nature become apparent for 2 turns.~
-@10201 = ~Blinding Beauty~
-@10202 = ~Looking at a nymph will cause permanent blindness unless the onlookers save versus spell.
+@10195 = ~Animal Friendship~
+@10196 = ~The caster can use this spell to attract up to 2 Hit Dice of animal(s) per experience level he possesses (save vs spell to negate).~
+@10197 = ~Detect snares and pits~
+@10198 = ~When cast, all traps concealed -normally or magically- of magical or mechanical nature become apparent for 2 turns.~
+@10199 = ~Blinding Beauty~
+@10200 = ~Looking at a nymph will cause permanent blindness unless the onlookers save versus spell.
 If the nymph is nude or disrobes, an onlooker will die unless a saving throw versus spell is successful.~
-@10203 = ~Charm Song~
-@10204 = ~The charm ability is used through the sirine's song, and all people within 30 feet are subject to it, even if they are hostile or attacking.
+@10201 = ~Charm Song~
+@10202 = ~The charm ability is used through the sirine's song, and all people within 30 feet are subject to it, even if they are hostile or attacking.
 Each victim can save vs spell to negate or be charmed for 3 turns.~
-@10205 = ~Fog Cloud~
-@10206 = ~As a fog bank, this spell creates a fog of any size and shape up to a maximum 20-foot cube per caster level. The fog obscures all sight, normal and infravision, beyond 2 feet.
+@10203 = ~Fog Cloud~
+@10204 = ~As a fog bank, this spell creates a fog of any size and shape up to a maximum 20-foot cube per caster level. The fog obscures all sight, normal and infravision, beyond 2 feet.
 Victims are blinded for one round, no save.~
-@10207 = ~Touch of Tranquility~
-@10208 = ~If the sirine touches an opponent, the victim must make a saving throw vs. poison; those failing to save are reduced to an Intelligence of 2.~
-@10209 = ~Venom Spit~
-@10210 = ~Nereids can spit a venom up to 20 feet that blinds a target for 7 rounds if it hits. 
+@10205 = ~Touch of Tranquility~
+@10206 = ~If the sirine touches an opponent, the victim must make a saving throw vs. poison; those failing to save are reduced to an Intelligence of 2.~
+@10207 = ~Venom Spit~
+@10208 = ~Nereids can spit a venom up to 20 feet that blinds a target for 7 rounds if it hits. 
 A blinded victim suffer a -4 penalty to his attack roll, and both saving throws and Armor Class are worsened by 4 until the effects wear off.~
-@10211 = ~Drowning Kiss~
-@10212 = ~Any male humanoid kissed by a Nereid drowns instantly unless he makes a successful saving throw vs. breath weapon with a -2 penalty. 
+@10209 = ~Drowning Kiss~
+@10210 = ~Any male humanoid kissed by a Nereid drowns instantly unless he makes a successful saving throw vs. breath weapon with a -2 penalty. 
 If the saving throw is successful, he finds total ecstasy.~
-@10213 = ~Beguiling Aura~
+@10211 = ~Beguiling Aura~
+@10212 = ~All males that look at a nereid find themselves incapable of harming the creature (no saving throw) for one turn.
+This ability has no effect on blinded characters.~
+@10213 = ~Attack's Evasion~
 @10214 = ~All males that look at a nereid find themselves incapable of harming the creature (no saving throw) for one turn.
 This ability has no effect on blinded characters.~
-@10215 = ~Attack's Evasion~
-@10216 = ~All males that look at a nereid find themselves incapable of harming the creature (no saving throw) for one turn.
-This ability has no effect on blinded characters.~
-@10217 = ~Summon Giant Poisonous Snake~
-@10218 = ~Nereids are 85% likely to have a pet that tries to protect its master.~
-@10219 = ~Watery Fist~
-@10220 = ~Form the water into the shape of a fist, and cause it to strike and inflict 1d4 points of damage.~
-@10221 = ~Flesh Golem~
-@10222 = ~Wax Golem~
-@10223 = ~Clay Golem~
-@10224 = ~Lesser Clay Golem~
-@10225 = ~Greater Clay Golem~
-@10226 = ~Stone Golem~
-@10227 = ~Lesser Stone Golem~
-@10228 = ~Iron Golem~
-@10229 = ~Adamantite Golem~
-@10230 = ~Bone Golem~
-@10231 = ~Juggernaut Golem~
-@10232 = ~Snow Golem~
-@10233 = ~Magic Golem~
-@10234 = ~Sand Golem~
-@10235 = ~Magical Blast~
-@10236 = ~Haste~
-@10237 = ~Hideous Laugh~
-@10238 = ~Charge~
-@10239 = ~Peak speed~
-@10240 = ~Gradually increases movement for 5 rounds. Peak speed is reached after 2 rounds and lasts 3 rounds. 
+@10215 = ~Summon Giant Poisonous Snake~
+@10216 = ~Nereids are 85% likely to have a pet that tries to protect its master.~
+@10217 = ~Watery Fist~
+@10218 = ~Form the water into the shape of a fist, and cause it to strike and inflict 1d4 points of damage.~
+@10219 = ~Flesh Golem~
+@10220 = ~Wax Golem~
+@10221 = ~Clay Golem~
+@10222 = ~Lesser Clay Golem~
+@10223 = ~Greater Clay Golem~
+@10224 = ~Stone Golem~
+@10225 = ~Lesser Stone Golem~
+@10226 = ~Iron Golem~
+@10227 = ~Adamantite Golem~
+@10228 = ~Bone Golem~
+@10229 = ~Juggernaut Golem~
+@10230 = ~Snow Golem~
+@10231 = ~Magic Golem~
+@10232 = ~Sand Golem~
+@10233 = ~Magical Blast~
+@10234 = ~Haste~
+@10235 = ~Hideous Laugh~
+@10236 = ~Charge~
+@10237 = ~Peak speed~
+@10238 = ~Gradually increases movement for 5 rounds. Peak speed is reached after 2 rounds and lasts 3 rounds. 
 Attacks during peak speed inflict 10d10 crushing damage.~
-@10241 = ~End charge~
-@10242 = ~Cloud Of Poisonous Gas~
-@10243 = ~The gas cloud fills a 10-foot cube directly in front of it, which dissipates by the following round, assuming there is somewhere for the gas to go.~
-@10244 = ~Wild Magic Flare~
-@10245 = ~~
-@10246 = ~Cone of Cold
+@10239 = ~End charge~
+@10240 = ~Cloud Of Poisonous Gas~
+@10241 = ~The gas cloud fills a 10-foot cube directly in front of it, which dissipates by the following round, assuming there is somewhere for the gas to go.~
+@10242 = ~Wild Magic Flare~
+@10243 = ~~
+@10244 = ~Cone of Cold
 Casting Time: 1
 Saving Throw: Breath half
 When this spell is cast, it causes a cone-shaped spray of extreme cold to spring forth.
 The cone is 30 feet long and spread out in a horizontal arc of 60 degrees in front of the caster.
 It drains heat and causes 10d4+10 cold damage, with a save vs. breath at -4 allowed for half damage.
 Stronger Snow Golems will do 15d4+15 cold damage~
-@10247 = ~Ogre~
-@10248 = ~Ogre Berserker~
-@10249 = ~Ogre Mage~
-@10250 = ~Half Ogre~
-@10251 = ~Ogre Shaman~
-@10252 = ~Ogrillon~
-@10253 = ~Giant Flail~
-@10254 = ~Naginata~
-@10255 = ~Similar to the glaive, the naginata is a pole weapon. Naginata were originally used by the samurai class.
+@10245 = ~Ogre~
+@10246 = ~Ogre Berserker~
+@10247 = ~Ogre Mage~
+@10248 = ~Half Ogre~
+@10249 = ~Ogre Shaman~
+@10250 = ~Ogrillon~
+@10251 = ~Giant Flail~
+@10252 = ~Naginata~
+@10253 = ~Similar to the glaive, the naginata is a pole weapon. Naginata were originally used by the samurai class.
 STATISTICS:
 Damage: 1D12
 Damage type: slashing
 Weight: 15
 Speed Factor: 8
 Proficiency Type: Halberds~
-@10256 = ~Cone of Cold
+@10254 = ~Cone of Cold
 Casting Time: 1
 Saving Throw: Breath half
 When this spell is cast, it causes a cone-shaped spray of extreme cold to spring forth.
 The cone is 60 feet long with a terminal diameter of 20 feet.
 It drains heat and causes 8d8 cold damage, with a save vs. breath at -4 allowed for half damage.~
-@10257 = ~Fly~
-@10258 = ~The creature affected is able to move vertically and horizontally at a rate of 18.
+@10255 = ~Fly~
+@10256 = ~The creature affected is able to move vertically and horizontally at a rate of 18.
 This effectively prevents ground-based spells such as Earthquake, Entangle, Grease and Web from affecting the creature.
 Furthermore, creatures with this ability can cross lava and acid pools without taking damage by hovering above them.~
-@10259 = ~Gaseous form~
-@10260 = ~The gaseous form cannot be physically harmed except by magical fires or lightning, in which case damage is normal, but the gaseous creature may be affected by mind-related attacks such as charm, hold or suggestion spells.~
-@10261 = ~Treant~
-@10262 = ~Treant (11 HD)~
-@10263 = ~Treant (9 HD)~
-@10264 = ~Treant (7 HD)~
-@10265 = ~Treant (5 HD)~
-@10266 = ~Black Pudding~
-@10267 = ~White Pudding~
-@10268 = ~Fission Slime~
-@10269 = ~Mustard Jelly~
-@10270 = ~Smaller Mustard Jelly~
-@10271 = ~Gray Ooze~
-@10272 = ~Green Slime~
-@10273 = ~Ochre Jelly~
-@10274 = ~Olive Slime~
-@10275 = ~Olive Slime Creature~
-@10276 = ~Slithering Tracker~
-@10277 = ~Slime Split~
-@10278 = ~Lightning bolts and blows from weapons divide them into smaller puddings, each able to attack exactly as the original pudding. Smallest pudding does the same damage as the largest.~
-@10279 = ~This large creature can divide itself at will into two smaller, faster halves (movement rate 18). Each is capable of attacking, but has only half the hit points the creature had before dividing.~
-@10280 = ~Attach itself to living flesh~
-@10281 = ~Attaches itself to living flesh and in 4 melee rounds turns the creature into green slime (no resurrection possible).
+@10257 = ~Gaseous form~
+@10258 = ~The gaseous form cannot be physically harmed except by magical fires or lightning, in which case damage is normal, but the gaseous creature may be affected by mind-related attacks such as charm, hold or suggestion spells.~
+@10259 = ~Treant~
+@10260 = ~Treant (11 HD)~
+@10261 = ~Treant (9 HD)~
+@10262 = ~Treant (7 HD)~
+@10263 = ~Treant (5 HD)~
+@10264 = ~Black Pudding~
+@10265 = ~White Pudding~
+@10266 = ~Fission Slime~
+@10267 = ~Mustard Jelly~
+@10268 = ~Smaller Mustard Jelly~
+@10269 = ~Gray Ooze~
+@10270 = ~Green Slime~
+@10271 = ~Ochre Jelly~
+@10272 = ~Olive Slime~
+@10273 = ~Olive Slime Creature~
+@10274 = ~Slithering Tracker~
+@10275 = ~Slime Split~
+@10276 = ~Lightning bolts and blows from weapons divide them into smaller puddings, each able to attack exactly as the original pudding. Smallest pudding does the same damage as the largest.~
+@10277 = ~This large creature can divide itself at will into two smaller, faster halves (movement rate 18). Each is capable of attacking, but has only half the hit points the creature had before dividing.~
+@10278 = ~Attach itself to living flesh~
+@10279 = ~Attaches itself to living flesh and in 4 melee rounds turns the creature into green slime (no resurrection possible).
 Only a cure disease spell can prevent the death of the target.~
-@10282 = ~Attaches itself to living flesh and in 1 day turns the creature into an olive slime creature (no resurrection possible).
+@10280 = ~Attaches itself to living flesh and in 1 day turns the creature into an olive slime creature (no resurrection possible).
 Only a cure disease spell can prevent the death of the target.~
-@10283 = ~Toxic Vapors~
-@10284 = ~Unleash a toxic vapor over a 10-foot radius.
+@10281 = ~Toxic Vapors~
+@10282 = ~Unleash a toxic vapor over a 10-foot radius.
 Those near the jelly must roll a saving throw vs. poison each round.
 Those who fail the saving throw become lethargic.
 Lethargic characters are unable to attack or cast spells, but can still move at half-normal speed.
 The toxic effects last for two rounds.~
-@10285 = ~Lightning bolts and blows from weapons divide them into smaller puddings, each able to attack exactly as the original pudding. Smallest pudding does the same damage as the largest.
+@10283 = ~Lightning bolts and blows from weapons divide them into smaller puddings, each able to attack exactly as the original pudding. Smallest pudding does the same damage as the largest.
 Immune to acid
 Immune to cold
 Immune to poison
 Electricity Resistance: 90%~
-@10286 = ~This large creature can divide itself at will into two smaller, faster halves (movement rate 18). Each is capable of attacking, but has only half the hit points the creature had before dividing.
+@10284 = ~This large creature can divide itself at will into two smaller, faster halves (movement rate 18). Each is capable of attacking, but has only half the hit points the creature had before dividing.
 Immune to lightning
 Immune to non-magical weapons
 Immune to magic missiles spell
 Resistance to cold (50%)
 Magic Resistance: 10%~
-@10287 = ~They divide into smaller slimes on death, except if they recieved fire damage.
+@10285 = ~They divide into smaller slimes on death, except if they recieved fire damage.
 Immune to lightning
 Immune to non-magical weapons
 Immune to magic missiles spell
 Resistance to cold (50%)
 Magic Resistance: 10%~
-@10288 = ~Gargantuan Spider~
-@10289 = ~Ghostwalk Spider~
-@10290 = ~Giant Spider~
-@10291 = ~Hairy Spider~
-@10292 = ~Huge Spider~
-@10293 = ~Hunting Spider~
-@10294 = ~Phase Spider~
-@10295 = ~Sword Spider~
-@10296 = ~Vortex Spider~
-@10297 = ~Wraith Spider~
-@10298 = ~Leg~
-@10299 = ~Can switch in a ghostly form and becomes incorporeal but can't poison its target while in this form.
+@10286 = ~Gargantuan Spider~
+@10287 = ~Ghostwalk Spider~
+@10288 = ~Giant Spider~
+@10289 = ~Hairy Spider~
+@10290 = ~Huge Spider~
+@10291 = ~Hunting Spider~
+@10292 = ~Phase Spider~
+@10293 = ~Sword Spider~
+@10294 = ~Vortex Spider~
+@10295 = ~Wraith Spider~
+@10296 = ~Leg~
+@10297 = ~Can switch in a ghostly form and becomes incorporeal but can't poison its target while in this form.
 True sight~
-@10300 = ~Phase out~
-@10301 = ~Phase out of the Prime material plane, going invisible until the next phase in.~
-@10302 = ~Leap~
-@10303 = ~Leaps horizontally as far as 30 feet.~
-@10304 = ~Leap Attack~
-@10305 = ~Leaps horizontally as far as 30 feet.
+@10298 = ~Phase out~
+@10299 = ~Phase out of the Prime material plane, going invisible until the next phase in.~
+@10300 = ~Leap~
+@10301 = ~Leaps horizontally as far as 30 feet.~
+@10302 = ~Leap Attack~
+@10303 = ~Leaps horizontally as far as 30 feet.
 Gains Impaling Attack ability for one round.
 If the attack is successful, the victim is struck by 4 legs. 
 If the spider's leap is greater than 20 feet, each leg receives a +1 bonus to damage. 
 Any upward attack against the leaping spider receives a -4 to the attack roll, due to the impaling blades which protect the spider.~
-@10306 = ~Impaling Attack~
-@10307 = ~Web Tangle~
-@10308 = ~The spider can shoot web strands up to 5 feet to bind a foe.
+@10304 = ~Impaling Attack~
+@10305 = ~Web Tangle~
+@10306 = ~The spider can shoot web strands up to 5 feet to bind a foe.
 Characters in contact with the webs must make a saving throw vs. paralyzation or be immobilized by the web for 3 rounds.~
-@10309 = ~The spider can shoot invisible web strands up to 5 feet to bind a foe.
+@10307 = ~The spider can shoot invisible web strands up to 5 feet to bind a foe.
 Characters in contact with the webs must make a saving throw vs. paralyzation at -2 or be immobilized by the web for 3 rounds.
 While restrained in this way, the target is invisible.~
-@10310 = ~These creatures create webs that glow with an eerie dim green light. Anyope touching a web will sustain 1d4 points of damage from the numbing cold of the strands.
+@10308 = ~These creatures create webs that glow with an eerie dim green light. Anyope touching a web will sustain 1d4 points of damage from the numbing cold of the strands.
 Characters in contact with the webs must also make a saving throw vs. paralyzation or be immobilized by the web for 4 rounds, sustaining cold damage for each round in the web.~
-@10311 = ~Wolf~
-@10312 = ~Dire Wolf~
-@10313 = ~Shade Dire Wolf~
-@10314 = ~Dread Wolf~
-@10315 = ~Vampiric Wolf~
-@10316 = ~Winter Wolf~
-@10317 = ~Worg~
-@10318 = ~Undead
+@10309 = ~Wolf~
+@10310 = ~Dire Wolf~
+@10311 = ~Shade Dire Wolf~
+@10312 = ~Dread Wolf~
+@10313 = ~Vampiric Wolf~
+@10314 = ~Winter Wolf~
+@10315 = ~Worg~
+@10316 = ~Undead
 Dread wolf regenerates like a troll, regaining 3 hp per round after the first combat round.
 Only acid, fire, or total dismemberment will inflict permanent damage.
 It is also immune to cold-based spells. Electricity-based spells cause only half damage.
 Total dismemberment occurs when the creature's negative hit-point total is equal to or greater than its full positive hit-point total.
 However, the creature continues to fight until it reaches -10 hp. It then goes down until it regenerates to at least 0 hit points.~
-@10319 = ~Dread Wolf down state~
-@10320 = ~A down dread wolf is immune to everything but fire and acid.~
-@10321 = ~Stream of frost~
-@10322 = ~Unleash a stream of frost, causing 6d4 points of damage to everything within 10 feet. A save vs. breath weapon is allowed for half damage.~
-@10323 = ~Rotting Disease~
-@10324 = ~Dread wolves cause a nasty rotting disease that can infect a bitten opponent who fails a save vs. poison within one hour of the fight.
+@10317 = ~Dread Wolf down state~
+@10318 = ~A down dread wolf is immune to everything but fire and acid.~
+@10319 = ~Stream of frost~
+@10320 = ~Unleash a stream of frost, causing 6d4 points of damage to everything within 10 feet. A save vs. breath weapon is allowed for half damage.~
+@10321 = ~Rotting Disease~
+@10322 = ~Dread wolves cause a nasty rotting disease that can infect a bitten opponent who fails a save vs. poison within one hour of the fight.
 He loses 1 hp per hour until death.~
-@10325 = ~Minotaur~
-@10326 = ~Huge Axe~
-@10327 = ~Huge Axe
+@10323 = ~Minotaur~
+@10324 = ~Huge Axe~
+@10325 = ~Huge Axe
 STATISTICS:
 Damage: 1D10+2
 Damage type: slashing
 Weight: 15
 Speed Factor: 8
 Proficiency Type: Halberds~
-@10328 = ~Headbutt~
-@10329 = ~Charge~
-@10330 = ~If a minotaur is 30 feet or more from its opponent, it can lower its head and charge against any creature that is at least 6 feet tall.
+@10326 = ~Headbutt~
+@10327 = ~Charge~
+@10328 = ~If a minotaur is 30 feet or more from its opponent, it can lower its head and charge against any creature that is at least 6 feet tall.
 If successful, the charge causes double head-butt damage~
-@10331 = ~Ettercap~
-@10332 = ~Wyvern~
-@10333 = ~Baby Wyvern~
-@10334 = ~Greater Wyvern~
-@10335 = ~Red Wyvern Drake~
-@10336 = ~Baneguard~
-@10337 = ~Blink~
-@10338 = ~Banshee~
-@10339 = ~The mere sight of one causes fear, unless a successful saving throw vs. spell is rolled.
+@10329 = ~Ettercap~
+@10330 = ~Wyvern~
+@10331 = ~Baby Wyvern~
+@10332 = ~Greater Wyvern~
+@10333 = ~Red Wyvern Drake~
+@10334 = ~Baneguard~
+@10335 = ~Blink~
+@10336 = ~Banshee~
+@10337 = ~The mere sight of one causes fear, unless a successful saving throw vs. spell is rolled.
 Those who fail must flee in terror for 10 rounds and are 50% likely to drop any items they were carrying in their hands.~
-@10340 = ~Death Wail~
-@10341 = ~Any creature within 30 feet of a groaning spirit when she keens must roll a saving throw vs. death magic.
+@10338 = ~Death Wail~
+@10339 = ~Any creature within 30 feet of a groaning spirit when she keens must roll a saving throw vs. death magic.
 Those who fail die immediately, their faces contorted in horror.~
-@10342 = ~Bonebat~
-@10343 = ~Bonebat's Touch~
-@10344 = ~A bonebat's bite also paralyzes all living creatures except elves for 6 rounds, unless a successful saving throw vs. paralyzation is made.~
-@10345 = ~Death Knight~
-@10346 = ~It constantly generates fear in a 5-foot radius.~
-@10347 = ~Wall of Ice~
-@10348 = ~This causes a horizontal sheet to fall upon opponents. The sheet covers a 10-foot-square area per caster level.
+@10340 = ~Bonebat~
+@10341 = ~Bonebat's Touch~
+@10342 = ~A bonebat's bite also paralyzes all living creatures except elves for 6 rounds, unless a successful saving throw vs. paralyzation is made.~
+@10343 = ~Death Knight~
+@10344 = ~It constantly generates fear in a 5-foot radius.~
+@10345 = ~Wall of Ice~
+@10346 = ~This causes a horizontal sheet to fall upon opponents. The sheet covers a 10-foot-square area per caster level.
 The sheet has the same effect as an ice storm's hail stones—3d10 points of damage inflicted to creatures beneath it.~
-@10349 = ~Unholy Fireball~
-@10350 = ~A fireball is an explosive burst of flame that detonates with a low roar, delivering 20d6 points of damage. The death knight points his finger and speaks the range (distance and height) at which the fireball is to burst. A streak flashes from the pointing digit and, unless it impacts upon a material body or solid barrier prior to attaining the prescribed range, blossoms into the fireball (an early impact results in an early detonation). Creatures who fail their saving throw vs. breath at -2 suffer full damage from the blast. Those who roll successful saving throws manage to dodge, fall flat, or roll aside, each receiving half damage.~
-@10351 = ~Death Shade~
-@10352 = ~Ghast~
-@10353 = ~Ghast's Touch~
-@10354 = ~Their touch causes humanoids to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 7 rounds.~
-@10355 = ~Carrion Stench~
-@10356 = ~Ghasts exude a carrion stench in a 10' radius which causes retching and nausea unless a saving throw versus poison is made.
+@10347 = ~Unholy Fireball~
+@10348 = ~A fireball is an explosive burst of flame that detonates with a low roar, delivering 20d6 points of damage. The death knight points his finger and speaks the range (distance and height) at which the fireball is to burst. A streak flashes from the pointing digit and, unless it impacts upon a material body or solid barrier prior to attaining the prescribed range, blossoms into the fireball (an early impact results in an early detonation). Creatures who fail their saving throw vs. breath at -2 suffer full damage from the blast. Those who roll successful saving throws manage to dodge, fall flat, or roll aside, each receiving half damage.~
+@10349 = ~Death Shade~
+@10350 = ~Ghast~
+@10351 = ~Ghast's Touch~
+@10352 = ~Their touch causes humanoids to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 7 rounds.~
+@10353 = ~Carrion Stench~
+@10354 = ~Ghasts exude a carrion stench in a 10' radius which causes retching and nausea unless a saving throw versus poison is made.
 Those failing to make this save will attack at a penalty of -2.~
-@10357 = ~Affected by Ghast's carrion stench~
-@10358 = ~Ghost~
-@10359 = ~Ghost's Touch~
-@10360 = ~Their touch drains two life energy levels from the victim.~
-@10361 = ~Fear Aura~
-@10362 = ~The supernatural power of a ghost is such, however, that the mere sight of one causes any humanoid being to age 10 years and flee in panic for 8 turns unless a saving throw versus spell is made.
+@10355 = ~Affected by Ghast's carrion stench~
+@10356 = ~Ghost~
+@10357 = ~Ghost's Touch~
+@10358 = ~Their touch drains two life energy levels from the victim.~
+@10359 = ~Fear Aura~
+@10360 = ~The supernatural power of a ghost is such, however, that the mere sight of one causes any humanoid being to age 10 years and flee in panic for 8 turns unless a saving throw versus spell is made.
 Priests above 6th level are immune to this effect, and all other humanoids above 8th level may add +2 to their saving throws.~
-@10363 = ~Frightened~
-@10364 = ~Ghoul~
-@10365 = ~Ghoul Lord~
-@10366 = ~Ghoul's Touch~
-@10367 = ~Their touch causes humanoids (excluding elves) to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 5 rounds.~
-@10368 = ~Ghoul Lord's Touch~
-@10369 = ~Their touch causes humanoids to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 10 rounds.~
-@10370 = ~Rotting Disease~
-@10371 = ~Loose 10 hit points every 8 hours and 4 point of Constitution and Charisma.~
-@10372 = ~Aura of Evil~
-@10373 = ~Ghoul lords do radiate an aura of evil. In fact, this effect is so potent that those of good alignment suffer a -4 on all attack rolls when within 30 feet of these creatures.~
-@10374 = ~Affected by Ghoul Lord's evil aura~
-@10375 = ~Mummy~
-@10376 = ~Greater Mummy~
-@10377 = ~Rotting Disease~
-@10378 = ~The scabrous touch infects the victim with a rotting disease which is fatal in 6 days.
+@10361 = ~Frightened~
+@10362 = ~Ghoul~
+@10363 = ~Ghoul Lord~
+@10364 = ~Ghoul's Touch~
+@10365 = ~Their touch causes humanoids (excluding elves) to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 5 rounds.~
+@10366 = ~Ghoul Lord's Touch~
+@10367 = ~Their touch causes humanoids to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 10 rounds.~
+@10368 = ~Rotting Disease~
+@10369 = ~Loose 10 hit points every 8 hours and 4 point of Constitution and Charisma.~
+@10370 = ~Aura of Evil~
+@10371 = ~Ghoul lords do radiate an aura of evil. In fact, this effect is so potent that those of good alignment suffer a -4 on all attack rolls when within 30 feet of these creatures.~
+@10372 = ~Affected by Ghoul Lord's evil aura~
+@10373 = ~Mummy~
+@10374 = ~Greater Mummy~
+@10375 = ~Rotting Disease~
+@10376 = ~The scabrous touch infects the victim with a rotting disease which is fatal in 6 days.
 For each day the rot progresses, the victim permanently loses 2 points of Charisma.
 The disease can be cured only with a cure disease spell.
 Cure wounds spells have no effect on a person inflicted with mummy rot.~
-@10379 = ~The scabrous touch infects the victim with a rotting disease which is fatal in 48 hours.
+@10377 = ~The scabrous touch infects the victim with a rotting disease which is fatal in 48 hours.
 Every 8 hours, the victim permanently loses 2 points of Charisma and 1 point each of Strength and Constitution.
 The disease can be cured only with a cure disease spell.
 Cure wounds spells have no effect on a person inflicted with mummy rot.~
-@10380 = ~Stricken by mummy rot~
-@10381 = ~Close to dying from mummy rot~
-@10382 = ~Succumbs to mummy rot~
-@10383 = ~Fear Aura~
-@10384 = ~The mere sight of a mummy causes such terror in any creature that a saving throw versus spell must be made or the victim becomes paralyzed with fright for 3 rounds.
+@10378 = ~Stricken by mummy rot~
+@10379 = ~Close to dying from mummy rot~
+@10380 = ~Succumbs to mummy rot~
+@10381 = ~Fear Aura~
+@10382 = ~The mere sight of a mummy causes such terror in any creature that a saving throw versus spell must be made or the victim becomes paralyzed with fright for 3 rounds.
 Humans save against mummies at an additional +2.~
-@10385 = ~The mere sight of a greater mummy causes such terror in any creature that a saving throw versus spell at -3 must be made or the victim becomes paralyzed with fright for 4 rounds.
+@10383 = ~The mere sight of a greater mummy causes such terror in any creature that a saving throw versus spell at -3 must be made or the victim becomes paralyzed with fright for 4 rounds.
 Humans save against mummies at an additional +2.~
-@10386 = ~Frightened~
-@10387 = ~Shadow~
-@10388 = ~Greater Shadow~
-@10389 = ~Skeleton~
-@10390 = ~Archer Skeleton~
-@10391 = ~Skeleton Monster~
-@10392 = ~Giant Skeleton~
-@10393 = ~Spike Skeleton~
+@10384 = ~Frightened~
+@10385 = ~Shadow~
+@10386 = ~Greater Shadow~
+@10387 = ~Skeleton~
+@10388 = ~Skeleton Archer~
+@10389 = ~Skeleton Monster~
+@10390 = ~Giant Skeleton~
+@10391 = ~Spike Skeleton~
+@10392 = ~Skeleton Mage~
+@10393 = ~Skeleton Cleric~
 @10394 = ~Skeleton Warrior~
 @10395 = ~The mere sight of a skeleton warrior causes any creature with fewer than 5 Hit Dice to flee in panic.~
 @10396 = ~Spectre~
@@ -566,26 +566,29 @@ In gaseous form, it is immune to all damage except fire, to which it is vulnerab
 A vampire reduced to 0 hit points isn't destroyed either: it assumes gaseous form and flees to its sanctuary.~
 @10430 = ~Vampire Form~
 @10431 = ~The vampire takes back its own form at will, ending a wolf, bat or gaseous form early: for instance once a bat has flown over its foes to the victim it wants to drain.~
-@10432 = ~Wight~
-@10433 = ~Wight's Touch~
-@10434 = ~Their touch drains one life energy level from the victim.~
-@10435 = ~Wraith~
-@10436 = ~Wraith's Touch~
+@10432 = ~Revenant~
+@10433 = ~Paralyzing Gaze~
+@10434 = ~Those who stare into the revenant's eyes must save vs. spell or be paralyzed with terror for 2d4 rounds.~
+@10435 = ~Wight~
+@10436 = ~Wight's Touch~
 @10437 = ~Their touch drains one life energy level from the victim.~
-@10438 = ~Zombie~
-@10439 = ~Zombie Monster~
-@10440 = ~Ju-ju Zombie~
-@10441 = ~Sea Zombie~
-@10442 = ~Zombie Lord~
-@10443 = ~Disease~
-@10444 = ~The putrid water that drips from the drowned ones contains many bacteria, causing a severe disease in the victim.
+@10438 = ~Wraith~
+@10439 = ~Wraith's Touch~
+@10440 = ~Their touch drains one life energy level from the victim.~
+@10441 = ~Zombie~
+@10442 = ~Zombie Monster~
+@10443 = ~Ju-ju Zombie~
+@10444 = ~Sea Zombie~
+@10445 = ~Zombie Lord~
+@10446 = ~Disease~
+@10447 = ~The putrid water that drips from the drowned ones contains many bacteria, causing a severe disease in the victim.
  The character's rotting skin and systemic infection cause constant agony. They suffer a -2 penalty to their Armor Class and a -2 penalty to all attack rolls due to extreme physical weakness.~
-@10445 = ~Stricken by zombie rot~
-@10446 = ~Stench Of Decay~
-@10447 = ~Their visage and the stench of decay surrounding them are so disgusting that anyone seeing a drowned one or coming within 20 feet of one must roll a saving throw vs. poison. 
+@10448 = ~Stricken by zombie rot~
+@10449 = ~Stench Of Decay~
+@10450 = ~Their visage and the stench of decay surrounding them are so disgusting that anyone seeing a drowned one or coming within 20 feet of one must roll a saving throw vs. poison. 
 A failed saving throw indicates that the character is nauseated, suffering a -1 penalty to his attack roll and a +1 penalty to his AC for 5 rounds~
-@10448 = ~Odor of Death~
-@10449 = ~The odor of death surrounding the zombie lord is so potent it causes horrible effects in those who breathe it. On the first round a character comes within 30 yards, he must save vs. poison or be affected in some way. 
+@10451 = ~Odor of Death~
+@10452 = ~The odor of death surrounding the zombie lord is so potent it causes horrible effects in those who breathe it. On the first round a character comes within 30 yards, he must save vs. poison or be affected in some way. 
 The following results are possible:
 - Weakness (as the spell)
 - Cause disease (as the spell)
@@ -593,29 +596,70 @@ The following results are possible:
 - Contagion (as the spell)
 - Character unable to act for 1d4 rounds due to nausea and vomiting
 - Character dies instantly and becomes a zombie under control of the zombie lord~
-@10450 = ~Weakness~
-@10451 = ~Contagion~
-@10452 = ~Nausea~
-@10453 = ~Death~
-@10454 = ~Strength Disease~
-@10455 = ~Constitution Disease~
-@10456 = ~Animate Dead~
-@10457 = ~Any living creature with fewer Hit Dice than the zombie lord can be attacked in this manner. 
+@10453 = ~Weakness~
+@10454 = ~Contagion~
+@10455 = ~Nausea~
+@10456 = ~Death~
+@10457 = ~Strength Disease~
+@10458 = ~Constitution Disease~
+@10459 = ~Animate Dead~
+@10460 = ~Any living creature with fewer Hit Dice than the zombie lord can be attacked in this manner. 
 A target who fails a saving throw vs. death is slain. 
 In 2 rounds, the slain creature rises as a zombie under the zombie lord's command.~
-@10458 = ~Ettin~
-@10459 = ~Large Spiked Club~
-@10460 = ~Giant Poisonous Snake~
-@10461 = ~Vampyre~
-@10462 = ~Foul Toxin~
-@10463 = ~The vampyre's bite inflicts 1d6 piercing damage, and its saliva carries a foul toxin.
+@10461 = ~Ettin~
+@10462 = ~Large Spiked Club~
+@10463 = ~Giant Poisonous Snake~
+@10464 = ~Vampyre~
+@10465 = ~Foul Toxin~
+@10466 = ~The vampyre's bite inflicts 1d6 piercing damage, and its saliva carries a foul toxin.
 Those bitten must save vs. poison or be charmed for 1 turn, at a -1 penalty for every 2 points of damage done by the bite (rounded up).~
-@10464 = ~This spell can only be cast outdoor~
-@10465 = ~Restrained~
-@10466 = ~Grab~
-@10467 = ~Grabbed~
-@10468 = ~Call Woodland Beeings~
-@10469 = ~Call Woodland Beings
+@10467 = ~Shade~
+@10468 = ~Shadow Images~
+@10469 = ~Once a turn, the shade creates shadow images of itself, as a mirror image spell cast at its level, except that 1d4+3 images appear.~
+@10470 = ~Shadow Blink~
+@10471 = ~Quasi-Real Images~
+@10472 = ~The shade creates 1d4 duplicates of itself, as a demishadow monsters spell cast at its level, under its mental control. 
+Drawn from the Plane of Shadow, they are partly real: they have only 40% of the shade's hit points, and deal 40% of its damage to those who see through them, its full damage to those who believe them (a save vs. spell when first hit).
+They share the shade's nature, but none of its spell-like abilities.~
+@10473 = ~Shadow Fiend~
+@10474 = ~Leap~
+@10475 = ~When it surprises its victim from the shadows, the shadow fiend springs on it from up to 30 feet away and strikes with its four claws (1d6 each). It can't bite during the leap.~
+@10476 = ~Leap Attack~
+@10477 = ~Magic Jar~
+@10478 = ~Once per encounter, the shadow fiend tries to take control of a creature within 30 feet. The target must save vs. spell or be dominated for 5 turns.
+If the target saves, the shadow fiend is stunned for 1 round.~
+@10479 = ~Stunned!~
+@10480 = ~Draining Touch~
+@10481 = ~Its claws drain one life energy level from the victim.~
+@10482 = ~This spell can only be cast outdoor~
+@10483 = ~Restrained~
+@10484 = ~Grab~
+@10485 = ~Grabbed~
+@10486 = ~Grab and hold your target. The grip ends when the grabber dies.~
+@10487 = ~A successful saving throw avoids the grab.~
+@10488 = ~The target breaks free with a successful saving throw, one every round.~
+@10489 = ~The target breaks free with a successful Strength check (1d20 at or under its Strength), one every round.~
+@10490 = ~The target can not break free.~
+@10491 = ~Strength check successful~
+@10492 = ~Strength check failed~
+@10493 = ~Grabbed creature will suffer these effects:
+- can not move
+- loose armor class from dexterity bonus
+- -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
+- -4 THAC0~
+@10494 = ~- can not attack nor cast spells (the grip holds its arm)~
+@10495 = ~The grabber heals as much as the grip's damage.~
+@10496 = ~The grabber can not move while holding its target.~
+@10497 = ~The grabber can neither move nor attack while holding its target: the grip is its attack.~
+@10498 = ~The grabber can not move while holding its target, but keeps attacking with its other hand.~
+@10499 = ~Its grip ends when it dies: the creatures it holds are freed.~
+@10500 = ~Trip~
+@10501 = ~Tripped~
+@10502 = ~Quasi-Real~
+@10503 = ~Believes the shadow~
+@10504 = ~Sees through the shadow~
+@10505 = ~Call Woodland Beeings~
+@10506 = ~Call Woodland Beings
 (Conjuration, Summoning)
 Level: 4
 Sphere: Animal, Summoning
@@ -666,8 +710,8 @@ HP 117, AC 0, THAC0 11, -25% fire resistance
 STR 23, DEX 8, CON 21, INT 12, WIS 16, CHA 12
 HP 142, AC 0, THAC0 9, -25% fire resistance
 2 Attacks Per Round, 4d6 crushing~
-@10470 = ~Color Spray~
-@10471 = ~Color Spray (Alteration)
+@10507 = ~Color Spray~
+@10508 = ~Color Spray (Alteration)
 Level: 1
 Range: 30 feet
 Duration: Special
@@ -681,8 +725,8 @@ Blind or unseeing creatures are not affected.
 Creatures that are not allowed a saving throw, or that fail their saving throw, and whose level is below or equal to the level of the caster are struck unconscious for 4 rounds;
 those whose level is 1 or 2 greater than the level of the caster are struck blind for 2 rounds;
 those that are 3 or more levels above the level of the caster are disoriented and unable to think or act coherently for 1 round.~
-@10472 = ~Dimension Door~
-@10473 = ~Dimension Door (Alteration)
+@10509 = ~Dimension Door~
+@10510 = ~Dimension Door (Alteration)
 Level: 4
 Range: 900
 Duration: Instant
@@ -694,173 +738,173 @@ This spell transports the caster to any designated place that is already known t
 The caster always arrives at exactly the spot desired by simply visualizing an area that he is familiar with.
 When the spell is cast, a dimensional portal opens up in front of the caster, which he immediately steps through.
 Upon passing through the portal, the caster finds himself at his chosen destination.~
-@10474 = ~Cone of Cold~
-@10475 = ~Abi-Dalzim's Horrid Wilting~
-@10476 = ~Acid Fog~
-@10477 = ~Chill Touch~
-@10478 = ~Deafness~
-@10479 = ~Death Spell~
-@10480 = ~Sound Burst~
-@10481 = ~Delayed Blast Fireball~
-@10482 = ~Dragon's Breath~
-@10483 = ~Globe of Invulnerability~
-@10484 = ~Grease~
-@10485 = ~Incendiary Cloud~
-@10486 = ~Larloch's Energy Drain~
-@10487 = ~Larloch's Minor Drain~
-@10488 = ~Maze~
-@10489 = ~Meteor Swarm~
-@10490 = ~Minor Lightning Bolt~
-@10491 = ~Polymorph Other~
-@10492 = ~Ray of Enfeeblement~
-@10493 = ~Invisibility~
-@10494 = ~Improved Invisibility~
-@10495 = ~Domination~
-@10496 = ~Dire Charm~
-@10497 = ~Charm Person~
-@10498 = ~Power Word Sleep~
-@10499 = ~Power Word Blind~
-@10500 = ~Power Word Stun~
-@10501 = ~Power Word Kill~
-@10502 = ~Sleep~
-@10503 = ~Darkness 15' Radius~
-@10504 = ~Slow~
-@10505 = ~Web~
-@10506 = ~Detect Invisibility~
-@10507 = ~Horror~
-@10508 = ~Spook~
-@10509 = ~Wail Of The Banshee~
-@10510 = ~Ice Storm~
-@10511 = ~Dispel Magic~
-@10512 = ~Magic Missiles~
-@10513 = ~Chromatic Orb~
-@10514 = ~Vocalize~
-@10515 = ~Glitterdust~
-@10516 = ~Spell Thrust~
-@10517 = ~Minor Spell Deflection~
-@10518 = ~Mirror Images~
-@10519 = ~Monster Summoning 1~
-@10520 = ~Monster Summoning 2~
-@10521 = ~Monster Summoning 3~
-@10522 = ~Monster Summoning 4~
-@10523 = ~Monster Summoning 5~
-@10524 = ~Monster Summoning 6~
-@10525 = ~Monster Summoning 7~
-@10526 = ~Monster Summoning 8~
-@10527 = ~Haste~
-@10528 = ~Stinking Cloud~
-@10529 = ~Melf Acid Arrow~
-@10530 = ~Breach~
-@10531 = ~Fire Shield~
-@10532 = ~Confusion~
-@10533 = ~Lightning Bolt~
-@10534 = ~Flame Arrow~
-@10535 = ~Obscuring Mist~
-@10536 = ~Agannazar's Scorcher~
-@10537 = ~Burning Hands~
-@10538 = ~Combust~
-@10539 = ~Protection From Missiles~
-@10540 = ~Vitriolic Sphere~
-@10541 = ~Mordenkainen's Force Missiles~
-@10542 = ~Teleport Field~
-@10543 = ~Minor Globe Of Invulnerability~
-@10544 = ~Stoneskin~
-@10545 = ~Fireburst~
-@10546 = ~Cloudkill~
-@10547 = ~Shadow Door~
-@10548 = ~Chain Lightning~
-@10549 = ~Protection From Magical Weapons~
-@10550 = ~Blur~
-@10551 = ~Emotion Hopelessness~
-@10552 = ~Greater Malison~
-@10553 = ~Shield~
-@10554 = ~Feeblemind~
-@10555 = ~SkullTrap~
-@10556 = ~Symbol of Fear~
-@10557 = ~Summon Shadow~
-@10558 = ~Hold Monster~
-@10559 = ~Vampiric Touch~
-@10560 = ~Shroud Of Flame~
-@10561 = ~Flesh to Stone~
-@10562 = ~Shapeshift: Mustard Jelly~
-@10563 = ~Shapeshift: Natural Form~
-@10564 = ~Shapeshift: Flind~
-@10565 = ~Shapeshift: Ogre~
-@10566 = ~Shapeshift: Spider~
-@10567 = ~Shapeshift: Brown Bear~
-@10568 = ~Shapeshift: Black Bear~
-@10569 = ~Shapeshift: Wolf~
-@10570 = ~Spirit Snake~
-@10571 = ~Spirit Bear~
-@10572 = ~Spirit Lion~
-@10573 = ~Spirit Wolf~
-@10574 = ~Shapeshift: Sword Spider~
-@10575 = ~Shapeshift: Baby Wyvern~
-@10576 = ~Shapeshift: Fire Salamander~
-@10577 = ~Charm Person or Mammal~
-@10578 = ~Shapeshift: Werewolf~
-@10579 = ~Shapeshift: Greater Werewolf~
-@10580 = ~Acid Storm~
-@10581 = ~Beltyn's Burning Blood~
-@10582 = ~Blindness~
-@10583 = ~Icelance~
-@10584 = ~Otiluke's Freezing Sphere~
-@10585 = ~Prismatic Spray~
-@10586 = ~Snilloc's Snowball Swarm~
-@10587 = ~Creeping Doom~
-@10588 = ~Cure Critical Wounds~
-@10589 = ~Cure Serious Wounds~
-@10590 = ~Earthquake~
-@10591 = ~Fire Storm~
-@10592 = ~Heal~
-@10593 = ~Insect Plague~
-@10594 = ~Mass Cure~
-@10595 = ~Neutralize Poison~
-@10596 = ~Charm Person or Animal~
-@10597 = ~Hold Person~
-@10598 = ~Hold person or animal~
-@10599 = ~Silence~
-@10600 = ~Call Lightning~
-@10601 = ~Curse~
-@10602 = ~Glyph of Warding~
-@10603 = ~Miscast Magic~
-@10604 = ~Rigid Thinking~
-@10605 = ~Summon Insects~
-@10606 = ~Entangle~
-@10607 = ~Cure Light Wounds~
-@10608 = ~Barkskin~
-@10609 = ~Animal Summoning 1~
-@10610 = ~Animal Summoning 2~
-@10611 = ~Animal Summoning 3~
-@10612 = ~Animal Summoning 4~
-@10613 = ~Animal Summoning 5~
-@10614 = ~Animal Summoning 6~
-@10615 = ~Animal Summoning 7~
-@10616 = ~Bless~
-@10617 = ~Regenerate Light Wounds~
-@10618 = ~Regenerate Moderate Wounds~
-@10619 = ~Regenerate Serious Wounds~
-@10620 = ~Regenerate Critical Wounds~
-@10621 = ~Command~
-@10622 = ~Resist fear~
-@10623 = ~Chant~
-@10624 = ~Poison~
-@10625 = ~Cause Light Wounds~
-@10626 = ~Mass Cause Light Wounds~
-@10627 = ~Slay Living~
-@10628 = ~Waves of Agony~
-@10629 = ~Greater Command~
-@10630 = ~Dolorous Decay~
-@10631 = ~Harm~
-@10632 = ~Magic Resistance~
-@10633 = ~Finger of Death~
-@10634 = ~Wither~
-@10635 = ~Symbol of Death~
-@10636 = ~Symbol of Stunning~
-@10637 = ~Symbol of Weakness~
-@10638 = ~Symbol of Hopelessness~
-@10639 = ~Symbol of Pain~
-@10640 = ~Symbol, Pain
+@10511 = ~Cone of Cold~
+@10512 = ~Abi-Dalzim's Horrid Wilting~
+@10513 = ~Acid Fog~
+@10514 = ~Chill Touch~
+@10515 = ~Deafness~
+@10516 = ~Death Spell~
+@10517 = ~Sound Burst~
+@10518 = ~Delayed Blast Fireball~
+@10519 = ~Dragon's Breath~
+@10520 = ~Globe of Invulnerability~
+@10521 = ~Grease~
+@10522 = ~Incendiary Cloud~
+@10523 = ~Larloch's Energy Drain~
+@10524 = ~Larloch's Minor Drain~
+@10525 = ~Maze~
+@10526 = ~Meteor Swarm~
+@10527 = ~Minor Lightning Bolt~
+@10528 = ~Polymorph Other~
+@10529 = ~Ray of Enfeeblement~
+@10530 = ~Invisibility~
+@10531 = ~Improved Invisibility~
+@10532 = ~Domination~
+@10533 = ~Dire Charm~
+@10534 = ~Charm Person~
+@10535 = ~Power Word Sleep~
+@10536 = ~Power Word Blind~
+@10537 = ~Power Word Stun~
+@10538 = ~Power Word Kill~
+@10539 = ~Sleep~
+@10540 = ~Darkness 15' Radius~
+@10541 = ~Slow~
+@10542 = ~Web~
+@10543 = ~Detect Invisibility~
+@10544 = ~Horror~
+@10545 = ~Spook~
+@10546 = ~Wail Of The Banshee~
+@10547 = ~Ice Storm~
+@10548 = ~Dispel Magic~
+@10549 = ~Magic Missiles~
+@10550 = ~Chromatic Orb~
+@10551 = ~Vocalize~
+@10552 = ~Glitterdust~
+@10553 = ~Spell Thrust~
+@10554 = ~Minor Spell Deflection~
+@10555 = ~Mirror Images~
+@10556 = ~Monster Summoning 1~
+@10557 = ~Monster Summoning 2~
+@10558 = ~Monster Summoning 3~
+@10559 = ~Monster Summoning 4~
+@10560 = ~Monster Summoning 5~
+@10561 = ~Monster Summoning 6~
+@10562 = ~Monster Summoning 7~
+@10563 = ~Monster Summoning 8~
+@10564 = ~Haste~
+@10565 = ~Stinking Cloud~
+@10566 = ~Melf Acid Arrow~
+@10567 = ~Breach~
+@10568 = ~Fire Shield~
+@10569 = ~Confusion~
+@10570 = ~Lightning Bolt~
+@10571 = ~Flame Arrow~
+@10572 = ~Obscuring Mist~
+@10573 = ~Agannazar's Scorcher~
+@10574 = ~Burning Hands~
+@10575 = ~Combust~
+@10576 = ~Protection From Missiles~
+@10577 = ~Vitriolic Sphere~
+@10578 = ~Mordenkainen's Force Missiles~
+@10579 = ~Teleport Field~
+@10580 = ~Minor Globe Of Invulnerability~
+@10581 = ~Stoneskin~
+@10582 = ~Fireburst~
+@10583 = ~Cloudkill~
+@10584 = ~Shadow Door~
+@10585 = ~Chain Lightning~
+@10586 = ~Protection From Magical Weapons~
+@10587 = ~Blur~
+@10588 = ~Emotion Hopelessness~
+@10589 = ~Greater Malison~
+@10590 = ~Shield~
+@10591 = ~Feeblemind~
+@10592 = ~Skull Trap~
+@10593 = ~Symbol of Fear~
+@10594 = ~Summon Shadow~
+@10595 = ~Hold Monster~
+@10596 = ~Vampiric Touch~
+@10597 = ~Shroud Of Flame~
+@10598 = ~Flesh to Stone~
+@10599 = ~Shapeshift: Mustard Jelly~
+@10600 = ~Shapeshift: Natural Form~
+@10601 = ~Shapeshift: Flind~
+@10602 = ~Shapeshift: Ogre~
+@10603 = ~Shapeshift: Spider~
+@10604 = ~Shapeshift: Brown Bear~
+@10605 = ~Shapeshift: Black Bear~
+@10606 = ~Shapeshift: Wolf~
+@10607 = ~Spirit Snake~
+@10608 = ~Spirit Bear~
+@10609 = ~Spirit Lion~
+@10610 = ~Spirit Wolf~
+@10611 = ~Shapeshift: Sword Spider~
+@10612 = ~Shapeshift: Baby Wyvern~
+@10613 = ~Shapeshift: Fire Salamander~
+@10614 = ~Charm Person or Mammal~
+@10615 = ~Shapeshift: Werewolf~
+@10616 = ~Shapeshift: Greater Werewolf~
+@10617 = ~Acid Storm~
+@10618 = ~Beltyn's Burning Blood~
+@10619 = ~Blindness~
+@10620 = ~Icelance~
+@10621 = ~Otiluke's Freezing Sphere~
+@10622 = ~Prismatic Spray~
+@10623 = ~Snilloc's Snowball Swarm~
+@10624 = ~Creeping Doom~
+@10625 = ~Cure Critical Wounds~
+@10626 = ~Cure Serious Wounds~
+@10627 = ~Earthquake~
+@10628 = ~Fire Storm~
+@10629 = ~Heal~
+@10630 = ~Insect Plague~
+@10631 = ~Mass Cure~
+@10632 = ~Neutralize Poison~
+@10633 = ~Charm Person or Animal~
+@10634 = ~Hold Person~
+@10635 = ~Hold person or animal~
+@10636 = ~Silence~
+@10637 = ~Call Lightning~
+@10638 = ~Curse~
+@10639 = ~Glyph of Warding~
+@10640 = ~Miscast Magic~
+@10641 = ~Rigid Thinking~
+@10642 = ~Summon Insects~
+@10643 = ~Entangle~
+@10644 = ~Cure Light Wounds~
+@10645 = ~Barkskin~
+@10646 = ~Animal Summoning 1~
+@10647 = ~Animal Summoning 2~
+@10648 = ~Animal Summoning 3~
+@10649 = ~Animal Summoning 4~
+@10650 = ~Animal Summoning 5~
+@10651 = ~Animal Summoning 6~
+@10652 = ~Animal Summoning 7~
+@10653 = ~Bless~
+@10654 = ~Regenerate Light Wounds~
+@10655 = ~Regenerate Moderate Wounds~
+@10656 = ~Regenerate Serious Wounds~
+@10657 = ~Regenerate Critical Wounds~
+@10658 = ~Command~
+@10659 = ~Resist fear~
+@10660 = ~Chant~
+@10661 = ~Poison~
+@10662 = ~Cause Light Wounds~
+@10663 = ~Mass Cause Light Wounds~
+@10664 = ~Slay Living~
+@10665 = ~Waves of Agony~
+@10666 = ~Greater Command~
+@10667 = ~Dolorous Decay~
+@10668 = ~Harm~
+@10669 = ~Magic Resistance~
+@10670 = ~Finger of Death~
+@10671 = ~Wither~
+@10672 = ~Symbol of Death~
+@10673 = ~Symbol of Stunning~
+@10674 = ~Symbol of Weakness~
+@10675 = ~Symbol of Hopelessness~
+@10676 = ~Symbol of Pain~
+@10677 = ~Symbol, Pain
 (Conjuration/Summoning)
 
 Level: 8
@@ -872,449 +916,484 @@ Area of Effect: 12-ft. radius
 Saving Throw: None
 
 All creatures are afflicted with wracking pains shooting through their bodies, causing a -2 penalty to Dexterity and a -4 penalty to attack rolls for 11 turns.~
-@10641 = ~Wracking Pains~
-@10642 = ~Aerial Servant~
-@10643 = ~Blade Barrier~
-@10644 = ~Righteous Magic~
-@10645 = ~True Seeing~
-@10646 = ~Flame Strike~
-@10647 = ~Mental Domination~
-@10648 = ~Holy Power~
-@10649 = ~Protection From Lightning~
-@10650 = ~Unholy Blight~
-@10651 = ~Draw Upon Holy Might~
-@10652 = ~Cloak of Fear~
-@10653 = ~Doom~
-@10654 = ~Cause Serious Wounds~
-@10655 = ~Animate Dead~
-@10656 = ~Animate Skeleton Warrior~
-@10657 = ~Chaos~
-@10658 = ~Cloud of Pestilence~
-@10659 = ~Blinding Beauty~
-@10660 = ~Ironskin~
-@10661 = ~Protection From Good~
-@10662 = ~Protection From Evil~
-@10663 = ~Armor Of Faith~
-@10664 = ~Aid~
-@10665 = ~Spiritual Hammer~
-@10666 = ~Contagion~
-@10667 = ~HolySmite~
-@10668 = ~Gate~
-@10669 = ~Protection From Evil 10 Radius~
-@10670 = ~Protection From Good 10 Radius~
-@10671 = ~Free Action~
-@10672 = ~Divine Protection~
-@10673 = ~Greater Divine Protection~
-@10674 = ~Physical Mirror~
-@10675 = ~Repulsion~
-@10676 = ~Summon Death Knight~
-@10677 = ~Regeneration~
-@10678 = ~Shield Of The Archons~
-@10679 = ~Banishment~
-@10680 = ~Destruction~
-@10681 = ~Holy Word~
-@10682 = ~Unholy Word~
-@10683 = ~Entropy Shield~
-@10684 = ~Bolt Of Glory~
-@10685 = ~Energy Drain~
-@10686 = ~Cure Medium Wounds~
-@10687 = ~Cure Moderate Wounds~
-@10688 = ~Produce Fire~
-@10689 = ~Static Charge~
-@10690 = ~Sunray~
-@10691 = ~Sunscorch~
-@10692 = ~Mephit Color Spray~
-@10693 = ~Spider Single Target Web~
-@10694 = ~Vortex Web~
-@10695 = ~Berserker Rage~
-@10696 = ~Barbarian Rage~
-@10697 = ~Offensive Spin~
-@10698 = ~Poison Weapon~
-@10699 = ~Dancing Lights~
-@10700 = ~Moon Dog Sight~
-@10701 = ~Moon Dog Howl~
-@10702 = ~Moon Dog Fear~
-@10703 = ~Gaseous Form~
-@10704 = ~Cause Disease~
-@10705 = ~Forbiddance~
-@10706 = ~Shatter~
-@10707 = ~Circle of Bones~
-@10708 = ~Shadow Monsters~
-@10709 = ~Cause Critical Wounds~
-@10710 = ~Demi-Shadow Monsters~
-@10711 = ~Waves of Fatigue~
-@10712 = ~Shades~
-@10713 = ~Summon Shadows~
-@10714 = ~Polymorph Self~
-@10715 = ~Find Traps~
-@10716 = ~Sanctuary~
-@10717 = ~Cause Moderate Wounds~
-@10718 = ~Nahal's Reckless Dweomer~
-@10719 = ~Reflected Image~
-@10720 = ~Summon Spirit Animal~
-@10721 = ~Bigby's Icy Grasp~
-@10722 = ~Healing Lick~
-@10723 = ~Non Detection~
-@10724 = ~Detect Evil~
-@10725 = ~Fireball~
-@10726 = ~Control Undead~
-@10727 = ~Battering Ram~
-@10728 = ~Improved Haste~
-@10729 = ~Disintegrate~
-@10730 = ~Prismatic Mantle~
-@10731 = ~Protection from Energy~
-@10732 = ~Protection from the Elements~
-@10733 = ~Summon Fiend~
-@10734 = ~Moment of Prescience~
-@10735 = ~Absolute Immunity~
-@10736 = ~Khelben's Warding Whip~
-@10737 = ~Greater Spell Deflection~
-@10738 = ~Antimagic Shell~
-@10739 = ~Bigby's Crushing Hand~
-@10740 = ~Black Blade of Disaster~
-@10741 = ~Break Enchantment~
-@10742 = ~Cat's Grace~
-@10743 = ~Chaos Shield~
-@10744 = ~Clairvoyance~
-@10745 = ~Comet~
-@10746 = ~Conjure Air Elemental~
-@10747 = ~Conjure Earth Elemental~
-@10748 = ~Conjure Fire Elemental~
-@10749 = ~Conjure Lesser Air Elemental~
-@10750 = ~Conjure Lesser Earth Elemental~
-@10751 = ~Conjure Lesser Fire Elemental~
-@10752 = ~Conjure Lesser Water Elemental~
-@10753 = ~Conjure Water Elemental~
-@10754 = ~Create Boneguard~
-@10755 = ~Darts of Bone~
-@10756 = ~Detect Illusion~
-@10757 = ~Dispelling Screen~
-@10758 = ~Emotion, Courage~
-@10759 = ~Emotion, Fear~
-@10760 = ~Emotion, Hope~
-@10761 = ~Energy Blades~
-@10762 = ~Ghost Armor~
-@10763 = ~Ghostform~
-@10764 = ~Ghoul Touch~
-@10765 = ~Great Shout~
-@10766 = ~Halt Undead~
-@10767 = ~Ice Knife~
-@10768 = ~Imprisonment~
-@10769 = ~Improved Alacrity~
-@10770 = ~Improved Chaos Shield~
-@10771 = ~Invisibility Sphere~
-@10772 = ~Invisible Stalker~
-@10773 = ~Iron Body~
-@10774 = ~Lance of Disruption~
-@10775 = ~Lich Touch~
-@10776 = ~Lower Resistance~
-@10777 = ~Luck~
-@10778 = ~Mage Armor~
-@10779 = ~Malavon's Rage~
-@10780 = ~Mass Invisibility~
-@10781 = ~Melf's Minute Meteors~
-@10782 = ~Mestil's Acid Sheath~
-@10783 = ~Mind Blank~
-@10784 = ~Monster Summoning II~
-@10785 = ~Monster Summoning VII~
-@10786 = ~Mordenkainen's Force Blade~
-@10787 = ~Mordenkainen's Sword~
-@10788 = ~Oracle~
-@10789 = ~Otiluke's Resilient Sphere~
-@10790 = ~Phantom Blade~
-@10791 = ~Pierce Magic~
-@10792 = ~Pierce Shield~
-@10793 = ~Power Word Silence~
-@10794 = ~Protection from Acid~
-@10795 = ~Protection from Cold~
-@10796 = ~Protection from Electricity~
-@10797 = ~Protection from Fire~
-@10798 = ~Protection from Magic Energy~
-@10799 = ~Protection from Normal Weapons~
-@10800 = ~Protection from Petrification~
-@10801 = ~Resist Elements~
-@10802 = ~Ruby Ray of Reversal~
-@10803 = ~Secret Word~
-@10804 = ~Seven Eyes~
-@10805 = ~Shapechange~
-@10806 = ~Shapechange: Earth Elemental~
-@10807 = ~Shapechange: Fire Elemental~
-@10808 = ~Shapechange: Greater Wolfwere~
-@10809 = ~Shapechange: Iron Golem~
-@10810 = ~Shapechange: Mind Flayer~
-@10811 = ~Shapechange: Spirit Troll~
-@10812 = ~Shapeshift: Winter Wolf~
-@10813 = ~Shocking Grasp~
-@10814 = ~Shout~
-@10815 = ~Soul Eater~
-@10816 = ~Spell Deflection~
-@10817 = ~Spell Shield~
-@10818 = ~Spellstrike~
-@10819 = ~Spell Trap~
-@10820 = ~Spirit Armor~
-@10821 = ~Stonefist~
-@10822 = ~Stormbolts~
-@10823 = ~Strength~
-@10824 = ~Suffocate~
-@10825 = ~Summon Dark Planetar~
-@10826 = ~Summon Djinni~
-@10827 = ~Summon Efreeti~
-@10828 = ~Summon Nishruu~
-@10829 = ~Summon Planetar~
-@10830 = ~Telekinesis~
-@10831 = ~Telekinetic Storm~
-@10832 = ~Teleport Without Error~
-@10833 = ~Tenser's Transformation~
-@10834 = ~Time Stop~
-@10835 = ~Trollish Fortitude~
-@10836 = ~True Strike~
-@10837 = ~Turn Pebble to Boulder~
-@10838 = ~Veridon's Icy Ray~
-@10839 = ~Wraithform~
-@10840 = ~Wyvern Call~
-@10841 = ~Alicorn Lance~
-@10842 = ~Animal Growth~
-@10843 = ~Animal Rage~
-@10844 = ~Aura of Flaming Death~
-@10845 = ~Beast Claw~
-@10846 = ~Blood Rage~
-@10847 = ~Cause Mortal Wounds~
-@10848 = ~Champion's Strength~
-@10849 = ~Chaotic Commands~
-@10850 = ~Cloudburst~
-@10851 = ~Conjure Animals~
-@10852 = ~Cure Disease~
-@10853 = ~Death Ward~
-@10854 = ~Defensive Harmony~
-@10855 = ~Earth Elemental Transformation~
-@10856 = ~Elemental Prince Call~
-@10857 = ~Elemental Swarm~
-@10858 = ~Ethereal Retribution~
-@10859 = ~Ether Gate~
-@10860 = ~Exaltation~
-@10861 = ~Faerie Fire~
-@10862 = ~False Dawn~
-@10863 = ~Fiendish Warding~
-@10864 = ~Fire Elemental Transformation~
-@10865 = ~Fire Seeds~
-@10866 = ~Fire Trap~
-@10867 = ~Flame Blade~
-@10868 = ~Giant Insect~
-@10869 = ~Globe of Blades~
-@10870 = ~Greater Restoration~
-@10871 = ~Healing Mist~
-@10872 = ~Impervious Sanctity of Mind~
-@10873 = ~Implosion~
-@10874 = ~Invisibility Purge~
-@10875 = ~Lesser Restoration~
-@10876 = ~Magic Fang~
-@10877 = ~Mass Regenerate~
-@10878 = ~Mold Touch~
-@10879 = ~Moonblade~
-@10880 = ~Negative Plane Protection~
-@10881 = ~Pixie Dust~
-@10882 = ~Prayer~
-@10883 = ~Recitation~
-@10884 = ~Remove Paralysis~
-@10885 = ~Resist Acid and Corrosion~
-@10886 = ~Righteous Wrath of the Faithful~
-@10887 = ~Shillelagh~
-@10888 = ~Slow Poison~
-@10889 = ~Smashing Wave~
-@10890 = ~Sol's Searing Orb~
-@10891 = ~Spike Growth~
-@10892 = ~Spike Stones~
-@10893 = ~Spirit Fire~
-@10894 = ~Spiritual Clarity~
-@10895 = ~Spiritual Lock~
-@10896 = ~Spiritual Wrath~
-@10897 = ~Spirit Ward~
-@10898 = ~Stalker~
-@10899 = ~Star Metal Cudgel~
-@10900 = ~Storm of Vengeance~
-@10901 = ~Storm Shell~
-@10902 = ~Storm Shield~
-@10903 = ~Strength of One~
-@10904 = ~Strength of Stone~
-@10905 = ~Summon Deva~
-@10906 = ~Summon Fallen Deva~
-@10907 = ~Thorn Spray~
-@10908 = ~Undead Ward~
-@10909 = ~Wall of Moonlight~
-@10910 = ~Whirlwind~
-@10911 = ~Writhing Fog~
-@10912 = ~Bat Form~
-@10913 = ~Absorb Health~
-@10914 = ~Aura of Despair~
-@10915 = ~Boon of Lathander~
-@10916 = ~Called Shot~
-@10917 = ~Charm Animal~
-@10918 = ~Defensive Spin~
-@10919 = ~Flaming Fists~
-@10920 = ~Greater Sun~
-@10921 = ~Hold Undead~
-@10922 = ~Kai~
-@10923 = ~Lay On Hands~
-@10924 = ~Quivering Palm~
-@10925 = ~Remove Fear~
-@10926 = ~Seeking Sword~
-@10927 = ~Stunning Blow~
-@10928 = ~Sun Soulbeam~
-@10929 = ~Sun Soulray~
-@10930 = ~True Sight~
-@10931 = ~Melee~
-@10932 = ~Ranged~
-@10933 = ~THAC0~
-@10934 = ~damage~
-@10935 = ~Speed Factor~
-@10936 = ~Enchantment~
-@10937 = ~Range~
-@10938 = ~feet~
-@10939 = ~bonus to~
-@10940 = ~Cast spell~
-@10941 = ~Can see invisible creatures~
-@10942 = ~Blur~
-@10943 = ~Translucent~
-@10944 = ~Mirror image~
-@10945 = ~Invisibility~
-@10946 = ~Improved invisibility~
-@10947 = ~Regeneration~
-@10948 = ~hp/second~
-@10949 = ~%/second~
-@10950 = ~hp/round~
-@10951 = ~1 hp/[value] rounds~
-@10952 = ~1 hp/[value] seconds~
-@10953 = ~paralyzes the target for [value] rounds~
-@10954 = ~drain [value] life energy levels~
-@10955 = ~Casting time~
-@10956 = ~Heal~
-@10957 = ~Fall asleep for [value]~
-@10958 = ~wake on damage~
-@10959 = ~Strength~
-@10960 = ~Dexterity~
-@10961 = ~Intelligence~
-@10962 = ~Constitution~
-@10963 = ~Slashing Resistance~
-@10964 = ~Crushing Resistance~
-@10965 = ~Piercing Resistance~
-@10966 = ~Missiles Resistance~
-@10967 = ~Fire Resistance~
-@10968 = ~Cold Resistance~
-@10969 = ~Magic Resistance~
-@10970 = ~Magical Cold Resistance~
-@10971 = ~Magical Fire Resistance~
-@10972 = ~Acid Resistance~
-@10973 = ~Poison Resistance~
-@10974 = ~Electricity Resistance~
-@10975 = ~Magic Damage Resistance~
-@10976 = ~Maximum HP~
-@10977 = ~Morale~
-@10978 = ~Morale Break~
-@10979 = ~Fatigue Bonus~
-@10980 = ~All Saving Throws~
-@10981 = ~Save vs Breath~
-@10982 = ~Save vs Death~
-@10983 = ~Save vs Petrification~
-@10984 = ~Save vs Spell~
-@10985 = ~Save vs Wand~
-@10986 = ~paralyze/poison/death~
-@10987 = ~breath~
-@10988 = ~petrify/polymorph~
-@10989 = ~wand~
-@10990 = ~spell~
-@10991 = ~saves vs~
-@10992 = ~turns~
-@10993 = ~rounds~
-@10994 = ~base AC~
-@10995 = ~vs. [damageType] attacks~
-@10996 = ~crushing~
-@10997 = ~slashing~
-@10998 = ~piercing~
-@10999 = ~missile~
-@11000 = ~*quaffs a potion*~
-@11001 = ~(unknown)~
-@11002 = ~Minor Sequencer~
-@11003 = ~Sequencer~
-@11004 = ~Contingency~
-@11005 = ~Chain Contingency~
-@11006 = ~Poison Resistance: 100%~
-@11007 = ~Fire Resistance: 100%
+@10678 = ~Wracking Pains~
+@10679 = ~Aerial Servant~
+@10680 = ~Blade Barrier~
+@10681 = ~Righteous Magic~
+@10682 = ~True Seeing~
+@10683 = ~Flame Strike~
+@10684 = ~Mental Domination~
+@10685 = ~Holy Power~
+@10686 = ~Protection From Lightning~
+@10687 = ~Unholy Blight~
+@10688 = ~Draw Upon Holy Might~
+@10689 = ~Cloak of Fear~
+@10690 = ~Doom~
+@10691 = ~Cause Serious Wounds~
+@10692 = ~Animate Dead~
+@10693 = ~Animate Skeleton Warrior~
+@10694 = ~Chaos~
+@10695 = ~Cloud of Pestilence~
+@10696 = ~Blinding Beauty~
+@10697 = ~Ironskin~
+@10698 = ~Protection From Good~
+@10699 = ~Protection From Evil~
+@10700 = ~Armor Of Faith~
+@10701 = ~Aid~
+@10702 = ~Spiritual Hammer~
+@10703 = ~Contagion~
+@10704 = ~HolySmite~
+@10705 = ~Gate~
+@10706 = ~Protection From Evil 10 Radius~
+@10707 = ~Protection From Good 10 Radius~
+@10708 = ~Free Action~
+@10709 = ~Divine Protection~
+@10710 = ~Greater Divine Protection~
+@10711 = ~Physical Mirror~
+@10712 = ~Repulsion~
+@10713 = ~Summon Death Knight~
+@10714 = ~Regeneration~
+@10715 = ~Shield Of The Archons~
+@10716 = ~Banishment~
+@10717 = ~Destruction~
+@10718 = ~Holy Word~
+@10719 = ~Unholy Word~
+@10720 = ~Entropy Shield~
+@10721 = ~Bolt Of Glory~
+@10722 = ~Energy Drain~
+@10723 = ~Cure Medium Wounds~
+@10724 = ~Cure Moderate Wounds~
+@10725 = ~Produce Fire~
+@10726 = ~Static Charge~
+@10727 = ~Sunray~
+@10728 = ~Sunscorch~
+@10729 = ~Mephit Color Spray~
+@10730 = ~Drain Life~
+@10731 = ~Shadow Pact~
+@10732 = ~Spider Single Target Web~
+@10733 = ~Vortex Web~
+@10734 = ~Berserker Rage~
+@10735 = ~Barbarian Rage~
+@10736 = ~Offensive Spin~
+@10737 = ~Poison Weapon~
+@10738 = ~Dancing Lights~
+@10739 = ~Moon Dog Sight~
+@10740 = ~Moon Dog Howl~
+@10741 = ~Moon Dog Fear~
+@10742 = ~Gaseous Form~
+@10743 = ~Cause Disease~
+@10744 = ~Forbiddance~
+@10745 = ~Shatter~
+@10746 = ~Circle of Bones~
+@10747 = ~Shadow Monsters~
+@10748 = ~Cause Critical Wounds~
+@10749 = ~Demi-Shadow Monsters~
+@10750 = ~Waves of Fatigue~
+@10751 = ~Shades~
+@10752 = ~Summon Shadows~
+@10753 = ~Polymorph Self~
+@10754 = ~Find Traps~
+@10755 = ~Sanctuary~
+@10756 = ~Cause Moderate Wounds~
+@10757 = ~Nahal's Reckless Dweomer~
+@10758 = ~Reflected Image~
+@10759 = ~Summon Spirit Animal~
+@10760 = ~Bigby's Icy Grasp~
+@10761 = ~Healing Lick~
+@10762 = ~Non Detection~
+@10763 = ~Detect Evil~
+@10764 = ~Fireball~
+@10765 = ~Control Undead~
+@10766 = ~Battering Ram~
+@10767 = ~Improved Haste~
+@10768 = ~Disintegrate~
+@10769 = ~Prismatic Mantle~
+@10770 = ~Protection from Energy~
+@10771 = ~Protection from the Elements~
+@10772 = ~Summon Fiend~
+@10773 = ~Moment of Prescience~
+@10774 = ~Absolute Immunity~
+@10775 = ~Khelben's Warding Whip~
+@10776 = ~Greater Spell Deflection~
+@10777 = ~Antimagic Shell~
+@10778 = ~Bigby's Crushing Hand~
+@10779 = ~Black Blade of Disaster~
+@10780 = ~Break Enchantment~
+@10781 = ~Cat's Grace~
+@10782 = ~Chaos Shield~
+@10783 = ~Clairvoyance~
+@10784 = ~Comet~
+@10785 = ~Conjure Air Elemental~
+@10786 = ~Conjure Earth Elemental~
+@10787 = ~Conjure Fire Elemental~
+@10788 = ~Conjure Lesser Air Elemental~
+@10789 = ~Conjure Lesser Earth Elemental~
+@10790 = ~Conjure Lesser Fire Elemental~
+@10791 = ~Conjure Lesser Water Elemental~
+@10792 = ~Conjure Water Elemental~
+@10793 = ~Create Boneguard~
+@10794 = ~Darts of Bone~
+@10795 = ~Detect Illusion~
+@10796 = ~Dispelling Screen~
+@10797 = ~Emotion, Courage~
+@10798 = ~Emotion, Fear~
+@10799 = ~Emotion, Hope~
+@10800 = ~Energy Blades~
+@10801 = ~Ghost Armor~
+@10802 = ~Ghostform~
+@10803 = ~Ghoul Touch~
+@10804 = ~Great Shout~
+@10805 = ~Halt Undead~
+@10806 = ~Ice Knife~
+@10807 = ~Imprisonment~
+@10808 = ~Improved Alacrity~
+@10809 = ~Improved Chaos Shield~
+@10810 = ~Invisibility Sphere~
+@10811 = ~Invisible Stalker~
+@10812 = ~Iron Body~
+@10813 = ~Lance of Disruption~
+@10814 = ~Lich Touch~
+@10815 = ~Lower Resistance~
+@10816 = ~Luck~
+@10817 = ~Mage Armor~
+@10818 = ~Malavon's Rage~
+@10819 = ~Mass Invisibility~
+@10820 = ~Melf's Minute Meteors~
+@10821 = ~Mestil's Acid Sheath~
+@10822 = ~Mind Blank~
+@10823 = ~Monster Summoning II~
+@10824 = ~Monster Summoning VII~
+@10825 = ~Mordenkainen's Force Blade~
+@10826 = ~Mordenkainen's Sword~
+@10827 = ~Oracle~
+@10828 = ~Otiluke's Resilient Sphere~
+@10829 = ~Phantom Blade~
+@10830 = ~Pierce Magic~
+@10831 = ~Pierce Shield~
+@10832 = ~Power Word Silence~
+@10833 = ~Protection from Acid~
+@10834 = ~Protection from Cold~
+@10835 = ~Protection from Electricity~
+@10836 = ~Protection from Fire~
+@10837 = ~Protection from Magic Energy~
+@10838 = ~Protection from Normal Weapons~
+@10839 = ~Protection from Petrification~
+@10840 = ~Resist Elements~
+@10841 = ~Ruby Ray of Reversal~
+@10842 = ~Secret Word~
+@10843 = ~Seven Eyes~
+@10844 = ~Shapechange~
+@10845 = ~Shapechange: Earth Elemental~
+@10846 = ~Shapechange: Fire Elemental~
+@10847 = ~Shapechange: Greater Wolfwere~
+@10848 = ~Shapechange: Iron Golem~
+@10849 = ~Shapechange: Mind Flayer~
+@10850 = ~Shapechange: Spirit Troll~
+@10851 = ~Shapeshift: Winter Wolf~
+@10852 = ~Shocking Grasp~
+@10853 = ~Shout~
+@10854 = ~Soul Eater~
+@10855 = ~Spell Deflection~
+@10856 = ~Spell Shield~
+@10857 = ~Spellstrike~
+@10858 = ~Spell Trap~
+@10859 = ~Spirit Armor~
+@10860 = ~Stonefist~
+@10861 = ~Stormbolts~
+@10862 = ~Strength~
+@10863 = ~Suffocate~
+@10864 = ~Summon Dark Planetar~
+@10865 = ~Summon Djinni~
+@10866 = ~Summon Efreeti~
+@10867 = ~Summon Nishruu~
+@10868 = ~Summon Hakeashar~
+@10869 = ~Summon Planetar~
+@10870 = ~Telekinesis~
+@10871 = ~Telekinetic Storm~
+@10872 = ~Teleport Without Error~
+@10873 = ~Tenser's Transformation~
+@10874 = ~Time Stop~
+@10875 = ~Trollish Fortitude~
+@10876 = ~True Strike~
+@10877 = ~Turn Pebble to Boulder~
+@10878 = ~Veridon's Icy Ray~
+@10879 = ~Wraithform~
+@10880 = ~Wyvern Call~
+@10881 = ~Alicorn Lance~
+@10882 = ~Animal Growth~
+@10883 = ~Animal Rage~
+@10884 = ~Aura of Flaming Death~
+@10885 = ~Beast Claw~
+@10886 = ~Blood Rage~
+@10887 = ~Cause Mortal Wounds~
+@10888 = ~Champion's Strength~
+@10889 = ~Chaotic Commands~
+@10890 = ~Cloudburst~
+@10891 = ~Conjure Animals~
+@10892 = ~Cure Disease~
+@10893 = ~Death Ward~
+@10894 = ~Defensive Harmony~
+@10895 = ~Earth Elemental Transformation~
+@10896 = ~Elemental Prince Call~
+@10897 = ~Elemental Swarm~
+@10898 = ~Ethereal Retribution~
+@10899 = ~Ether Gate~
+@10900 = ~Exaltation~
+@10901 = ~Faerie Fire~
+@10902 = ~False Dawn~
+@10903 = ~Fiendish Warding~
+@10904 = ~Fire Elemental Transformation~
+@10905 = ~Fire Seeds~
+@10906 = ~Fire Trap~
+@10907 = ~Flame Blade~
+@10908 = ~Giant Insect~
+@10909 = ~Globe of Blades~
+@10910 = ~Greater Restoration~
+@10911 = ~Healing Mist~
+@10912 = ~Impervious Sanctity of Mind~
+@10913 = ~Implosion~
+@10914 = ~Invisibility Purge~
+@10915 = ~Lesser Restoration~
+@10916 = ~Magic Fang~
+@10917 = ~Mass Regenerate~
+@10918 = ~Mold Touch~
+@10919 = ~Moonblade~
+@10920 = ~Negative Plane Protection~
+@10921 = ~Pixie Dust~
+@10922 = ~Prayer~
+@10923 = ~Recitation~
+@10924 = ~Remove Paralysis~
+@10925 = ~Resist Acid and Corrosion~
+@10926 = ~Righteous Wrath of the Faithful~
+@10927 = ~Shillelagh~
+@10928 = ~Slow Poison~
+@10929 = ~Smashing Wave~
+@10930 = ~Sol's Searing Orb~
+@10931 = ~Spike Growth~
+@10932 = ~Spike Stones~
+@10933 = ~Spirit Fire~
+@10934 = ~Spiritual Clarity~
+@10935 = ~Spiritual Lock~
+@10936 = ~Spiritual Wrath~
+@10937 = ~Spirit Ward~
+@10938 = ~Stalker~
+@10939 = ~Star Metal Cudgel~
+@10940 = ~Storm of Vengeance~
+@10941 = ~Storm Shell~
+@10942 = ~Storm Shield~
+@10943 = ~Strength of One~
+@10944 = ~Strength of Stone~
+@10945 = ~Summon Deva~
+@10946 = ~Summon Fallen Deva~
+@10947 = ~Thorn Spray~
+@10948 = ~Undead Ward~
+@10949 = ~Wall of Moonlight~
+@10950 = ~Whirlwind~
+@10951 = ~Writhing Fog~
+@10952 = ~Bat Form~
+@10953 = ~Absorb Health~
+@10954 = ~Aura of Despair~
+@10955 = ~Boon of Lathander~
+@10956 = ~Called Shot~
+@10957 = ~Charm Animal~
+@10958 = ~Defensive Spin~
+@10959 = ~Flaming Fists~
+@10960 = ~Greater Sun~
+@10961 = ~Hold Undead~
+@10962 = ~Kai~
+@10963 = ~Lay On Hands~
+@10964 = ~Quivering Palm~
+@10965 = ~Remove Fear~
+@10966 = ~Seeking Sword~
+@10967 = ~Stunning Blow~
+@10968 = ~Sun Soulbeam~
+@10969 = ~Sun Soulray~
+@10970 = ~True Sight~
+@10971 = ~Melee~
+@10972 = ~Ranged~
+@10973 = ~THAC0~
+@10974 = ~damage~
+@10975 = ~Speed Factor~
+@10976 = ~Enchantment~
+@10977 = ~Range~
+@10978 = ~feet~
+@10979 = ~bonus to~
+@10980 = ~Cast spell~
+@10981 = ~Can see invisible creatures~
+@10982 = ~Blur~
+@10983 = ~Translucent~
+@10984 = ~Mirror image~
+@10985 = ~Invisibility~
+@10986 = ~Improved invisibility~
+@10987 = ~Regeneration~
+@10988 = ~hp/second~
+@10989 = ~%/second~
+@10990 = ~hp/round~
+@10991 = ~1 hp/[value] rounds~
+@10992 = ~1 hp/[value] seconds~
+@10993 = ~paralyzes the target for [value] rounds~
+@10994 = ~drain [value] life energy levels~
+@10995 = ~Casting time~
+@10996 = ~Heal~
+@10997 = ~Fall asleep for [value]~
+@10998 = ~wake on damage~
+@10999 = ~Strength~
+@11000 = ~Dexterity~
+@11001 = ~Intelligence~
+@11002 = ~Constitution~
+@11003 = ~Slashing Resistance~
+@11004 = ~Crushing Resistance~
+@11005 = ~Piercing Resistance~
+@11006 = ~Missiles Resistance~
+@11007 = ~Fire Resistance~
+@11008 = ~Cold Resistance~
+@11009 = ~Magic Resistance~
+@11010 = ~Magical Cold Resistance~
+@11011 = ~Magical Fire Resistance~
+@11012 = ~Acid Resistance~
+@11013 = ~Poison Resistance~
+@11014 = ~Electricity Resistance~
+@11015 = ~Magic Damage Resistance~
+@11016 = ~Maximum HP~
+@11017 = ~Morale~
+@11018 = ~Morale Break~
+@11019 = ~Fatigue Bonus~
+@11020 = ~All Saving Throws~
+@11021 = ~Save vs Breath~
+@11022 = ~Save vs Death~
+@11023 = ~Save vs Petrification~
+@11024 = ~Save vs Spell~
+@11025 = ~Save vs Wand~
+@11026 = ~paralyze/poison/death~
+@11027 = ~breath~
+@11028 = ~petrify/polymorph~
+@11029 = ~wand~
+@11030 = ~spell~
+@11031 = ~saves vs~
+@11032 = ~turns~
+@11033 = ~rounds~
+@11034 = ~base AC~
+@11035 = ~vs. [damageType] attacks~
+@11036 = ~crushing~
+@11037 = ~slashing~
+@11038 = ~piercing~
+@11039 = ~missile~
+@11040 = ~*quaffs a potion*~
+@11041 = ~(unknown)~
+@11042 = ~Minor Sequencer~
+@11043 = ~Sequencer~
+@11044 = ~Contingency~
+@11045 = ~Chain Contingency~
+@11046 = ~Poison Resistance: 100%~
+@11047 = ~Fire Resistance: 100%
 Magical Fire Resistance: 100%~
-@11008 = ~Cold Resistance: 100%
+@11048 = ~Cold Resistance: 100%
 Magical Cold Resistance: 100%~
-@11009 = ~Electricity Resistance: 100%~
-@11010 = ~Magic Resistance: 100%~
-@11011 = ~Magic Damage Resistance: 100%~
-@11012 = ~Acid Resistance: 100%~
-@11013 = ~Immune to slashing damage
+@11049 = ~Electricity Resistance: 100%~
+@11050 = ~Magic Resistance: 100%~
+@11051 = ~Magic Damage Resistance: 100%~
+@11052 = ~Acid Resistance: 100%~
+@11053 = ~Immune to slashing damage
 Immune to crushing damage
 Immune to piercing damage
 Immune to missile damage~
-@11014 = ~Slashing Resistance: 100%~
-@11015 = ~Crushing Resistance: 100%~
-@11016 = ~Piercing Resistance: 100%~
-@11017 = ~Missiles Resistance: 100%~
-@11018 = ~Immune to cure wounds spells
+@11054 = ~Slashing Resistance: 100%~
+@11055 = ~Crushing Resistance: 100%~
+@11056 = ~Piercing Resistance: 100%~
+@11057 = ~Missiles Resistance: 100%~
+@11058 = ~Immune to cure wounds spells
 Immune to cause wounds spells~
-@11019 = ~Immune to charm
+@11059 = ~Immune to charm
 Immune to fear and morale failure
 Immune to confusion
 Immune to illusion spells
 Immune to hold
 Immune to stun~
-@11020 = ~Immune to non-magical weapons~
-@11021 = ~Immune to non-magical weapons~
-@11022 = ~Immune to non-magical weapons~
-@11023 = ~Immune to petrification~
-@11024 = ~Darkvision out to 60 feet~
-@11025 = ~Can see invisible creatures.~
-@11026 = ~Immune to web effects
+@11060 = ~Immune to non-magical weapons~
+@11061 = ~Immune to non-magical weapons~
+@11062 = ~Immune to non-magical weapons~
+@11063 = ~Immune to petrification~
+@11064 = ~Darkvision out to 60 feet~
+@11065 = ~Can see invisible creatures.~
+@11066 = ~Immune to web effects
 Poison Resistance: 100%
 Immunity to mind-affecting spells and abilities (charms, compulsions, phantasms, patterns, and morale effects)
 Darkvision out to 60 feet.~
-@11027 = ~Darkvision out to 60 feet
+@11067 = ~Darkvision out to 60 feet
 Immune to backstab~
-@11028 = ~Blur (visual effect only)~
-@11029 = ~Flaming Greatsword
+@11068 = ~Blur (visual effect only)~
+@11069 = ~Flaming Greatsword
 
 Melee damage: 2D6 (Slashing)
 Fire damage: 1D6
 Speed Factor: 10
 Enchantment: 1
 Range: 2 feet~
-@11030 = ~Dire Charm target for 3 turns (saves vs spell at -3).~
-@11031 = ~Grab and hold your target for 3 rounds.
+@11070 = ~Dire Charm target for 3 turns (saves vs spell at -3).~
+@11071 = ~Revenant traits~
+@11072 = ~Immune to acid
+Immune to cloud spells
+Immune to turn undead
+Regeneration: 3 hp/round~
+@11073 = ~
+Cast spell SPWI505~
+@11074 = ~Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
 Grabbed creature will suffer these effects:
 - can not move
 - loose armor class from dexterity bonus
 - -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
-- -4 THAC0~
-@11032 = ~Mandibles
+- -4 THAC0
+The grip deals 3d6+1 crushing + 1d4 acid damage every round it holds, from the round after the grab.
+The grabber can neither move nor attack while holding its target: the grip is its attack.~
+@11075 = ~Ankheg traits~
+@11076 = ~
+Cast spell Grabbed:
+Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
+Grabbed creature will suffer these effects:
+- can not move
+- loose armor class from dexterity bonus
+- -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
+- -4 THAC0
+The grip deals 3d6+1 crushing + 1d4 acid damage every round it holds, from the round after the grab.
+The grabber can neither move nor attack while holding its target: the grip is its attack.
+Crushing damage: 3D6+1
+Acid damage: 1D4~
+@11077 = ~Movement rate:0 for 7 seconds~
+@11078 = ~~
+@11079 = ~~
+@11080 = ~Mandibles
 
 Melee damage: 3D6 (Crushing)
+Acid damage: 1D4
 Speed Factor: 5
 Enchantment: 2
 Range: 3 feet
 
-Cast spell Digestive Enzymes:
-The ankheg can secret acidic digestive enzymes to cause an additional 1d4 points of damage per round for 4 rounds.
+Cast spell Grabbed:
 
-Cast spell Grab (saves vs poison/death at -9):
-Grab and hold your target for 3 rounds.
+
+Cast spell Grabbed:
+Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
 Grabbed creature will suffer these effects:
 - can not move
 - loose armor class from dexterity bonus
 - -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
-- -4 THAC0~
-@11033 = ~Jaws
+- -4 THAC0
+The grip deals 3d6+1 crushing + 1d4 acid damage every round it holds, from the round after the grab.
+The grabber can neither move nor attack while holding its target: the grip is its attack.~
+@11081 = ~Its grip ends when it dies: the creatures it holds are freed.~
+@11082 = ~Jaws
 
 Melee damage: 1D10 (Piercing)
 Speed Factor: 5
 Enchantment: 1
 Range: 2 feet~
-@11034 = ~Type K poison~
-@11035 = ~Poison damage: 5 over 25 seconds (saves vs poison/death at +4)~
-@11036 = ~Claws
+@11083 = ~Type K poison~
+@11084 = ~Poison damage: 5 over 25 seconds (saves vs poison/death at +4)~
+@11085 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
@@ -1323,7 +1402,7 @@ Range: 2 feet
 
 Cast spell Type K poison:
 Poison damage: 5 over 25 seconds (saves vs poison/death at +4)~
-@11037 = ~Jaws
+@11086 = ~Jaws
 
 Melee damage: 2D8 (Piercing)
 Speed Factor: 5
@@ -1332,22 +1411,22 @@ Range: 2 feet
 
 Cast spell Foul Breath:
 All creatures within 5 feet must roll successful saving throws vs. poison (with a +2 bonus) or die (check each round of exposure).~
-@11038 = ~Tentacles
+@11087 = ~Tentacles
 
 Melee damage: 1D2 (Piercing)
 Speed Factor: 3
 Range: 2 feet
 Paralyze target for 7 rounds (saves vs poison/death).~
-@11039 = ~Type J poison~
-@11040 = ~Immediate death (saves vs poison/death)
+@11088 = ~Type J poison~
+@11089 = ~Immediate death (saves vs poison/death)
 20 damage if the saving throw is successful~
-@11041 = ~Claws
+@11090 = ~Claws
 
 Melee damage: 1D3 (Slashing)
 Speed Factor: 5
 Enchantment: 1
 Range: 2 feet~
-@11042 = ~Jaws
+@11091 = ~Jaws
 
 Melee damage: 1D8 (Piercing)
 Speed Factor: 2
@@ -1357,60 +1436,108 @@ Range: 2 feet
 Cast spell Type J poison:
 Immediate death (saves vs poison/death)
 20 damage if the saving throw is successful~
-@11043 = ~Ettin traits~
-@11044 = ~Large Spiked Club
+@11092 = ~Ettin traits~
+@11093 = ~Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
+Grabbed creature will suffer these effects:
+- can not move
+- loose armor class from dexterity bonus
+- -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
+- -4 THAC0
+- can not attack nor cast spells (the grip holds its arm)
+The grip deals 2d8+9 crushing damage every round it holds, from the round after the grab.
+The grabber can not move while holding its target, but keeps attacking with its other hand.~
+@11094 = ~
+Cast spell Grabbed:
+Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
+Grabbed creature will suffer these effects:
+- can not move
+- loose armor class from dexterity bonus
+- -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
+- -4 THAC0
+- can not attack nor cast spells (the grip holds its arm)
+The grip deals 2d8+9 crushing damage every round it holds, from the round after the grab.
+The grabber can not move while holding its target, but keeps attacking with its other hand.
+Crushing damage: 2D8+9~
+@11095 = ~Movement rate:0 for 7 seconds~
+@11096 = ~~
+@11097 = ~~
+@11098 = ~Large Spiked Club
 
 Melee damage: 3D6 (Crushing)
 Speed Factor: 8
 Enchantment: 3
 Range: 5 feet~
-@11045 = ~Large Spiked Club
+@11099 = ~Large Spiked Club
 
 Melee damage: 2D8 (Crushing)
 Speed Factor: 8
 Enchantment: 3
 Range: 5 feet~
-@11046 = ~Immune to backstab
-Giant~
-@11047 = ~Minotaur traits~
-@11048 = ~Infravision
+@11100 = ~Immune to backstab
+Giant
+Its grip ends when it dies: the creatures it holds are freed.~
+@11101 = ~Claws
+
+Melee damage: 2D8 (Crushing)
+Speed Factor: 5
+Enchantment: 3
+Range: 5 feet
+
+Cast spell Grabbed:
+
+
+Cast spell Grabbed:
+Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
+Grabbed creature will suffer these effects:
+- can not move
+- loose armor class from dexterity bonus
+- -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
+- -4 THAC0
+- can not attack nor cast spells (the grip holds its arm)
+The grip deals 2d8+9 crushing damage every round it holds, from the round after the grab.
+The grabber can not move while holding its target, but keeps attacking with its other hand.~
+@11102 = ~Minotaur traits~
+@11103 = ~Infravision
 Immune to maze spells~
-@11049 = ~Headbutt
+@11104 = ~Headbutt
 
 Melee damage: 4D4 (Piercing)
 Speed Factor: 1
 Enchantment: 2
 Range: 3 feet~
-@11050 = ~Treant traits~
-@11051 = ~Branch
+@11105 = ~Treant traits~
+@11106 = ~Branch
 
 Melee damage: 4D6 (Crushing)
 Speed Factor: 8
 Enchantment: 4
 Range: 5 feet~
-@11052 = ~Branch
+@11107 = ~Branch
 
 Melee damage: 3D6 (Crushing)
 Speed Factor: 8
 Enchantment: 3
 Range: 5 feet~
-@11053 = ~Branch
+@11108 = ~Branch
 
 Melee damage: 2D8 (Crushing)
 Speed Factor: 8
 Enchantment: 2
 Range: 5 feet~
-@11054 = ~Branch
+@11109 = ~Branch
 
 Melee damage: 2D6 (Crushing)
 Speed Factor: 8
 Enchantment: 1
 Range: 5 feet~
-@11055 = ~Fire Resistance: -25%
+@11110 = ~Fire Resistance: -25%
 Magical Fire Resistance: -25%~
-@11056 = ~Type F poison~
-@11057 = ~Immediate death (saves vs poison/death)~
-@11058 = ~Jaws
+@11111 = ~Type F poison~
+@11112 = ~Immediate death (saves vs poison/death)~
+@11113 = ~Jaws
 
 Melee damage: 1D3 (Piercing)
 Speed Factor: 3
@@ -1419,11 +1546,11 @@ Range: 2 feet
 
 Cast spell Type F poison:
 Immediate death (saves vs poison/death)~
-@11059 = ~Wyvern traits~
-@11060 = ~Type F poison~
-@11061 = ~Immediate death (saves vs poison/death)~
-@11062 = ~Hover (flight)~
-@11063 = ~Stinger
+@11114 = ~Wyvern traits~
+@11115 = ~Type F poison~
+@11116 = ~Immediate death (saves vs poison/death)~
+@11117 = ~Hover (flight)~
+@11118 = ~Stinger
 
 Melee damage: 1D6 (Piercing)
 Speed Factor: 3
@@ -1432,15 +1559,15 @@ Range: 5 feet
 
 Cast spell Type F poison:
 Immediate death (saves vs poison/death)~
-@11064 = ~Jaws
+@11119 = ~Jaws
 
 Melee damage: 2D8 (Piercing)
 Speed Factor: 2
 Enchantment: 2
 Range: 5 feet~
-@11065 = ~Type F poison~
-@11066 = ~Immediate death (saves vs poison/death at +2)~
-@11067 = ~Stinger
+@11120 = ~Type F poison~
+@11121 = ~Immediate death (saves vs poison/death at +2)~
+@11122 = ~Stinger
 
 Melee damage: 1D6 (Piercing)
 Speed Factor: 3
@@ -1449,10 +1576,10 @@ Range: 2 feet
 
 Cast spell Type F poison:
 Immediate death (saves vs poison/death at +2)~
-@11068 = ~Type E poison~
-@11069 = ~Immediate death (saves vs poison/death)
+@11123 = ~Type E poison~
+@11124 = ~Immediate death (saves vs poison/death)
 20 damage if the saving throw is successful~
-@11070 = ~Stinger
+@11125 = ~Stinger
 
 Melee damage: 1D6 (Piercing)
 Speed Factor: 3
@@ -1462,8 +1589,8 @@ Range: 5 feet
 Cast spell Type E poison:
 Immediate death (saves vs poison/death)
 20 damage if the saving throw is successful~
-@11071 = ~Crushing damage: 2D4~
-@11072 = ~Paws
+@11126 = ~Crushing damage: 2D4~
+@11127 = ~Paws
 
 Melee damage: 1D3 (Slashing)
 Speed Factor: 5
@@ -1471,13 +1598,13 @@ Range: 2 feet
 
 Cast spell Hug (10%):
 Crushing damage: 2D4~
-@11073 = ~Jaws
+@11128 = ~Jaws
 
 Melee damage: 1D6 (Piercing)
 Speed Factor: 3
 Range: 2 feet~
-@11074 = ~Crushing damage: 2D6~
-@11075 = ~Paws
+@11129 = ~Crushing damage: 2D6~
+@11130 = ~Paws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
@@ -1486,14 +1613,14 @@ Range: 2 feet
 
 Cast spell Hug (10%):
 Crushing damage: 2D6~
-@11076 = ~Jaws
+@11131 = ~Jaws
 
 Melee damage: 1D8 (Piercing)
 Speed Factor: 3
 Enchantment: 1
 Range: 2 feet~
-@11077 = ~Crushing damage: 2D6~
-@11078 = ~Paws
+@11132 = ~Crushing damage: 2D6~
+@11133 = ~Paws
 
 Melee damage: 1D8 (Slashing)
 Speed Factor: 5
@@ -1502,14 +1629,14 @@ Range: 3 feet
 
 Cast spell Hug (10%):
 Crushing damage: 2D6~
-@11079 = ~Jaws
+@11134 = ~Jaws
 
 Melee damage: 1D12 (Piercing)
 Speed Factor: 3
 Enchantment: 2
 Range: 3 feet~
-@11080 = ~Crushing damage: 3D6~
-@11081 = ~Paws
+@11135 = ~Crushing damage: 3D6~
+@11136 = ~Paws
 
 Melee damage: 1D12 (Slashing)
 Speed Factor: 5
@@ -1518,14 +1645,14 @@ Range: 3 feet
 
 Cast spell Hug (10%):
 Crushing damage: 3D6~
-@11082 = ~Jaws
+@11137 = ~Jaws
 
 Melee damage: 2D6 (Piercing)
 Speed Factor: 3
 Enchantment: 4
 Range: 3 feet~
-@11083 = ~Crushing damage: 3D6~
-@11084 = ~Paws
+@11138 = ~Crushing damage: 3D6~
+@11139 = ~Paws
 
 Melee damage: 1D10 (Slashing)
 Speed Factor: 5
@@ -1534,202 +1661,202 @@ Range: 3 feet
 
 Cast spell Hug (10%):
 Crushing damage: 3D6~
-@11085 = ~Jaws
+@11140 = ~Jaws
 
 Melee damage: 2D6 (Piercing)
 Speed Factor: 3
 Enchantment: 3
 Range: 3 feet~
-@11086 = ~Paws
+@11141 = ~Paws
 
-Melee damage: 2D2 (Slashing)
+Melee damage: 1D2 (Slashing)
 Speed Factor: 5
 Range: 2 feet~
-@11087 = ~Jaws
+@11142 = ~Jaws
 
 Melee damage: 1D8 (Piercing)
 Speed Factor: 3
 Range: 2 feet~
-@11088 = ~Paws
+@11143 = ~Paws
 
 Melee damage: 2D2 (Slashing)
 Slashing damage: 2D2
 Speed Factor: 5
 Range: 2 feet~
-@11089 = ~Paws
+@11144 = ~Paws
 
-Melee damage: 2D2 (Slashing)
+Melee damage: 1D2 (Slashing)
 Speed Factor: 5
 Range: 2 feet~
-@11090 = ~Jaws
+@11145 = ~Jaws
 
 Melee damage: 1D2 (Piercing)
 Speed Factor: 3
 Range: 2 feet~
-@11091 = ~Paws
+@11146 = ~Paws
 
 Melee damage: 2D2 (Slashing)
 Slashing damage: 2D3
 Speed Factor: 5
 Range: 2 feet~
-@11092 = ~Paws
+@11147 = ~Paws
 
-Melee damage: 2D3 (Slashing)
+Melee damage: 1D3 (Slashing)
 Speed Factor: 5
 Enchantment: 1
 Range: 2 feet~
-@11093 = ~Jaws
+@11148 = ~Jaws
 
 Melee damage: 1D8 (Piercing)
 Speed Factor: 3
 Enchantment: 1
 Range: 2 feet~
-@11094 = ~Paws
+@11149 = ~Paws
 
 Melee damage: 2D3 (Slashing)
-Slashing damage: 2D4
+Slashing damage: 2D4+2
 Speed Factor: 5
 Enchantment: 1
 Range: 2 feet~
-@11095 = ~Paws
+@11150 = ~Paws
 
-Melee damage: 2D3 (Slashing)
+Melee damage: 1D3 (Slashing)
 Speed Factor: 5
 Range: 2 feet~
-@11096 = ~Jaws
+@11151 = ~Jaws
 
 Melee damage: 1D6 (Piercing)
 Speed Factor: 3
 Range: 2 feet~
-@11097 = ~Paws
+@11152 = ~Paws
 
 Melee damage: 2D3 (Slashing)
 Slashing damage: 2D4+2
 Speed Factor: 5
 Range: 2 feet~
-@11098 = ~Paws
+@11153 = ~Paws
 
-Melee damage: 2D4 (Slashing)
+Melee damage: 1D4 (Slashing)
 Speed Factor: 5
 Enchantment: 1
 Range: 2 feet~
-@11099 = ~Jaws
+@11154 = ~Jaws
 
 Melee damage: 1D10 (Piercing)
 Speed Factor: 3
 Enchantment: 1
 Range: 2 feet~
-@11100 = ~Paws
+@11155 = ~Paws
 
 Melee damage: 2D4 (Slashing)
-Slashing damage: 2D6+2
+Slashing damage: 2D6+4
 Speed Factor: 5
 Enchantment: 1
 Range: 2 feet~
-@11101 = ~Paws
+@11156 = ~Paws
 
-Melee damage: 2D3 (Slashing)
+Melee damage: 1D3 (Slashing)
 Speed Factor: 5
 Range: 2 feet~
-@11102 = ~Jaws
+@11157 = ~Jaws
 
 Melee damage: 1D6 (Piercing)
 Speed Factor: 3
 Range: 2 feet~
-@11103 = ~Paws
+@11158 = ~Paws
 
 Melee damage: 2D3 (Slashing)
 Slashing damage: 2D4+2
 Speed Factor: 5
 Range: 2 feet~
-@11104 = ~Paws
+@11159 = ~Paws
 
-Melee damage: 2D4 (Slashing)
+Melee damage: 1D4 (Slashing)
 Speed Factor: 5
 Enchantment: 2
 Range: 2 feet~
-@11105 = ~Jaws
+@11160 = ~Jaws
 
 Melee damage: 1D12 (Piercing)
 Speed Factor: 3
 Enchantment: 2
 Range: 2 feet~
-@11106 = ~Paws
+@11161 = ~Paws
 
 Melee damage: 2D4 (Slashing)
 Slashing damage: 4D4+4
 Speed Factor: 5
 Enchantment: 2
 Range: 2 feet~
-@11107 = ~Paws
+@11162 = ~Paws
 
-Melee damage: 2D4 (Slashing)
+Melee damage: 1D4+1 (Slashing)
 Speed Factor: 5
 Enchantment: 1
 Range: 2 feet~
-@11108 = ~Jaws
+@11163 = ~Jaws
 
 Melee damage: 1D10 (Piercing)
 Speed Factor: 3
 Enchantment: 1
 Range: 2 feet~
-@11109 = ~Paws
+@11164 = ~Paws
 
-Melee damage: 2D4 (Slashing)
+Melee damage: 2D4+2 (Slashing)
 Slashing damage: 4D4+2
 Speed Factor: 5
 Enchantment: 1
 Range: 2 feet~
-@11110 = ~Hellcat traits~
-@11111 = ~Immunity to mind-affecting spells and abilities (charms, compulsions, phantasms, patterns, and morale effects)
+@11165 = ~Hellcat traits~
+@11166 = ~Immunity to mind-affecting spells and abilities (charms, compulsions, phantasms, patterns, and morale effects)
 Immune to non-magical weapons
 Planar Essence
 Magic Resistance: 20%
 Improved invisibility~
-@11112 = ~Paws
+@11167 = ~Paws
 
-Melee damage: 2D4 (Slashing)
+Melee damage: 1D4 (Slashing)
 Speed Factor: 5
 Enchantment: 2
 Range: 2 feet~
-@11113 = ~Jaws
+@11168 = ~Jaws
 
 Melee damage: 2D6 (Piercing)
 Speed Factor: 3
 Enchantment: 2
 Range: 2 feet~
-@11114 = ~Displacer Beast traits~
-@11115 = ~Immune to magic
+@11169 = ~Displacer Beast traits~
+@11170 = ~Immune to magic
 Immune to fire
 Immune to cold
 +2 AC
 Blur (visual effect only)
 Mirror image (1)~
-@11116 = ~Tentacles
+@11171 = ~Tentacles
 
 Melee damage: 2D4 (PiercingOrCrushing)
 Speed Factor: 3
 Enchantment: 1
 Range: 5 feet~
-@11117 = ~Jaws
+@11172 = ~Jaws
 
 Melee damage: 1D4 (Piercing)
 Speed Factor: 3
 Range: 2 feet~
-@11118 = ~Jaws
+@11173 = ~Jaws
 
 Melee damage: 2D4 (Piercing)
 Speed Factor: 3
 Range: 2 feet~
-@11119 = ~Teleport to target
+@11174 = ~Teleport to target
 Thac0: +2 for a round~
-@11120 = ~Jaws
+@11175 = ~Jaws
 
 Melee damage: 1D6 (Piercing)
 Speed Factor: 3
 Range: 2 feet~
-@11121 = ~Slow target for 6 rounds~
-@11122 = ~Jaws
+@11176 = ~Slow target for 6 rounds~
+@11177 = ~Jaws
 
 Melee damage: 2D6 (Piercing)
 Speed Factor: 3
@@ -1738,14 +1865,14 @@ Range: 2 feet
 
 Cast spell Astral Plane Shift:
 Slow target for 6 rounds~
-@11123 = ~Moon Dog traits~
-@11124 = ~Jaws
+@11178 = ~Moon Dog traits~
+@11179 = ~Jaws
 
 Melee damage: 3D4 (Piercing)
 Speed Factor: 3
 Enchantment: 3
 Range: 2 feet~
-@11125 = ~Immune to backstab
+@11180 = ~Immune to backstab
 Infravision
 Immune to all weapons of +1 or less enchantment
 Immune to fear and morale failure
@@ -1754,17 +1881,33 @@ Slashing Resistance: 38%
 Piercing Resistance: 38%
 Missiles Resistance: 38%
 Crushing Resistance: 38%~
-@11126 = ~Hell Hound traits~
-@11127 = ~Grab and hold your target for 2 rounds.
+@11181 = ~Hell Hound traits~
+@11182 = ~Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
 Grabbed creature will suffer these effects:
 - can not move
 - loose armor class from dexterity bonus
 - -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
-- -4 THAC0~
-@11128 = ~Immune to fire
+- -4 THAC0
+The grabber can not move while holding its target.~
+@11183 = ~
+Cast spell Grabbed:
+Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
+Grabbed creature will suffer these effects:
+- can not move
+- loose armor class from dexterity bonus
+- -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
+- -4 THAC0
+The grabber can not move while holding its target.~
+@11184 = ~Movement rate:0 for 7 seconds~
+@11185 = ~~
+@11186 = ~~
+@11187 = ~Immune to fire
 Immune to backstab
-True sight~
-@11129 = ~Jaws
+True sight
+Its grip ends when it dies: the creatures it holds are freed.~
+@11188 = ~Jaws
 
 Melee damage: 1D10 (Piercing)
 Speed Factor: 3
@@ -1773,29 +1916,34 @@ Range: 2 feet
 Cast spell Breath Fire (5%):
 Hell hounds attack first by breathing fire at an opponent up to 10 yards away. The fire causes 1 point of damage for each of the hell hound·s Hit Dice. A successful saving throw vs. breath weapon cuts the damage in half
 
-Cast spell Grab (5%):
-Grab and hold your target for 2 rounds.
+Cast spell Grabbed (5%):
+
+
+Cast spell Grabbed (5%):
+Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
 Grabbed creature will suffer these effects:
 - can not move
 - loose armor class from dexterity bonus
 - -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
-- -4 THAC0~
-@11130 = ~Jaws
+- -4 THAC0
+The grabber can not move while holding its target.~
+@11189 = ~Jaws
 
 Melee damage: 1D4 (Piercing)
 Speed Factor: 3
 Range: 2 feet~
-@11131 = ~Jaws
+@11190 = ~Jaws
 
 Melee damage: 2D4 (Piercing)
 Speed Factor: 3
 Enchantment: 1
 Range: 2 feet~
-@11132 = ~Dread Wolf traits~
-@11133 = ~Sleep for 2 rounds
+@11191 = ~Dread Wolf traits~
+@11192 = ~Sleep for 2 rounds
 Heal: 1
 Heal: 6~
-@11134 = ~Jaws
+@11193 = ~Jaws
 
 Melee damage: 1D10 (Piercing)
 Speed Factor: 3
@@ -1805,200 +1953,235 @@ Range: 2 feet
 Cast spell Rotting Disease (saves vs poison/death):
 Dread wolves cause a nasty rotting disease that can infect a bitten opponent who fails a save vs. poison within one hour of the fight.
 He loses 1 hp per hour until death.~
-@11135 = ~Grab and hold your target for 5 rounds.
+@11194 = ~A hit knocks the target down, unless it makes a saving throw. Prone for 6 seconds:
+- can not act: it spends the round getting up, or until damage hurries it (creatures immune to sleep act and get up at once, but still can not move)
+- can not move
+- -4 AC (opponents get +4 bonus on their attack rolls against a prone target)
+Creatures bigger than the attacker can not be tripped.~
+@11195 = ~Grab and hold your target. The grip ends when the grabber dies.
+The target breaks free with a successful Strength check (1d20 at or under its Strength), one every round.
 Grabbed creature will suffer these effects:
 - can not move
 - loose armor class from dexterity bonus
 - -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
-- -4 THAC0~
-@11136 = ~Vampiric Wolf traits~
-@11137 = ~Jaws
-
-Melee damage: 8 (Piercing)
-Speed Factor: 3
-Enchantment: 2
-Range: 2 feet
-Heal: 10
-Sleep for 2 rounds (wake on damage) (saves vs poison/death)~
-@11138 = ~Jaws
-
-Melee damage: 8 (Piercing)
-Speed Factor: 3
-Enchantment: 2
-Range: 2 feet
-Heal: 10
-Sleep for 2 rounds (wake on damage) (saves vs poison/death)
-
-Cast spell Grab (saves vs poison/death at -1):
-Grab and hold your target for 5 rounds.
+- -4 THAC0
+- can not attack nor cast spells (the grip holds its arm)
+The grip deals 10 piercing damage every round it holds, from the round after the grab.
+The grabber heals as much as the grip's damage.
+The grabber can neither move nor attack while holding its target: the grip is its attack.~
+@11196 = ~Vampiric Wolf traits~
+@11197 = ~~
+@11198 = ~Movement rate:0 for 7 seconds~
+@11199 = ~~
+@11200 = ~~
+@11201 = ~
+Cast spell Grabbed:
+Grab and hold your target. The grip ends when the grabber dies.
+The target breaks free with a successful Strength check (1d20 at or under its Strength), one every round.
 Grabbed creature will suffer these effects:
 - can not move
 - loose armor class from dexterity bonus
 - -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
-- -4 THAC0~
-@11139 = ~Jaws
+- -4 THAC0
+- can not attack nor cast spells (the grip holds its arm)
+The grip deals 10 piercing damage every round it holds, from the round after the grab.
+The grabber heals as much as the grip's damage.
+The grabber can neither move nor attack while holding its target: the grip is its attack.
+Heal: 10~
+@11202 = ~~
+@11203 = ~Jaws
 
-THAC0: +30
 Melee damage: 8 (Piercing)
 Speed Factor: 3
 Enchantment: 2
 Range: 2 feet
 Heal: 10
-Sleep for 2 rounds (wake on damage) (saves vs poison/death)~
-@11140 = ~Undead
-Immune to non-magical and non-silver weapons~
-@11141 = ~Winter Wolf traits~
-@11142 = ~Immune to cold
+
+Cast spell Trip:
+A hit knocks the target down, unless it makes a saving throw. Prone for 6 seconds:
+- can not act: it spends the round getting up, or until damage hurries it (creatures immune to sleep act and get up at once, but still can not move)
+- can not move
+- -4 AC (opponents get +4 bonus on their attack rolls against a prone target)
+Creatures bigger than the attacker can not be tripped.~
+@11204 = ~Jaws
+
+THAC0: -4
+Melee damage: 8 (Piercing)
+Speed Factor: 3
+Enchantment: 2
+Range: 2 feet
+Heal: 10
+
+Cast spell Grabbed:
+
+
+Cast spell Grabbed:
+Grab and hold your target. The grip ends when the grabber dies.
+The target breaks free with a successful Strength check (1d20 at or under its Strength), one every round.
+Grabbed creature will suffer these effects:
+- can not move
+- loose armor class from dexterity bonus
+- -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
+- -4 THAC0
+- can not attack nor cast spells (the grip holds its arm)
+The grip deals 10 piercing damage every round it holds, from the round after the grab.
+The grabber heals as much as the grip's damage.
+The grabber can neither move nor attack while holding its target: the grip is its attack.~
+@11205 = ~Undead
+Immune to non-magical and non-silver weapons
+Its grip ends when it dies: the creatures it holds are freed.~
+@11206 = ~Winter Wolf traits~
+@11207 = ~Immune to cold
 Fire Resistance: -10%
 Magical Fire Resistance: -10%~
-@11143 = ~Jaws
+@11208 = ~Jaws
 
 Melee damage: 2D4 (Piercing)
 Speed Factor: 3
 Enchantment: 1
 Range: 2 feet~
-@11144 = ~Jaws
+@11209 = ~Jaws
 
 Melee damage: 2D4 (Piercing)
 Speed Factor: 3
 Range: 2 feet~
-@11145 = ~Helmed Horror traits~
-@11146 = ~True sight
+@11210 = ~Helmed Horror traits~
+@11211 = ~True sight
 Immune to fireball spell
 Immune to lightning bolt spell
 Immune to flame arrow spell
 Immune to magic missiles spell
 Hover (flight)~
-@11147 = ~Doom Guard traits~
-@11148 = ~Resistance to fire (50%)
+@11212 = ~Doom Guard traits~
+@11213 = ~Resistance to fire (50%)
 Resistance to cold (50%)~
-@11149 = ~Long Sword
+@11214 = ~Long Sword
 
 Melee damage: 1D8 (Slashing)
 Speed Factor: 5
 Enchantment: 1
 Range: 1 feet~
-@11150 = ~Flesh Golem traits~
-@11151 = ~Immune to magic
+@11215 = ~Flesh Golem traits~
+@11216 = ~Immune to magic
 Immune to fire
 Immune to cold
 Immune to non-magical weapons
 Electricity Resistance: 125%~
-@11152 = ~Fists
+@11217 = ~Fists
 
 Melee damage: 2D8 (Crushing)
 Speed Factor: 4
 Enchantment: 3
 Range: 3 feet~
-@11153 = ~Sand Golem traits~
-@11154 = ~~
-@11155 = ~Fists
+@11218 = ~Sand Golem traits~
+@11219 = ~~
+@11220 = ~Fists
 
 Melee damage: 2D6 (Crushing)
 Speed Factor: 4
 Enchantment: 2
 Range: 3 feet~
-@11156 = ~Clay Golem traits~
-@11157 = ~Haste caster for 3 rounds~
-@11158 = ~Immune to magic
+@11221 = ~Clay Golem traits~
+@11222 = ~Haste caster for 3 rounds~
+@11223 = ~Immune to magic
 Immune to non-magical weapons
 Immune to slashing damage
 Immune to piercing damage
 Immune to missile damage~
-@11159 = ~Fists
+@11224 = ~Fists
 
 Melee damage: 3D10 (Crushing)
 Speed Factor: 4
 Enchantment: 4
 Range: 3 feet~
-@11160 = ~Lesser Clay Golem traits~
-@11161 = ~Immune to magic
+@11225 = ~Lesser Clay Golem traits~
+@11226 = ~Immune to magic
 Immune to non-magical weapons
 Resistance to slashing damage (50%)
 Resistance to piercing damage (50%)
 Resistance to missile damage (50%)~
-@11162 = ~Greater Clay Golem traits~
-@11163 = ~Immune to magic
+@11227 = ~Greater Clay Golem traits~
+@11228 = ~Immune to magic
 Immune to non-magical weapons
 Immune to slashing damage
 Immune to piercing damage
 Immune to missile damage
 Resistance to crushing damage (50%)~
-@11164 = ~Stone Golem traits~
-@11165 = ~Immune to magic
+@11229 = ~Stone Golem traits~
+@11230 = ~Immune to magic
 Immune to all weapons of +1 or less enchantment~
-@11166 = ~Fists
+@11231 = ~Fists
 
 Melee damage: 3D8 (Crushing)
 Speed Factor: 4
 Enchantment: 4
 Range: 3 feet~
-@11167 = ~Iron Golem traits~
-@11168 = ~Immune to magic
+@11232 = ~Iron Golem traits~
+@11233 = ~Immune to magic
 Immune to all weapons of +2 or less enchantment
 Immune to lightning
 Fire Resistance: 125%
 Magical Fire Resistance: 125%~
-@11169 = ~Fists
+@11234 = ~Fists
 
 Melee damage: 4D10 (Crushing)
 Speed Factor: 4
 Enchantment: 4
 Range: 3 feet~
-@11170 = ~Bone Golem traits~
-@11171 = ~Panic for 7 rounds (saves vs spell)~
-@11172 = ~Immune to magic
+@11235 = ~Bone Golem traits~
+@11236 = ~Panic for 7 rounds (saves vs spell)~
+@11237 = ~Immune to magic
 Immune to fire
 Immune to cold
 Electricity Resistance: 125%~
-@11173 = ~Fists
+@11238 = ~Fists
 
 Melee damage: 3D8 (Slashing)
 Speed Factor: 4
 Enchantment: 4
 Range: 2 feet~
-@11174 = ~Juggernaut Golem traits~
-@11175 = ~Movement rate:+10 for 3 rounds~
-@11176 = ~Immune to magic
+@11239 = ~Juggernaut Golem traits~
+@11240 = ~Movement rate:+10 for 3 rounds~
+@11241 = ~Immune to magic
 Immune to fire~
-@11177 = ~Fists
+@11242 = ~Fists
 
 Melee damage: 10D10 (Crushing)
 Speed Factor: 4
 Enchantment: 4
 Range: 3 feet~
-@11178 = ~Fists
+@11243 = ~Fists
 
 Melee damage: 2D6 (Crushing)
 Speed Factor: 4
 Enchantment: 4
 Range: 3 feet~
-@11179 = ~Snow Golem traits~
-@11180 = ~Immune to all weapons of +1 or less enchantment
+@11244 = ~Snow Golem traits~
+@11245 = ~Immune to all weapons of +1 or less enchantment
 Immune to lightning
 Cold Resistance: 125%
 Magical Cold Resistance: 125%~
-@11181 = ~Fists
+@11246 = ~Fists
 
 Melee damage: 2D12 (Crushing)
 Speed Factor: 4
 Enchantment: 4
 Range: 3 feet~
-@11182 = ~Magic Golem traits~
-@11183 = ~Immune to magic
+@11247 = ~Magic Golem traits~
+@11248 = ~Immune to magic
 Immune to fire
 Immune to cold
 Immune to lightning
 Immune to acid
 Immune to magical weapons~
-@11184 = ~Magical Blast
+@11249 = ~Magical Blast
 
 Magic damage: 3D10
 Speed Factor: 4
 Enchantment: 2
 Range: 50 feet~
-@11185 = ~Adamantite Golem traits~
-@11186 = ~Immune to all weapons of +2 or less enchantment
+@11250 = ~Adamantite Golem traits~
+@11251 = ~Immune to all weapons of +2 or less enchantment
 Immune to magic
 Immune to lightning
 Immune to cold
@@ -2009,67 +2192,67 @@ Slashing Resistance: 90%
 Piercing Resistance: 90%
 Missiles Resistance: 90%
 Crushing Resistance: 90%~
-@11187 = ~Fists
+@11252 = ~Fists
 
 Melee damage: 4D10 (Crushing)
 Speed Factor: 4
 Enchantment: 4
 Range: 3 feet~
-@11188 = ~Wax Golem traits~
-@11189 = ~Immune to magic
+@11253 = ~Wax Golem traits~
+@11254 = ~Immune to magic
 Immune to lightning
 Immune to cold
 Fire Resistance: -30%
 Magical Fire Resistance: -30%~
-@11190 = ~Fists
+@11255 = ~Fists
 
 Melee damage: 2D6 (Crushing)
 Speed Factor: 4
 Enchantment: 2
 Range: 2 feet
 Drain 1 level from target (saves vs poison/death).~
-@11191 = ~Fists
+@11256 = ~Fists
 
-Melee damage: 10D1 (Crushing)
+Melee damage: 1D10 (Crushing)
 Speed Factor: 3
 Enchantment: 1
 Range: 3 feet~
-@11192 = ~Fists
+@11257 = ~Fists
 
 Melee damage: 2D6 (Crushing)
 Speed Factor: 3
 Enchantment: 4
 Range: 3 feet~
-@11193 = ~Fists
+@11258 = ~Fists
 
 Melee damage: 1D6 (Crushing)
 Speed Factor: 3
 Range: 2 feet~
-@11194 = ~Fists
+@11259 = ~Fists
 
 Melee damage: 2D4 (Crushing)
 Speed Factor: 3
 Range: 3 feet~
-@11195 = ~Ogre Mage traits~
-@11196 = ~Regeneration: 1 hp/round~
-@11197 = ~Giant Flail
+@11260 = ~Ogre Mage traits~
+@11261 = ~Regeneration: 1 hp/round~
+@11262 = ~Giant Flail
 
 Melee damage: 2D8 (Crushing)
 Speed Factor: 8
 Enchantment: 1
 Range: 3 feet~
-@11198 = ~Dryad traits~
-@11199 = ~Resistance to magic (50%)~
-@11200 = ~Hamadryad traits~
-@11201 = ~Immune to entangle effects
+@11263 = ~Dryad traits~
+@11264 = ~Resistance to magic (50%)~
+@11265 = ~Hamadryad traits~
+@11266 = ~Immune to entangle effects
 Magic Resistance: 75%~
-@11202 = ~Nymph traits~
-@11203 = ~Resistance to magic (50%)~
-@11204 = ~~
-@11205 = ~Sirine traits~
-@11206 = ~Immune to cloud spells
+@11267 = ~Nymph traits~
+@11268 = ~Resistance to magic (50%)~
+@11269 = ~~
+@11270 = ~Sirine traits~
+@11271 = ~Immune to cloud spells
 Magic Resistance: 20%~
-@11207 = ~Sirine Touch
+@11272 = ~Sirine Touch
 
 Melee damage: 1D3 (Crushing)
 Speed Factor: 2
@@ -2078,59 +2261,59 @@ Range: 2 feet
 
 Cast spell Touch of Tranquility:
 If the sirine touches an opponent, the victim must make a saving throw vs. poison; those failing to save are reduced to an Intelligence of 2.~
-@11208 = ~Dire Charm target for 3 turns (saves vs spell).~
-@11209 = ~Nereid traits~
-@11210 = ~Black Pudding traits~
-@11211 = ~Pseudopod
+@11273 = ~Dire Charm target for 3 turns (saves vs spell).~
+@11274 = ~Nereid traits~
+@11275 = ~Black Pudding traits~
+@11276 = ~Pseudopod
 
 Acid damage: 3D8
 Speed Factor: 4
 Enchantment: 3
 Range: 5 feet~
-@11212 = ~White Pudding traits~
-@11213 = ~Pseudopod
+@11277 = ~White Pudding traits~
+@11278 = ~Pseudopod
 
 Acid damage: 7D4
 Speed Factor: 4
 Enchantment: 3
 Range: 5 feet~
-@11214 = ~Mustard Jelly traits~
-@11215 = ~Pseudopod
+@11279 = ~Mustard Jelly traits~
+@11280 = ~Pseudopod
 
 Melee damage: 2D4 (Crushing)
 Acid damage: 3D4
 Speed Factor: 4
 Enchantment: 2
 Range: 5 feet~
-@11216 = ~Fission Slime traits~
-@11217 = ~Pseudopod
+@11281 = ~Fission Slime traits~
+@11282 = ~Pseudopod
 
 Melee damage: 3D6 (Crushing)
 Acid damage: 3D6
 Speed Factor: 4
 Enchantment: 4
 Range: 5 feet~
-@11218 = ~Gray Ooze traits~
-@11219 = ~Immune to magic
+@11283 = ~Gray Ooze traits~
+@11284 = ~Immune to magic
 Immune to fire
 Immune to cold~
-@11220 = ~Pseudopod
+@11285 = ~Pseudopod
 
 Acid damage: 2D8
 Speed Factor: 4
 Range: 5 feet~
-@11221 = ~Ochre Jelly traits~
-@11222 = ~Immune to lightning~
-@11223 = ~Pseudopod
+@11286 = ~Ochre Jelly traits~
+@11287 = ~Immune to lightning~
+@11288 = ~Pseudopod
 
 Acid damage: 1D10+2
 Speed Factor: 4
 Enchantment: 1
 Range: 5 feet~
-@11224 = ~Green Slime traits~
-@11225 = ~Immune to magic
+@11289 = ~Green Slime traits~
+@11290 = ~Immune to magic
 Immune to physical damage~
-@11226 = ~Pseudopod
+@11291 = ~Pseudopod
 
 Acid damage: 1D4
 Speed Factor: 4
@@ -2139,10 +2322,10 @@ Range: 5 feet
 Cast spell Attach itself to living flesh:
 Attaches itself to living flesh and in 4 melee rounds turns the creature into green slime (no resurrection possible).
 Only a cure disease spell can prevent the death of the target.~
-@11227 = ~Olive Slime traits~
-@11228 = ~Immune to magic
+@11292 = ~Olive Slime traits~
+@11293 = ~Immune to magic
 Immune to physical damage~
-@11229 = ~Pseudopod
+@11294 = ~Pseudopod
 
 Acid damage: 1D4
 Speed Factor: 4
@@ -2151,28 +2334,28 @@ Range: 5 feet
 Cast spell Attach itself to living flesh:
 Attaches itself to living flesh and in 1 day turns the creature into an olive slime creature (no resurrection possible).
 Only a cure disease spell can prevent the death of the target.~
-@11230 = ~Olive Slime Creature traits~
-@11231 = ~Immune to lightning
+@11295 = ~Olive Slime Creature traits~
+@11296 = ~Immune to lightning
 Immune to entangle effects~
-@11232 = ~Pseudopod
+@11297 = ~Pseudopod
 
 Melee damage: 4D4 (Crushing)
 Speed Factor: 4
 Enchantment: 4
 Range: 5 feet~
-@11233 = ~Pseudopod
+@11298 = ~Pseudopod
 
 Melee damage: 4D6 (Crushing)
 Speed Factor: 4
 Enchantment: 2
 Range: 5 feet~
-@11234 = ~Pseudopod
+@11299 = ~Pseudopod
 
 Melee damage: 3D4 (Crushing)
 Speed Factor: 4
 Enchantment: 2
 Range: 5 feet~
-@11235 = ~Pseudopod
+@11300 = ~Pseudopod
 
 Melee damage: 1D6 (Crushing)
 Acid damage: 4D6
@@ -2180,9 +2363,9 @@ Speed Factor: 4
 Enchantment: 1
 Range: 5 feet
 Paralyze target for a turn (saves vs poison/death).~
-@11236 = ~Type Q poison~
-@11237 = ~Fall into a coma for an hour~
-@11238 = ~Jaws
+@11301 = ~Type Q poison~
+@11302 = ~Fall into a coma for an hour~
+@11303 = ~Jaws
 
 Melee damage: 2D6 (Piercing)
 Speed Factor: 2
@@ -2191,11 +2374,11 @@ Range: 5 feet
 
 Cast spell Type Q poison (saves vs poison/death at -2):
 Fall into a coma for an hour~
-@11239 = ~Ghostwalk Spider traits~
-@11240 = ~Type E poison~
-@11241 = ~Immediate death (saves vs poison/death at -2)
+@11304 = ~Ghostwalk Spider traits~
+@11305 = ~Type E poison~
+@11306 = ~Immediate death (saves vs poison/death at -2)
 20 damage if the saving throw is successful~
-@11242 = ~Jaws
+@11307 = ~Jaws
 
 Melee damage: 3D10 (Piercing)
 Speed Factor: 2
@@ -2208,7 +2391,7 @@ Has a 50% resistance to every damages.
 Deflection bonus (+3 AC).
 Attacks pass through armor (+4 THAC0).
 Blur (visual effect only)~
-@11243 = ~Jaws
+@11308 = ~Jaws
 
 Melee damage: 3D10 (Piercing)
 Speed Factor: 2
@@ -2218,9 +2401,9 @@ Range: 2 feet
 Cast spell Type E poison:
 Immediate death (saves vs poison/death at -2)
 20 damage if the saving throw is successful~
-@11244 = ~Type F poison~
-@11245 = ~Immediate death (saves vs poison/death)~
-@11246 = ~Jaws
+@11309 = ~Type F poison~
+@11310 = ~Immediate death (saves vs poison/death)~
+@11311 = ~Jaws
 
 Melee damage: 1D8 (Piercing)
 Speed Factor: 2
@@ -2229,20 +2412,20 @@ Range: 2 feet
 
 Cast spell Type F poison:
 Immediate death (saves vs poison/death)~
-@11247 = ~Type R poison~
-@11248 = ~The victim's AC and attack rolls are penalized by 1, and Dexterity is penalized by -3 for 4 rounds~
-@11249 = ~Hairy Spider traits~
-@11250 = ~Jaws
+@11312 = ~Type R poison~
+@11313 = ~The victim's AC and attack rolls are penalized by 1, and Dexterity is penalized by -3 for 4 rounds~
+@11314 = ~Hairy Spider traits~
+@11315 = ~Jaws
 
 Melee damage: 1D1 (Piercing)
 Speed Factor: 2
 
 Cast spell Type R poison (saves vs poison/death at +2):
 The victim's AC and attack rolls are penalized by 1, and Dexterity is penalized by -3 for 4 rounds~
-@11251 = ~Resistance to crushing damage (50%)~
-@11252 = ~Type A poison~
-@11253 = ~Poison damage: 15 over 100 seconds (saves vs poison/death at +1)~
-@11254 = ~Jaws
+@11316 = ~Resistance to crushing damage (50%)~
+@11317 = ~Type A poison~
+@11318 = ~Poison damage: 15 over 100 seconds (saves vs poison/death at +1)~
+@11319 = ~Jaws
 
 Melee damage: 1D6 (Piercing)
 Speed Factor: 2
@@ -2250,9 +2433,9 @@ Range: 2 feet
 
 Cast spell Type A poison:
 Poison damage: 15 over 100 seconds (saves vs poison/death at +1)~
-@11255 = ~Type A poison~
-@11256 = ~Poison damage: 15 over 100 seconds (saves vs poison/death at +2)~
-@11257 = ~Jaws
+@11320 = ~Type A poison~
+@11321 = ~Poison damage: 15 over 100 seconds (saves vs poison/death at +2)~
+@11322 = ~Jaws
 
 Melee damage: 1D3 (Piercing)
 Speed Factor: 2
@@ -2260,11 +2443,11 @@ Range: 2 feet
 
 Cast spell Type A poison:
 Poison damage: 15 over 100 seconds (saves vs poison/death at +2)~
-@11258 = ~Phase Spider traits~
-@11259 = ~Type F poison~
-@11260 = ~Immediate death (saves vs poison/death at -2)~
-@11261 = ~Invisibility~
-@11262 = ~Jaws
+@11323 = ~Phase Spider traits~
+@11324 = ~Type F poison~
+@11325 = ~Immediate death (saves vs poison/death at -2)~
+@11326 = ~Invisibility~
+@11327 = ~Jaws
 
 Melee damage: 1D6 (Piercing)
 Speed Factor: 2
@@ -2276,44 +2459,44 @@ Immediate death (saves vs poison/death at -2)
 
 Cast spell Phase out:
 Phase out of the Prime material plane, going invisible until the next phase in.~
-@11263 = ~Leg
+@11328 = ~Leg
 
 Melee damage: 2D6 (Piercing)
 Speed Factor: 1
 Enchantment: 1
 Range: 3 feet~
-@11264 = ~Impaling Attack
+@11329 = ~Impaling Attack
 
 Melee damage: 8D6 (Piercing)
 Speed Factor: 1
 Enchantment: 1
 Range: 3 feet
 Thac0: -4 for 2 rounds~
-@11265 = ~Leg
+@11330 = ~Leg
 
 Melee damage: 2D6 (Piercing)
 Speed Factor: 1
 Enchantment: 1
 Range: 3 feet~
-@11266 = ~Impaling Attack
+@11331 = ~Impaling Attack
 
 Melee damage: 8D6 (Piercing)
 Speed Factor: 1
 Enchantment: 1
 Range: 3 feet
 Thac0: -4 for 2 rounds~
-@11267 = ~Jaws
+@11332 = ~Jaws
 
 Melee damage: 2D4 (Piercing)
 Speed Factor: 2
 Enchantment: 1
 Range: 3 feet~
-@11268 = ~Vortex Spider traits~
-@11269 = ~Type E poison~
-@11270 = ~Immediate death (saves vs poison/death at -2)
+@11333 = ~Vortex Spider traits~
+@11334 = ~Type E poison~
+@11335 = ~Immediate death (saves vs poison/death at -2)
 20 damage if the saving throw is successful~
-@11271 = ~Magic Resistance: 15%~
-@11272 = ~Jaws
+@11336 = ~Magic Resistance: 15%~
+@11337 = ~Jaws
 
 Melee damage: 2D4 (Piercing)
 Speed Factor: 2
@@ -2323,14 +2506,14 @@ Range: 2 feet
 Cast spell Type E poison:
 Immediate death (saves vs poison/death at -2)
 20 damage if the saving throw is successful~
-@11273 = ~Wraith Spider traits~
-@11274 = ~Type S poison~
-@11275 = ~This poison remains active for 5 rounds and drains 1 point of Constitution each round it is active.
+@11338 = ~Wraith Spider traits~
+@11339 = ~Type S poison~
+@11340 = ~This poison remains active for 5 rounds and drains 1 point of Constitution each round it is active.
 Constitution points can be regained at the rate of 1 per week; a heal spell restores 1-4 points per spell.~
-@11276 = ~Immune to cold
+@11341 = ~Immune to cold
 Immune to non-magical and non-silver weapons
 Magic Resistance: 15%~
-@11277 = ~Jaws
+@11342 = ~Jaws
 
 Cold damage: 1D4+1
 Speed Factor: 2
@@ -2340,19 +2523,19 @@ Drain 1 level from target.
 Cast spell Type S poison (saves vs poison/death):
 This poison remains active for 5 rounds and drains 1 point of Constitution each round it is active.
 Constitution points can be regained at the rate of 1 per week; a heal spell restores 1-4 points per spell.~
-@11278 = ~Banshee traits~
-@11279 = ~Immune to non-magical weapons
+@11343 = ~Banshee traits~
+@11344 = ~Immune to non-magical weapons
 Resistance to magic (50%)
 Incorporeal
 Immune to cold
 Immune to lightning~
-@11280 = ~Touch
+@11345 = ~Touch
 
 Melee damage: 1D8 (Crushing)
 Speed Factor: 3
 Enchantment: 2
 Range: 2 feet~
-@11281 = ~Claws
+@11346 = ~Claws
 
 Melee damage: 1D3 (Slashing)
 Speed Factor: 5
@@ -2360,7 +2543,7 @@ Range: 2 feet
 
 Cast spell Ghoul's Touch:
 Their touch causes humanoids (excluding elves) to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 5 rounds.~
-@11282 = ~Jaws
+@11347 = ~Jaws
 
 Melee damage: 1D6 (Piercing)
 Speed Factor: 3
@@ -2368,9 +2551,9 @@ Range: 2 feet
 
 Cast spell Ghoul's Touch:
 Their touch causes humanoids (excluding elves) to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 5 rounds.~
-@11283 = ~Ghoul Lord traits~
-@11284 = ~Immune to non-magical and non-silver weapons~
-@11285 = ~Claws
+@11348 = ~Ghoul Lord traits~
+@11349 = ~Immune to non-magical and non-silver weapons~
+@11350 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
@@ -2379,7 +2562,7 @@ Range: 2 feet
 
 Cast spell Ghoul Lord's Touch:
 Their touch causes humanoids to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 10 rounds.~
-@11286 = ~Jaws
+@11351 = ~Jaws
 
 Melee damage: 1D10 (Piercing)
 Speed Factor: 3
@@ -2391,7 +2574,7 @@ Their touch causes humanoids to become rigid unless a saving throw versus paraly
 
 Cast spell Rotting Disease (saves vs poison/death):
 Loose 10 hit points every 8 hours and 4 point of Constitution and Charisma.~
-@11287 = ~Claws
+@11352 = ~Claws
 
 Melee damage: 1D4 (Slashing)
 Speed Factor: 5
@@ -2399,7 +2582,7 @@ Range: 2 feet
 
 Cast spell Ghast's Touch:
 Their touch causes humanoids to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 7 rounds.~
-@11288 = ~Jaws
+@11353 = ~Jaws
 
 Melee damage: 1D8 (Piercing)
 Speed Factor: 3
@@ -2407,17 +2590,17 @@ Range: 2 feet
 
 Cast spell Ghast's Touch:
 Their touch causes humanoids to become rigid unless a saving throw versus paralyzation is successful. This paralysis lasts for 7 rounds.~
-@11289 = ~Mummy traits~
-@11290 = ~Paralyze target for 3 rounds (saves vs spell at +2).
+@11354 = ~Mummy traits~
+@11355 = ~Paralyze target for 3 rounds (saves vs spell at +2).
 Panic for 3 rounds (saves vs spell at +2)~
-@11291 = ~Paralyze target for 3 rounds (saves vs spell).
+@11356 = ~Paralyze target for 3 rounds (saves vs spell).
 Panic for 3 rounds (saves vs spell)~
-@11292 = ~Resistance to physical damage (50%)
+@11357 = ~Resistance to physical damage (50%)
 Immune to cold
 Immune to non-magical weapons
 Fire Resistance: -33%
 Magical Fire Resistance: -33%~
-@11293 = ~Claws
+@11358 = ~Claws
 
 Melee damage: 1D12 (Slashing)
 Speed Factor: 5
@@ -2429,18 +2612,18 @@ The scabrous touch infects the victim with a rotting disease which is fatal in 6
 For each day the rot progresses, the victim permanently loses 2 points of Charisma.
 The disease can be cured only with a cure disease spell.
 Cure wounds spells have no effect on a person inflicted with mummy rot.~
-@11294 = ~Greater Mummy traits~
-@11295 = ~Paralyze target for 3 rounds (saves vs spell at -1).
+@11359 = ~Greater Mummy traits~
+@11360 = ~Paralyze target for 3 rounds (saves vs spell at -1).
 Panic for 3 rounds (saves vs spell at -1)~
-@11296 = ~Paralyze target for 3 rounds (saves vs spell at -3).
+@11361 = ~Paralyze target for 3 rounds (saves vs spell at -3).
 Panic for 3 rounds (saves vs spell at -3)~
-@11297 = ~Resistance to physical damage (50%)
+@11362 = ~Resistance to physical damage (50%)
 Immune to cold
 Immune to all weapons of +2 or less enchantment
 Magic Resistance: 20%
 Fire Resistance: 100%
 Electricity Resistance: -50%~
-@11298 = ~Claws
+@11363 = ~Claws
 
 Melee damage: 3D6 (Slashing)
 Speed Factor: 5
@@ -2452,27 +2635,27 @@ The scabrous touch infects the victim with a rotting disease which is fatal in 4
 Every 8 hours, the victim permanently loses 2 points of Charisma and 1 point each of Strength and Constitution.
 The disease can be cured only with a cure disease spell.
 Cure wounds spells have no effect on a person inflicted with mummy rot.~
-@11299 = ~Shadow traits~
-@11300 = ~Immune to cold
+@11364 = ~Shadow traits~
+@11365 = ~Immune to cold
 Incorporeal~
-@11301 = ~Claws
+@11366 = ~Claws
 
 Melee damage: 1D4+1 (Slashing)
 Speed Factor: 5
 Range: 2 feet
 Strength: -1 for an hour~
-@11302 = ~Claws
+@11367 = ~Claws
 
 Melee damage: 1D4+1 (Slashing)
 Speed Factor: 5
 Range: 2 feet
 Wisdom: -2 for an hour~
-@11303 = ~Baneguard traits~
-@11304 = ~~
-@11305 = ~Skeletal~
-@11306 = ~Bonebat traits~
-@11307 = ~Skeletal~
-@11308 = ~Jaws
+@11368 = ~Baneguard traits~
+@11369 = ~~
+@11370 = ~Skeletal~
+@11371 = ~Bonebat traits~
+@11372 = ~Skeletal~
+@11373 = ~Jaws
 
 Melee damage: 2D4 (Piercing)
 Speed Factor: 3
@@ -2480,25 +2663,31 @@ Range: 2 feet
 
 Cast spell Bonebat's Touch:
 A bonebat's bite also paralyzes all living creatures except elves for 6 rounds, unless a successful saving throw vs. paralyzation is made.~
-@11309 = ~Skeleton traits~
-@11310 = ~Skeletal~
-@11311 = ~Giant Skeleton traits~
-@11312 = ~Skeletal
+@11374 = ~Skeleton traits~
+@11375 = ~Skeletal~
+@11376 = ~Giant Skeleton traits~
+@11377 = ~Skeletal
 Immune to fire
 Missiles Resistance: 90%~
-@11313 = ~Skeleton Warrior traits~
-@11314 = ~Skeletal
+@11378 = ~Claws
+
+Melee damage: 1D12 (Crushing)
+Speed Factor: 5
+Enchantment: 1
+Range: 3 feet~
+@11379 = ~Skeleton Warrior traits~
+@11380 = ~Skeletal
 Immune to non-magical weapons
 Immune to turn undead
 Magic Resistance: 90%
 Thac0: +3~
-@11315 = ~Death Knight traits~
-@11316 = ~Immune to turn undead
+@11381 = ~Death Knight traits~
+@11382 = ~Immune to turn undead
 Magic Resistance: 75%~
-@11317 = ~Spectre traits~
-@11318 = ~Immune to cold
+@11383 = ~Spectre traits~
+@11384 = ~Immune to cold
 Incorporeal~
-@11319 = ~Claws
+@11385 = ~Claws
 
 Melee damage: 1D8 (Slashing)
 Speed Factor: 5
@@ -2507,18 +2696,18 @@ Range: 2 feet
 
 Cast spell Specter's Touch:
 Their touch drains two life energy levels from the victim.~
-@11320 = ~Ghost traits~
-@11321 = ~Immune to cold
+@11386 = ~Ghost traits~
+@11387 = ~Immune to cold
 Incorporeal~
-@11322 = ~Claws
+@11388 = ~Claws
 
 Enchantment: 3
 Range: 2 feet
 
 Cast spell Ghost's Touch:
 Their touch drains two life energy levels from the victim.~
-@11323 = ~Wight traits~
-@11324 = ~Claws
+@11389 = ~Wight traits~
+@11390 = ~Claws
 
 Melee damage: 1D4 (Slashing)
 Speed Factor: 5
@@ -2527,12 +2716,12 @@ Range: 2 feet
 
 Cast spell Wight's Touch:
 Their touch drains one life energy level from the victim.~
-@11325 = ~Immune to cold
+@11391 = ~Immune to cold
 Immune to non-magical and non-silver weapons~
-@11326 = ~Wraith traits~
-@11327 = ~Immune to cold
+@11392 = ~Wraith traits~
+@11393 = ~Immune to cold
 Immune to non-magical and non-silver weapons~
-@11328 = ~Claws
+@11394 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
@@ -2541,17 +2730,17 @@ Range: 2 feet
 
 Cast spell Wraith's Touch:
 Their touch drains one life energy level from the victim.~
-@11329 = ~Zombie traits~
-@11330 = ~Immune to cold~
-@11331 = ~Claws
+@11395 = ~Zombie traits~
+@11396 = ~Immune to cold~
+@11397 = ~Claws
 
 Melee damage: 1D8 (Slashing)
 Speed Factor: 5
 Range: 2 feet~
-@11332 = ~Strength: -3 for 6 turns
+@11398 = ~Strength: -3 for 6 turns
 Thac0: -3 for 6 turns
 Damage: -1 for 6 turns~
-@11333 = ~Disease: -1 strength for 3 turns.
+@11399 = ~Disease: -1 strength for 3 turns.
 Disease: -1 strength for an hour.
 Disease: -1 strength for 2 hours.
 Disease: -1 strength for 3 hours.
@@ -2569,21 +2758,21 @@ Disease: -1 strength for 14 hours.
 Disease: -1 strength for 15 hours.
 Disease: -1 strength for 16 hours.
 Disease: -1 strength for 17 hours.~
-@11334 = ~Disease: -1 constitution for .~
-@11335 = ~Disease: -2 strength for .
+@11400 = ~Disease: -1 constitution for .~
+@11401 = ~Disease: -2 strength for .
 Disease: -2 dexterity for .
 Disease: -2 charisma for .
 Thac0: -2~
-@11336 = ~~
-@11337 = ~Kill target.~
-@11338 = ~Claws
+@11402 = ~~
+@11403 = ~Kill target.~
+@11404 = ~Claws
 
 Melee damage: 2D4 (Slashing)
 Speed Factor: 5
 Enchantment: 1
 Range: 2 feet~
-@11339 = ~Ju-ju Zombie traits~
-@11340 = ~Immune to cold
+@11405 = ~Ju-ju Zombie traits~
+@11406 = ~Immune to cold
 Immune to non-magical weapons
 Resistance to crushing damage (50%)
 Resistance to piercing damage (50%)
@@ -2591,18 +2780,18 @@ Resistance to missile damage (50%)
 Resistance to fire (50%)
 Immune to lightning
 Immune to magic missiles spell~
-@11341 = ~Claws
+@11407 = ~Claws
 
 Melee damage: 3D4 (Slashing)
 Speed Factor: 5
 Range: 2 feet~
-@11342 = ~Sea Zombie traits~
-@11343 = ~Resistance to fire (50%)
+@11408 = ~Sea Zombie traits~
+@11409 = ~Resistance to fire (50%)
 Immune to turn undead
 Cold Resistance: -100%
 Magical Cold Resistance: -100%
 Electricity Resistance: -100%~
-@11344 = ~Claws
+@11410 = ~Claws
 
 Melee damage: 1D10 (Slashing)
 Speed Factor: 5
@@ -2612,105 +2801,105 @@ Range: 3 feet
 Cast spell Disease (10%):
 The putrid water that drips from the drowned ones contains many bacteria, causing a severe disease in the victim.
  The character's rotting skin and systemic infection cause constant agony. They suffer a -2 penalty to their Armor Class and a -2 penalty to all attack rolls due to extreme physical weakness.~
-@11345 = ~Fledgling Vampire traits~
-@11346 = ~Claws
+@11411 = ~Fledgling Vampire traits~
+@11412 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
 Enchantment: 3
 Range: 2 feet
 Drain 2 levels from target.~
-@11347 = ~Immune to non-magical weapons
+@11413 = ~Immune to non-magical weapons
 Resistance to cold (50%)
 Resistance to lightning (50%)
 Regeneration: 3 hp/round~
-@11348 = ~Mature Vampire traits~
-@11349 = ~Claws
+@11414 = ~Mature Vampire traits~
+@11415 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
 Enchantment: 3
 Range: 2 feet
 Drain 2 levels from target.~
-@11350 = ~Immune to non-magical weapons
+@11416 = ~Immune to non-magical weapons
 Resistance to cold (50%)
 Resistance to lightning (50%)
 Regeneration: 3 hp/round
 Magic Resistance: 5%~
-@11351 = ~Old Vampire traits~
-@11352 = ~Claws
+@11417 = ~Old Vampire traits~
+@11418 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
 Enchantment: 3
 Range: 2 feet
 Drain 2 levels from target.~
-@11353 = ~Immune to all weapons of +1 or less enchantment
+@11419 = ~Immune to all weapons of +1 or less enchantment
 Resistance to cold (50%)
 Resistance to lightning (50%)
 Regeneration: 3 hp/round
 Magic Resistance: 10%~
-@11354 = ~Very Old Vampire traits~
-@11355 = ~Claws
+@11420 = ~Very Old Vampire traits~
+@11421 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
 Enchantment: 4
 Range: 2 feet
 Drain 2 levels from target.~
-@11356 = ~Immune to all weapons of +1 or less enchantment
+@11422 = ~Immune to all weapons of +1 or less enchantment
 Resistance to cold (50%)
 Resistance to lightning (50%)
 Regeneration: 4 hp/round
 Magic Resistance: 15%~
-@11357 = ~Ancient Vampire traits~
-@11358 = ~Claws
+@11423 = ~Ancient Vampire traits~
+@11424 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
 Enchantment: 4
 Range: 2 feet
 Drain 2 levels from target.~
-@11359 = ~Immune to all weapons of +2 or less enchantment
+@11425 = ~Immune to all weapons of +2 or less enchantment
 Resistance to cold (50%)
 Resistance to lightning (50%)
 Regeneration: 4 hp/round
 Magic Resistance: 20%~
-@11360 = ~Eminent Vampire traits~
-@11361 = ~Claws
+@11426 = ~Eminent Vampire traits~
+@11427 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
 Enchantment: 4
 Range: 2 feet
 Drain 2 levels from target.~
-@11362 = ~Immune to all weapons of +2 or less enchantment
+@11428 = ~Immune to all weapons of +2 or less enchantment
 Resistance to cold (50%)
 Resistance to lightning (50%)
 Regeneration: 4 hp/round
 Magic Resistance: 25%~
-@11363 = ~Patriarch Vampire traits~
-@11364 = ~Claws
+@11429 = ~Patriarch Vampire traits~
+@11430 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
 Enchantment: 4
 Range: 2 feet
 Drain 2 levels from target.~
-@11365 = ~Immune to all weapons of +3 or less enchantment
+@11431 = ~Immune to all weapons of +3 or less enchantment
 Resistance to cold (50%)
 Resistance to lightning (50%)
 Regeneration: 5 hp/round
 Magic Resistance: 30%~
-@11366 = ~Abomination Vampire traits~
-@11367 = ~Claws
+@11432 = ~Abomination Vampire traits~
+@11433 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
 Enchantment: 4
 Range: 2 feet
 Drain 3 levels from target.~
-@11368 = ~Immune to all weapons of +3 or less enchantment
+@11434 = ~Immune to all weapons of +3 or less enchantment
 Resistance to cold (50%)
 Resistance to lightning (50%)
 Immune to cold
@@ -2725,14 +2914,14 @@ Slashing Resistance: 10%
 Crushing Resistance: 10%
 Piercing Resistance: 10%
 Missiles Resistance: 10%~
-@11369 = ~Claws
+@11435 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
 Enchantment: 4
 Range: 2 feet
 Drain 5 levels from target.~
-@11370 = ~Claws
+@11436 = ~Claws
 
 Melee damage: 1D6 (Slashing)
 Speed Factor: 5
@@ -2740,13 +2929,13 @@ Enchantment: 4
 Range: 2 feet
 Drain 5 levels from target.
 Maximum HP: +4 for a turn~
-@11371 = ~Claws
+@11437 = ~Claws
 
 Melee damage: 1D4 (Slashing)
 Speed Factor: 5
 Enchantment: 3
 Range: 2 feet~
-@11372 = ~Jaws
+@11438 = ~Jaws
 
 Enchantment: 3
 Range: 2 feet
@@ -2754,3 +2943,160 @@ Range: 2 feet
 Cast spell Foul Toxin:
 The vampyre's bite inflicts 1d6 piercing damage, and its saliva carries a foul toxin.
 Those bitten must save vs. poison or be charmed for 1 turn, at a -1 penalty for every 2 points of damage done by the bite (rounded up).~
+@11439 = ~Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
+Grabbed creature will suffer these effects:
+- can not move
+- loose armor class from dexterity bonus
+- -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
+- -4 THAC0
+- can not attack nor cast spells (the grip holds its arm)
+The grip deals 2d8+2 crushing damage every round it holds, from the round after the grab.
+The grabber can neither move nor attack while holding its target: the grip is its attack.~
+@11440 = ~Revenant traits~
+@11441 = ~
+Cast spell Grabbed:
+Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
+Grabbed creature will suffer these effects:
+- can not move
+- loose armor class from dexterity bonus
+- -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
+- -4 THAC0
+- can not attack nor cast spells (the grip holds its arm)
+The grip deals 2d8+2 crushing damage every round it holds, from the round after the grab.
+The grabber can neither move nor attack while holding its target: the grip is its attack.
+Crushing damage: 2D8+2~
+@11442 = ~Movement rate:0 for 7 seconds~
+@11443 = ~~
+@11444 = ~~
+@11445 = ~Claws
+
+Melee damage: 2D8 (Crushing)
+Speed Factor: 5
+Enchantment: 2
+Range: 2 feet
+
+Cast spell Grabbed:
+
+
+Cast spell Grabbed:
+Grab and hold your target. The grip ends when the grabber dies.
+The target can not break free.
+Grabbed creature will suffer these effects:
+- can not move
+- loose armor class from dexterity bonus
+- -4 AC (opponents get +4 bonus on their attack rolls against grabbed target)
+- -4 THAC0
+- can not attack nor cast spells (the grip holds its arm)
+The grip deals 2d8+2 crushing damage every round it holds, from the round after the grab.
+The grabber can neither move nor attack while holding its target: the grip is its attack.~
+@11446 = ~Immune to acid
+Immune to cloud spells
+Immune to turn undead
+Regeneration: 3 hp/round
+Its grip ends when it dies: the creatures it holds are freed.~
+@11447 = ~Shadow Fiend traits~
+@11448 = ~Partly real: those who believe it take 1d3 more damage, its full damage. A victim saves vs. spell once, on the first hit: believing it or seeing through it lasts 11 rounds.~
+@11449 = ~Partly real: those who believe it take 1d4 more damage, its full damage. A victim saves vs. spell once, on the first hit: believing it or seeing through it lasts 11 rounds.~
+@11450 = ~Partly real: those who believe it take 4d3 more damage, its full damage. A victim saves vs. spell once, on the first hit: believing it or seeing through it lasts 11 rounds.~
+@11451 = ~~
+@11452 = ~~
+@11453 = ~Slashing damage: 1D3~
+@11454 = ~Piercing damage: 1D4~
+@11455 = ~Slashing damage: 4D3~
+@11456 = ~Planar Essence
+Immune to fire
+Immune to cold
+Immune to lightning
+Thac0: +2~
+@11457 = ~Claws
+
+Melee damage: 1D6 (Slashing)
+Speed Factor: 5
+Enchantment: 2
+Range: 2 feet~
+@11458 = ~Jaws
+
+Melee damage: 1D8 (Piercing)
+Speed Factor: 3
+Enchantment: 2
+Range: 2 feet~
+@11459 = ~Claws
+
+Melee damage: 4D6 (Slashing)
+Speed Factor: 5
+Enchantment: 2
+Range: 2 feet~
+@11460 = ~Claws
+
+Melee damage: 1D6 (Slashing)
+Speed Factor: 5
+Enchantment: 4
+Range: 2 feet
+
+Cast spell Draining Touch:
+Its claws drain one life energy level from the victim.~
+@11461 = ~Claws
+
+Melee damage: 4D2 (Slashing)
+Speed Factor: 5
+Enchantment: 2
+Range: 2 feet
+
+Cast spell Quasi-Real:
+Partly real: those who believe it take 4d3 more damage, its full damage. A victim saves vs. spell once, on the first hit: believing it or seeing through it lasts 11 rounds.~
+@11462 = ~Claws
+
+Melee damage: 1D2 (Slashing)
+Speed Factor: 5
+Enchantment: 2
+Range: 2 feet
+
+Cast spell Quasi-Real:
+Partly real: those who believe it take 1d3 more damage, its full damage. A victim saves vs. spell once, on the first hit: believing it or seeing through it lasts 11 rounds.~
+@11463 = ~Jaws
+
+Melee damage: 1D3 (Piercing)
+Speed Factor: 3
+Enchantment: 2
+Range: 2 feet
+
+Cast spell Quasi-Real:
+Partly real: those who believe it take 1d4 more damage, its full damage. A victim saves vs. spell once, on the first hit: believing it or seeing through it lasts 11 rounds.~
+@11464 = ~Shade traits~
+@11465 = ~Partly real: those who believe it take 1d4 more damage, its full damage. A victim saves vs. spell once, on the first hit: believing it or seeing through it lasts 10 rounds.~
+@11466 = ~Teleport to target~
+@11467 = ~~
+@11468 = ~Crushing damage: 1D4~
+@11469 = ~Infravision
+True sight
+Magic Resistance: 30%
+Regeneration: 3 hp/round
+Save vs Death: +3
+Save vs Wand: +3
+Save vs Petrification: +3
+Save vs Breath: +3
+Save vs Spell: +3
+Thac0: +3
+Damage: +3
++3 AC
+Slashing Resistance: 30%
+Piercing Resistance: 30%
+Missiles Resistance: 30%
+Crushing Resistance: 30%~
+@11470 = ~Fists
+
+Melee damage: 1D8 (Crushing)
+Speed Factor: 1
+Enchantment: 3
+Range: 2 feet~
+@11471 = ~Fists
+
+Melee damage: 1D3 (Crushing)
+Speed Factor: 1
+Enchantment: 3
+Range: 2 feet
+
+Cast spell Quasi-Real:
+Partly real: those who believe it take 1d4 more damage, its full damage. A victim saves vs. spell once, on the first hit: believing it or seeing through it lasts 10 rounds.~

@@ -127,6 +127,89 @@ Moved to [BODHI.md](BODHI.md) (scripts, abilities, CRE review and progression).
 
 ---
 
+## 🟡 Strength on natural attacks (every creature, in game) — reopened
+
+Creatures get 2e natural dice plus a 3e/5e strength score read through the engine's 2e table
+(STR 20 = +8, where 5e gives +5), so strong monsters with natural attacks hit far above both 2e
+and 5e (bears: brown 41 per round vs 28 in 5e, polar 56 vs 30). Data, bear options and every
+creature with 18+ strength: [docs/research/strength-damage-survey.md](docs/research/strength-damage-survey.md).
+
+The first idea, natural attacks ignoring strength while manufactured weapons keep it (2026-11-07),
+is **no longer agreed**: the user wants strength consistent across weapons, as the mod mixes 2e
+and 3e+ on purpose. Since then (user):
+
+- 5e is the reference, not 3.5e (absurd).
+- In 3e/5e dice grow with the creature too: dice alone don't carry strength.
+- Bears with 2 attacks per round (5e's bite + claws) is on the table.
+
+Done (2026-11-07, [spec](docs/superpowers/specs/2026-11-07-strength-2e-design.md)): every 2e
+strength found is recorded as `strength2e` (ogres, minotaur, vampire ages, death knight, and
+"no bonus" for the skeleton warrior, juju zombie and monster skeleton), and
+`PLAYER_CONFIG.strengthEdition` (`"3e+"` by default, `"2e"`) picks which plays; the dashboard
+Overview lists them.
+
+Measured (2026-11-13): the dashboard's **Strength** tab compares each monster's Strength damage
+with the original game. The game applies Strength to nearly every monster attack (its items carry
+the "add Strength bonus" flag), so `"3e+"` is +14% damage vs the game on average (ordinary
+members only, 59 monsters), while a third edition, `"3e+ weapons"` (natural attacks drop Strength,
+`Item.natural`), is -26%: kept as an option, not the default. Outliers reviewed and kept as they
+are: the mod's Strength scores follow PnP, so a monster strong in PnP (bears, wyverns, greater
+basilisk) hits harder than the game. Only change: Greater Clay Golem 22 → 21 (its boss file keeps
+22). Hand-classified weapons are listed under "Weapons to review" on the same tab.
+
+Still to do:
+
+- Compare in game with `"2e"` (ogres, the juju zombie, skeleton warriors), then pick the default.
+- Creatures with no 2e strength (bears, cats, canines, golems, basilisks, wyverns...): the
+  reference per creature, the strength scale (keep the 2e-table scores or convert to the score
+  with the same 5e bonus), the attack counts (bears: 2?). Look for better rules rather than
+  per-creature flags (user: no opt-in flag).
+
+---
+
+## 🟡 XP formula (2e DMG Tables 31/32, `lib/src/services/experience/`)
+
+### ☐ Strength on natural attacks — see the global item above
+
+The damage rows count strength today and will follow whatever the game ends up doing.
+
+### ✅ A power level on every created spell
+
+Done 2026-11-06. Every innate spell the mod creates now says how strong it is or what it is, and
+the generator refuses one that says neither (`missingPowerLevels`, run after the creatures):
+
+- **Spell-like power** (magic matching a spell: a charm, Blink, Fog Cloud, a death wail): a
+  `worthLevel` rated against the PnP spell doing the same (the dryad's charm is Domination-class,
+  5; the sirine's song is Dire Charm on everyone in sight, 7), 0 for no power. The spell scoring
+  and the XP spell bonus both read it; a preset no longer sets a spell level.
+- **A body's attack form** (a leap, a charge, a wolf or bat form, a grab): never a spell, no level;
+  it declares an explicit `xpAbility` (user).
+- **Nothing needed** when the effects already give a listed Table 32 row (petrifying gaze,
+  paralyzing touch, fear aura, disease, poison), for a spell another created spell casts (its
+  parent carries it), and for damage a weapon's hit casts (a bear's hug: the damage rows).
+- Wizard and priest typed powers keep their level (`worthLevel` when worth something else: bat
+  swarm 4, animate dead 7, the ogre mage's gaseous form 1).
+
+### 🟡 Threat system (comparison only)
+
+Built 2026-11-07: XP from duels against a reference fighter and archer
+(`docs/research/experience-rules.md`, "Threat system"). Its setting was removed 2026-11-08 (user):
+XP is the DMG formula; the threat stays in the XP proposals view.
+
+- ☐ Calibrate the weights on the Experience tab's XP proposals view, refit (`npm run fit-threat`).
+- ☐ Review the far-from-book cases (greater basilisk, ghoul lord, ghast, ghoul).
+- ☐ Review the adjustments' XP in the proposals view (next).
+
+### ☐ Bosses and lowered XP
+
+Since 2026-11-08 (user) the formula wins over the in-game XP; `keepInGameXp: true` on an
+adjustment keeps it (C6BODHI). The dashboard's "XP lowered" view lists the files below their
+in-game XP (246 at the change).
+
+- ☐ Review the "XP lowered" list for other story bosses whose XP must stay.
+
+---
+
 ## 🔵 Needs investigation (unclear without more context)
 
 - 🔵 `spell-group.ts:54` — `// TODO: check these:` above 4 "SpellPack b6" and 3

@@ -37,6 +37,7 @@ class HellHound extends Dog {
     }));
     return this.addSpell({
       name: "monster.dog.ability.breathFire.name",
+      xpAbility: "breathWeapon",
       role: "damage",
       description: "monster.dog.ability.breathFire.description",
       id: DogIds.BreathFire,
@@ -89,7 +90,7 @@ class HellHoundEntry extends CreatureEntry<HellHound> {
         charisma: 6,
         ac: 4,
         apr: 1,
-        xpv: 420,
+        xpv2e: 420,
         alignment: "LAWFUL_EVIL",
         morale: 13,
         general: "MONSTER",
@@ -127,7 +128,7 @@ class HellHoundEntry extends CreatureEntry<HellHound> {
     hellHound.setBehavior({
       abilities: { entries: [{ power: this.spell(DogIds.BreathFire) }] },
     });
-    hellHound.setAdjustments([{ files: ["HELLHO01", "OBSFIR05"], data: { level1: 7, xpv: 1400 } }]);
+    hellHound.setAdjustments([{ files: ["HELLHO01", "OBSFIR05"], data: { level1: 7 } }]);
     return hellHound;
   }
 }

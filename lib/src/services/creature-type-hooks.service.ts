@@ -9,6 +9,8 @@ export interface CreatureTypeModule {
   type: ImmunityName;
   /** Hit die size of the type's creatures (the largest one wins for a creature with several). */
   hitDie?: number;
+  /** Not a living type: no constitution hit point bonus (constructs, undead). */
+  noConstitutionHp?: boolean;
   /**
    * Run once a creature is fully built, before validation, when the creature or one of its
    * adjustments has the type (an adjustment can add a type: zombie ankhegs are undead). The hook
@@ -42,21 +44,34 @@ class CreatureTypeHooksService {
         types.add(type);
       }
     }
+    // Turned as undead without being undead (PnP "special": a shadow fiend): the undead hooks
+    // give it General UNDEAD and its turn level, its own type still giving the rest
+    if (creature.turnedAsUndead) types.add("undead");
     for (const type of TYPE_TRAITS.filter((t) => types.has(t))) {
       this.modules.find((m) => m.type === type)?.afterBuild?.(creature);
     }
   }
 
   /**
-   * The largest hit die among the creature's own types, undefined when none has one. Types an
-   * adjustment adds don't count: adjustments keep their base creature's die.
+   * The largest hit die among the creature's own types and the ones an adjustment adds (`added`:
+   * a zombie ankheg rolls the undead's d12), undefined when none has one.
    */
-  getHitDie(creature: Creature): number | undefined {
-    const dice = creatureTypeService
-      .getCreatureTypes(creature)
+  getHitDie(creature: Creature, added: ImmunityName[] = []): number | undefined {
+    const dice = this.types(creature, added)
       .map((type) => this.modules.find((m) => m.type === type)?.hitDie)
       .filter((die) => die !== undefined);
     return dice.length ? Math.max(...dice) : undefined;
+  }
+
+  /** Whether one of its types (own or `added` by an adjustment) skips the constitution bonus. */
+  hasNoConstitutionHp(creature: Creature, added: ImmunityName[] = []): boolean {
+    return this.types(creature, added).some(
+      (type) => this.modules.find((m) => m.type === type)?.noConstitutionHp,
+    );
+  }
+
+  private types(creature: Creature, added: ImmunityName[]): ImmunityName[] {
+    return [...creatureTypeService.getCreatureTypes(creature), ...added];
   }
 }
 

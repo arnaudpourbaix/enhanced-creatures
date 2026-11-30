@@ -1,6 +1,6 @@
 import deepmerge from "deepmerge";
 import { PartialCreatureAdjustment } from "../model/creature/adjustment";
-import { Creature } from "../model/creature/creature";
+import { Creature, CreatureNewFile } from "../model/creature/creature";
 import { InputCreatureData } from "../model/creature/data-input";
 import { Game, gamesOverlap } from "../model/creature/game";
 import { Variant, VariantInput } from "../model/creature/variant";
@@ -12,8 +12,9 @@ import creatureFactory from "./creature.factory";
 class VariantFactory {
   add(cre: Creature, label: string, input: VariantInput, parent?: Variant): Variant {
     creatureFactory.checkValidation(cre);
+    const created = addNewFiles(cre, input.newFiles ?? []);
 
-    const members = [...new Set((input.files ?? []).map((f) => f.toUpperCase()))];
+    const members = [...new Set([...(input.files ?? []), ...created].map((f) => f.toUpperCase()))];
     const adjustFiles = (input.adjust ?? []).flatMap((a) => a.files.map((f) => f.toUpperCase()));
     assertFiles(cre, label, members, adjustFiles);
 
@@ -54,7 +55,8 @@ function buildAdjustments(
   const fullyAdjusted = new Set(
     (input.adjust ?? []).filter((a) => !a.game).flatMap((a) => a.files.map((f) => f.toUpperCase())),
   );
-  const groupedFiles = (input.files ?? []).filter((f) => !fullyAdjusted.has(f.toUpperCase()));
+  const files = [...(input.files ?? []), ...(input.newFiles ?? []).flatMap((n) => n.files)];
+  const groupedFiles = files.filter((f) => !fullyAdjusted.has(f.toUpperCase()));
   if (groupedFiles.length && hasKeys(base)) {
     adjustments.push({ files: groupedFiles, data: base, autoGenerate: input.autoGenerate });
   } else if (groupedFiles.length && !hasKeys(base)) {
@@ -119,9 +121,16 @@ function assertNoDuplicateAdjustFiles(adjust: PartialCreatureAdjustment[], label
 // the shared profile's (wrong, weaker) one instead of the adjust entry's override.
 // `animation` is a priority list (see CreatureData.animation): concatenating two would put the
 // parent's vanilla fallback in the middle, so it's replaced too. A sub-variant's base merges the
-// same way: its own spellbook replaces its parent's.
+// same way: its own spellbook replaces its parent's. `xpAbilities` is a declared list the
+// experience score reads whole, so an entry's own list replaces the variant's too.
+const REPLACED_ARRAYS = new Set(["memorized", "spellbooks", "animation", "xpAbilities"]);
+
+// `strength2e` is one 2e record (score, to-hit, source): an entry's own replaces the variant's
+// whole, so no field of it (a chieftain's to-hit) leaks into a "no bonus" entry.
+const REPLACED_OBJECTS = new Set(["strength2e"]);
+
 function customMerge(key: string): typeof replaceArray | undefined {
-  if (key !== "memorized" && key !== "spellbooks" && key !== "animation") return undefined;
+  if (!REPLACED_ARRAYS.has(key) && !REPLACED_OBJECTS.has(key)) return undefined;
   return replaceArray;
 }
 
@@ -157,6 +166,16 @@ function adjustSpellErrors(
       `variant "${label}": '${adjustment.files.join(", ")}' adds spells ${added.join(", ")} - declare a sub-variant`,
     ];
   });
+}
+
+/** Register a variant's own new files on the creature; returns their names. */
+function addNewFiles(cre: Creature, newFiles: CreatureNewFile[]): string[] {
+  const names = newFiles.flatMap((n) => n.files);
+  cre.newFiles.push(...newFiles);
+  for (const name of names.map((f) => f.toUpperCase())) {
+    if (!cre.fileNames.includes(name)) cre.files.push({ name });
+  }
+  return names;
 }
 
 function linkToParent(cre: Creature, variant: Variant, members: string[]): void {

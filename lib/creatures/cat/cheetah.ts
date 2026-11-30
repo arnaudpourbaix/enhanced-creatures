@@ -25,6 +25,7 @@ class Cheetah extends Cat {
     const duration = 3 * Durations.round;
     return this.addSpell({
       name: "monster.cat.ability.burstOfSpeed.name",
+      xpAbility: "specialAttack",
       role: "buff",
       description: "monster.cat.ability.burstOfSpeed.description",
       id: CatIds.BurstOfSpeed,
@@ -110,7 +111,7 @@ class CheetahEntry extends CreatureEntry<Cheetah> {
         charisma: 6,
         ac: 5,
         apr: 3,
-        xpv: 175,
+        xpv2e: 175,
         alignment: "NEUTRAL",
         morale: 9,
         general: "ANIMAL",

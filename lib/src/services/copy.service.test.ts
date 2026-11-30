@@ -1,3 +1,4 @@
+import childProcess from "child_process";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
@@ -140,6 +141,227 @@ describe("CopyService", () => {
     expect(fs.readFileSync(modPath(bg1Dir, TP2_FILE), "utf-8")).toBe(TP2_CONTENTS);
   });
 
+  describe("install", () => {
+    function fakeWeidu(dest: string): void {
+      fs.writeFileSync(path.join(dest, "weidu.exe"), "");
+    }
+
+    it("refuses --install without exactly one game, before copying anything", async () => {
+      writeConfig({ bg1: bg1Dir, bg2: bg2Dir });
+
+      await expect(
+        copyService.copy({ bg1: true, bg2: true }, undefined, { install: true }),
+      ).rejects.toThrow("--install needs exactly one game");
+      expect(fs.existsSync(modPath(bg1Dir, TP2_FILE))).toBe(false);
+    });
+
+    it("runs the game's weidu.exe on the copied tp2 after copying, for component 999", async () => {
+      writeConfig({ bg1: bg1Dir, bg2: bg2Dir });
+      fakeWeidu(bg2Dir);
+      const exec = vi.spyOn(childProcess, "execFileSync").mockImplementation(() => {
+        expect(fs.existsSync(modPath(bg2Dir, TP2_FILE))).toBe(true);
+        return Buffer.from("");
+      });
+
+      await copyService.copy({ bg1: false, bg2: true }, undefined, { install: true });
+
+      expect(exec).toHaveBeenCalledTimes(1);
+      const [command, args, options] = exec.mock.calls[0];
+      expect(command).toBe(path.join(bg2Dir, "weidu.exe"));
+      expect(args).toEqual(
+        expect.arrayContaining([
+          `${MOD_SUBFOLDER}/${TP2_FILE}`,
+          "--force-install",
+          "999",
+          "--no-exit-pause",
+        ]),
+      );
+      expect(options).toEqual(expect.objectContaining({ cwd: bg2Dir }));
+    });
+
+    it("does not run WeiDU without --install", async () => {
+      writeConfig({ bg1: bg1Dir });
+      fakeWeidu(bg1Dir);
+      const exec = vi.spyOn(childProcess, "execFileSync");
+
+      await copyService.copy({ bg1: true, bg2: false });
+
+      expect(exec).not.toHaveBeenCalled();
+    });
+
+    it("explains a missing weidu.exe", async () => {
+      writeConfig({ bg1: bg1Dir });
+
+      await expect(
+        copyService.copy({ bg1: true, bg2: false }, undefined, { install: true }),
+      ).rejects.toThrow("weidu.exe not found");
+    });
+
+    it("reports a failed WeiDU run with its log", async () => {
+      writeConfig({ bg1: bg1Dir });
+      fakeWeidu(bg1Dir);
+      vi.spyOn(childProcess, "execFileSync").mockImplementation(() => {
+        throw new Error("exit 1");
+      });
+
+      await expect(
+        copyService.copy({ bg1: true, bg2: false }, undefined, { install: true }),
+      ).rejects.toThrow(/WeiDU install failed, see .*SETUP-ENHANCED_CREATURES\.DEBUG/);
+    });
+  });
+
+  describe("uninstall", () => {
+    function fakeInstall(dest: string): void {
+      fs.writeFileSync(path.join(dest, "weidu.exe"), "");
+      fs.mkdirSync(modPath(dest), { recursive: true });
+      fs.writeFileSync(modPath(dest, TP2_FILE), TP2_CONTENTS);
+    }
+
+    it("refuses without exactly one game", () => {
+      writeConfig({ bg1: bg1Dir, bg2: bg2Dir });
+
+      expect(() => copyService.uninstall({ bg1: true, bg2: true })).toThrow(
+        "uninstall needs exactly one game",
+      );
+      expect(() => copyService.uninstall({ bg1: false, bg2: false })).toThrow(
+        "uninstall needs exactly one game",
+      );
+    });
+
+    it("runs the game's weidu.exe to uninstall component 999, without copying", () => {
+      writeConfig({ bg1: bg1Dir, bg2: bg2Dir });
+      fakeInstall(bg2Dir);
+      fs.writeFileSync(modPath(bg2Dir, TP2_FILE), "older tp2");
+      const exec = vi.spyOn(childProcess, "execFileSync").mockReturnValue(Buffer.from(""));
+
+      copyService.uninstall({ bg1: false, bg2: true });
+
+      expect(exec).toHaveBeenCalledTimes(1);
+      const [command, args, options] = exec.mock.calls[0];
+      expect(command).toBe(path.join(bg2Dir, "weidu.exe"));
+      expect(args).toEqual(
+        expect.arrayContaining([
+          `${MOD_SUBFOLDER}/${TP2_FILE}`,
+          "--force-uninstall",
+          "999",
+          "--no-exit-pause",
+        ]),
+      );
+      expect(options).toEqual(expect.objectContaining({ cwd: bg2Dir }));
+      expect(fs.readFileSync(modPath(bg2Dir, TP2_FILE), "utf-8")).toBe("older tp2");
+    });
+
+    it("explains an unconfigured game", () => {
+      writeConfig({ bg1: bg1Dir });
+
+      expect(() => copyService.uninstall({ bg1: false, bg2: true })).toThrow(
+        "BG2 path is not configured",
+      );
+    });
+
+    it("explains a game without the copied tp2", () => {
+      writeConfig({ bg1: bg1Dir });
+
+      expect(() => copyService.uninstall({ bg1: true, bg2: false })).toThrow(
+        "nothing to uninstall",
+      );
+    });
+
+    it("explains a missing weidu.exe", () => {
+      writeConfig({ bg1: bg1Dir });
+      fakeInstall(bg1Dir);
+      fs.rmSync(path.join(bg1Dir, "weidu.exe"));
+
+      expect(() => copyService.uninstall({ bg1: true, bg2: false })).toThrow(
+        "weidu.exe not found, cannot uninstall",
+      );
+    });
+
+    it("reports a failed WeiDU run with its log", () => {
+      writeConfig({ bg1: bg1Dir });
+      fakeInstall(bg1Dir);
+      vi.spyOn(childProcess, "execFileSync").mockImplementation(() => {
+        throw new Error("exit 1");
+      });
+
+      expect(() => copyService.uninstall({ bg1: true, bg2: false })).toThrow(
+        /WeiDU uninstall failed, see .*SETUP-ENHANCED_CREATURES\.DEBUG/,
+      );
+    });
+  });
+
+  describe("start", () => {
+    beforeEach(() => {
+      writeConfig({ bg1: bg1Dir });
+      fs.writeFileSync(path.join(bg1Dir, "weidu.exe"), "");
+      fs.writeFileSync(path.join(bg1Dir, "InfinityLoader.exe"), "");
+    });
+
+    it("refuses --start without --install, before copying anything", async () => {
+      await expect(
+        copyService.copy({ bg1: true, bg2: false }, undefined, { start: true }),
+      ).rejects.toThrow("--start needs --install");
+      expect(fs.existsSync(modPath(bg1Dir, TP2_FILE))).toBe(false);
+    });
+
+    const started = () => ({ status: 0 }) as unknown as ReturnType<typeof childProcess.spawnSync>;
+
+    it("starts InfinityLoader.exe through cmd start, in the game folder, after installing", async () => {
+      const exec = vi.spyOn(childProcess, "execFileSync").mockReturnValue(Buffer.from(""));
+      const spawn = vi.spyOn(childProcess, "spawnSync").mockReturnValue(started());
+
+      await copyService.copy({ bg1: true, bg2: false }, undefined, { install: true, start: true });
+
+      expect(spawn).toHaveBeenCalledTimes(1);
+      const [command, args, options] = spawn.mock.calls[0];
+      expect(command).toMatch(/cmd\.exe$/i);
+      expect(args).toEqual([
+        "/c",
+        "start",
+        '""',
+        "/D",
+        `"${path.resolve(bg1Dir)}"`,
+        `"${path.resolve(bg1Dir, "InfinityLoader.exe")}"`,
+      ]);
+      expect(options).toEqual(
+        expect.objectContaining({ cwd: bg1Dir, windowsVerbatimArguments: true }),
+      );
+      expect(exec.mock.invocationCallOrder[0]).toBeLessThan(spawn.mock.invocationCallOrder[0]);
+    });
+
+    it("reports a launch that cmd refuses", async () => {
+      vi.spyOn(childProcess, "execFileSync").mockReturnValue(Buffer.from(""));
+      vi.spyOn(childProcess, "spawnSync").mockReturnValue({
+        status: 1,
+      } as unknown as ReturnType<typeof childProcess.spawnSync>);
+
+      await expect(
+        copyService.copy({ bg1: true, bg2: false }, undefined, { install: true, start: true }),
+      ).rejects.toThrow("could not start");
+    });
+
+    it("does not start the game when the install fails", async () => {
+      vi.spyOn(childProcess, "execFileSync").mockImplementation(() => {
+        throw new Error("exit 1");
+      });
+      const spawn = vi.spyOn(childProcess, "spawnSync");
+
+      await expect(
+        copyService.copy({ bg1: true, bg2: false }, undefined, { install: true, start: true }),
+      ).rejects.toThrow("WeiDU install failed");
+      expect(spawn).not.toHaveBeenCalled();
+    });
+
+    it("explains a missing launcher", async () => {
+      fs.rmSync(path.join(bg1Dir, "InfinityLoader.exe"));
+      vi.spyOn(childProcess, "execFileSync").mockReturnValue(Buffer.from(""));
+
+      await expect(
+        copyService.copy({ bg1: true, bg2: false }, undefined, { install: true, start: true }),
+      ).rejects.toThrow("InfinityLoader.exe not found");
+    });
+  });
+
   describe("filter", () => {
     const lines = (...l: string[]) => [...l, ""].join("\r\n");
     const include = (rel: string) => `INCLUDE "%MOD_FOLDER%/lib/pnp-monster/${rel}"`;
@@ -265,6 +487,14 @@ describe("CopyService", () => {
 
       expect(readIndex()).toBe(indexKeeping("vampire"));
       expect(readCopied("lib", "pnp-monster", "vampire", "main.tpa")).toBe(VAMPIRE_MAIN);
+    });
+
+    it("--monster ignores spaces and punctuation in creature names", async () => {
+      await run({ entries: ["vampire"], monsters: ["patriarchVampire"] });
+
+      const vampire = readCopied("lib", "pnp-monster", "vampire", "main.tpa");
+      expect(vampire).toContain(`${include("vampire/4m.tpa")} // Patriarch Vampire`);
+      expect(vampire).toContain(`// ${include("vampire/4c.tpa")} // Fledgling Vampire`);
     });
 
     it("--monster narrows the creatures of the --entry entries", async () => {

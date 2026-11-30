@@ -59,6 +59,15 @@ class CreatureFactory {
         (data as unknown as Record<string, unknown>)[field.key] = input[field.key];
       }
     }
+    // The game's hiding needs both skills (Beamdog's own hiding monsters have the same value in
+    // each): hide in shadows also sets move silently unless given.
+    if (input.hideShadow !== undefined && input.moveSilent === undefined) {
+      data.moveSilent = input.hideShadow;
+    }
+    // Not CREATURE_DATA_FIELDS entries (they never reach CRE files), so copied by hand.
+    if (input.xpAbilities !== undefined) data.xpAbilities = [...input.xpAbilities];
+    if (input.strength2e !== undefined) data.strength2e = { ...input.strength2e };
+    if (input.xpv2e !== undefined) data.xpv2e = input.xpv2e;
     return data;
   }
 
@@ -76,6 +85,14 @@ class CreatureFactory {
 
   setAdjustments(cre: Creature, adjustments: PartialCreatureAdjustment[]) {
     this.checkValidation(cre);
+    this.appendAdjustments(cre, adjustments);
+  }
+
+  /**
+   * Appends adjustments without the validation check: for generated entries added once the
+   * creature is validated (e.g. ExperienceService's XP patches, which need resolved abilities).
+   */
+  appendAdjustments(cre: Creature, adjustments: PartialCreatureAdjustment[]) {
     for (const adjustment of adjustments) {
       const result: CreatureAdjustment = {
         ...adjustment,
@@ -165,6 +182,7 @@ class CreatureFactory {
   private takeHandWritten(creature: Creature): HandWrittenBehavior | undefined {
     if (!scriptPlanService.hasScriptedVariant(creature)) return undefined;
     const handWritten = scriptViewService.snapshot(creature);
+    creature.ownBehavior = handWritten;
     scriptViewService.addVariantBehaviors(creature);
     return handWritten;
   }
@@ -235,12 +253,13 @@ class CreatureFactory {
     creatureService.checkDuplicateAbilities(creature);
     const dialogValid = creatureService.checkDialog(creature);
     const adjustmentFilesValid = creatureService.checkAdjustmentFiles(creature);
+    const adjustmentXpValid = creatureService.checkAdjustmentXp(creature);
     immunityService.handleImmunities(creature);
     creatureService.checkWeapons(creature);
     creatureService.checkAgainstCsv(creature);
     descriptionService.generateCreatureSpells(creature.spells);
     descriptionService.generateCreatureItems(creature.items);
-    const otherwiseValid = valid && dialogValid && adjustmentFilesValid;
+    const otherwiseValid = valid && dialogValid && adjustmentFilesValid && adjustmentXpValid;
     creature.valid = otherwiseValid && hasFiles;
     creature.noFiles = otherwiseValid && !hasFiles;
     if (!otherwiseValid) {

@@ -2,8 +2,11 @@ export const SPELL_STATES = {
   flying: "JA_FLYING",
   grabbed: "JA_GRAPPLED",
   grabbing: "JA_GRAPPLING",
+  prone: "JA_PRONE",
   gaseousForm: "JA_GASEOUSFORM",
   animalForm: "JA_ANIMALFORM",
+  /** Believes the quasi-real shadow attacking it: takes its full damage (lib/creatures/quasi-real.ts) */
+  believesShadow: "JA_BELIEVESHADOW",
 } as const;
 
 /**

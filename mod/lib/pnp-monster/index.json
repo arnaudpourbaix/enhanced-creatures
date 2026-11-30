@@ -16,7 +16,7 @@
     "dependsOn": []
   },
   "ettin": {
-    "kin": null,
+    "kin": "revenant",
     "dependsOn": []
   },
   "minotaur": {
@@ -393,6 +393,18 @@
       "skeleton"
     ]
   },
+  "mage-skeleton": {
+    "kin": "skeleton",
+    "dependsOn": [
+      "skeleton"
+    ]
+  },
+  "cleric-skeleton": {
+    "kin": "skeleton",
+    "dependsOn": [
+      "skeleton"
+    ]
+  },
   "skeleton-warrior": {
     "kin": null,
     "dependsOn": []
@@ -427,6 +439,18 @@
   },
   "vampyre": {
     "kin": null,
+    "dependsOn": []
+  },
+  "revenant": {
+    "kin": "revenant",
+    "dependsOn": []
+  },
+  "shadow-fiend": {
+    "kin": "shade",
+    "dependsOn": []
+  },
+  "shade": {
+    "kin": "shade",
     "dependsOn": []
   }
 }

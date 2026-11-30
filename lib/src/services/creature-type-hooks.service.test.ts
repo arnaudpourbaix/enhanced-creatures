@@ -17,6 +17,7 @@ const creature = (
   ({
     data: { immunities },
     items: [],
+    traits: [],
     adjustments: adjustments.map((data) => ({ data })),
   }) as unknown as Creature;
 
@@ -33,6 +34,7 @@ describe("creatureTypeHooksService modules", () => {
     const spider = {
       data: { general: "MONSTER", immunities: ["undead"], level1: { pnpValue: 2, value: 2 } },
       items: [],
+      traits: [],
       adjustments: [],
     } as unknown as Creature;
     undead?.afterBuild?.(spider);
@@ -76,6 +78,17 @@ describe("creatureTypeHooksService.afterBuild", () => {
     expect(calls).toEqual(["undead"]);
     expect(service.getHitDie(dreadWolf)).toBeUndefined();
     expect(creatureTypeHooksService.getHitDie(dreadWolf)).toBe(12);
+  });
+
+  it("runs the undead hook for a creature turned as undead without being one (shadow fiend)", () => {
+    const calls: string[] = [];
+    const service = creatureTypeHooksService.withModules([
+      { type: "undead", afterBuild: () => calls.push("undead") },
+    ]);
+    const fiend = { ...creature(["outsider"]), turnedAsUndead: true } as unknown as Creature;
+    service.afterBuild(fiend);
+    expect(calls).toEqual(["undead"]);
+    expect(creatureTypeHooksService.getHitDie(fiend)).toBeUndefined();
   });
 
   it("runs the hook of a type only an adjustment adds", () => {

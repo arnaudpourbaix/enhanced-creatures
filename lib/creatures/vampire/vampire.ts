@@ -5,8 +5,9 @@
  * Every age is built from the same table row (see VAMPIRE_AGES), so a vampire's powers only
  * differ by what the table says.
  */
+import { Strength2e } from "../../src/model/creature/data";
 import { AT_WILL, SPELL_STATES } from "../../config/common";
-import { GLOBAL_CONFIG } from "../../config/generate";
+import { PLAYER_CONFIG } from "../../config/player-config";
 import { CHARM_TARGET_LISTS } from "../../config/presets/charm-presets";
 import { SpellKeyword } from "../../config/spells/keyword";
 import { SPELLS } from "../../config/spells/spell-database";
@@ -112,11 +113,14 @@ export interface VampireAge {
   turnAs: TurnUndeadType;
   strength: number;
   exceptionalStrength?: number;
+  /** The 2e strength (MM fledgling, Ravenloft age table, the abomination its extension) */
+  strength2e?: Strength2e;
   intelligence: number;
   dexterity: number;
   charisma: number;
   movement: number;
-  xpv: number;
+  /** 2e book XP (Monstrous Manual) */
+  xpv2e: number;
   domination: { id: Ids; mode: DominationMode; saveBonus: number };
   /** Weapon needed to hit: immune to every weapon below it */
   weaponImmunity: ImmunityName;
@@ -145,11 +149,16 @@ const VAMPIRE_AGES: VampireAge[] = [
     turnAs: "vampire",
     strength: 18,
     exceptionalStrength: 76,
+    strength2e: {
+      strength: 18,
+      exceptionalStrength: 76,
+      source: "MM vampire: Strength 18/76, +2 to hit and +4 to damage",
+    },
     intelligence: 16,
     dexterity: 16,
     charisma: 14,
     movement: 12,
-    xpv: 8000,
+    xpv2e: 8000,
     domination: { id: Ids.VampireGazeDomination2, mode: "gaze", saveBonus: -2 },
     weaponImmunity: "nonMagicalWeapons",
     regeneration: 3,
@@ -164,11 +173,16 @@ const VAMPIRE_AGES: VampireAge[] = [
     turnAs: "vampire",
     strength: 18, // the table says 19/91, which can't exist: read as 18/91
     exceptionalStrength: 91,
+    strength2e: {
+      strength: 18,
+      exceptionalStrength: 91,
+      source: "Ravenloft vampire age table (mature)",
+    },
     intelligence: 16,
     dexterity: 17,
     charisma: 15,
     movement: 15,
-    xpv: 9000,
+    xpv2e: 9000,
     domination: { id: Ids.VampireGazeDomination2, mode: "gaze", saveBonus: -2 },
     weaponImmunity: "nonMagicalWeapons",
     regeneration: 3,
@@ -183,11 +197,16 @@ const VAMPIRE_AGES: VampireAge[] = [
     turnAs: "ghost",
     strength: 18,
     exceptionalStrength: 100,
+    strength2e: {
+      strength: 18,
+      exceptionalStrength: 100,
+      source: "Ravenloft vampire age table (old)",
+    },
     intelligence: 17,
     dexterity: 17,
     charisma: 16,
     movement: 15,
-    xpv: 11000,
+    xpv2e: 11000,
     domination: { id: Ids.VampireGazeDomination3, mode: "gaze", saveBonus: -3 },
     weaponImmunity: "plusOneWeapons",
     regeneration: 3,
@@ -202,11 +221,16 @@ const VAMPIRE_AGES: VampireAge[] = [
     turnAs: "lich",
     strength: 18,
     exceptionalStrength: 100,
+    strength2e: {
+      strength: 18,
+      exceptionalStrength: 100,
+      source: "Ravenloft vampire age table (very old)",
+    },
     intelligence: 18,
     dexterity: 18,
     charisma: 17,
     movement: 18,
-    xpv: 12000,
+    xpv2e: 12000,
     domination: { id: Ids.VampireGazeDomination3, mode: "gaze", saveBonus: -3 },
     weaponImmunity: "plusOneWeapons",
     regeneration: 4,
@@ -220,11 +244,12 @@ const VAMPIRE_AGES: VampireAge[] = [
     bonusHp: 0,
     turnAs: "lich",
     strength: 19,
+    strength2e: { strength: 19, source: "Ravenloft vampire age table (ancient)" },
     intelligence: 18,
     dexterity: 18,
     charisma: 18,
     movement: 18,
-    xpv: 14000,
+    xpv2e: 14000,
     domination: { id: Ids.VampireVoiceDomination, mode: "voice", saveBonus: -4 },
     weaponImmunity: "plusTwoWeapons",
     regeneration: 4,
@@ -238,11 +263,12 @@ const VAMPIRE_AGES: VampireAge[] = [
     bonusHp: 0,
     turnAs: "lich",
     strength: 20,
+    strength2e: { strength: 20, source: "Ravenloft vampire age table (eminent)" },
     intelligence: 19,
     dexterity: 19,
     charisma: 18,
     movement: 21,
-    xpv: 15000,
+    xpv2e: 15000,
     domination: { id: Ids.VampireVoiceDomination, mode: "voice", saveBonus: -4 },
     weaponImmunity: "plusTwoWeapons",
     regeneration: 4,
@@ -256,11 +282,12 @@ const VAMPIRE_AGES: VampireAge[] = [
     bonusHp: 0,
     turnAs: "lich",
     strength: 21,
+    strength2e: { strength: 21, source: "Ravenloft vampire age table (patriarch)" },
     intelligence: 20,
     dexterity: 20,
     charisma: 19,
     movement: 24,
-    xpv: 17000,
+    xpv2e: 17000,
     domination: { id: Ids.VampireWillDomination, mode: "will", saveBonus: -5 },
     weaponImmunity: "plusThreeWeapons",
     regeneration: 5,
@@ -279,11 +306,17 @@ export const ABOMINATION_AGE: VampireAge = {
   bonusHp: 0,
   turnAs: "lich", // irrelevant: immune to turn undead
   strength: 24,
+  // The abomination extends the Ravenloft age table (user, 2026-11-08): 2e strength must never
+  // weaken it, nor Bodhi, below the patriarch
+  strength2e: {
+    strength: 24,
+    source: "Ravenloft vampire age table, extended above the patriarch (Bodhi's Ch2-3 strength)",
+  },
   intelligence: 20,
   dexterity: 24,
   charisma: 19,
   movement: 27,
-  xpv: 21000,
+  xpv2e: 21000,
   domination: { id: Ids.VampireWillDominationAbomination, mode: "will", saveBonus: -6 },
   weaponImmunity: "plusThreeWeapons",
   regeneration: 12,
@@ -390,6 +423,9 @@ function supernatural(level: number, silenceable = false) {
     level,
     type: SpellTypeEnum.Wizard,
     flags: [SpellFlagEnum.IgnoreDead, ...(silenceable ? [] : [SpellFlagEnum.CastableWhenSilenced])],
+    // for XP, the vampire's declared special attack and defense forms count its powers: not as
+    // spells too (a wizard spell only for the forms' blocking)
+    xpAbility: null,
   };
 }
 
@@ -550,6 +586,7 @@ function batSwarm(group: AbstractCreature) {
   });
   return group.addSpell({
     name: "monster.vampire.ability.batSwarm.name",
+    worthLevel: 4, // blinded, -4 AC and to-hit, half movement, no save (user)
     role: "summon",
     description: "monster.vampire.ability.batSwarm.description",
     id: Ids.VampireBatSwarm,
@@ -695,6 +732,7 @@ function animalForm(group: AbstractCreature, form: AnimalForm) {
       description: form.description,
       immunities: form.immunities,
       equippedSlot: [],
+      natural: true,
       header: {
         type: ItemAbilityTypeEnum.Melee,
         diceThrown: form.damage.diceThrown,
@@ -730,6 +768,8 @@ function animalForm(group: AbstractCreature, form: AnimalForm) {
   return group.addSpell({
     name: form.name,
     role: "shapeshift",
+    // a body's form, never a spell (user)
+    xpAbility: "specialAttack",
     description: form.description,
     id: form.id,
     memorizedCount: 1,
@@ -882,6 +922,8 @@ function mistForm(cre: Creature, age: VampireAge, forms: Spell[]) {
     // only fire harms a vapor: fire spells, and the fire damage of a weapon's hits (the weapon
     // itself does nothing). Gas floats: no ground spells, web or entangle
     immunities: ["poison", "cold", "lightning", "acid", "magicDamage", "physicalDamage", "hover"],
+    // the mist's empty hands: no damage at all
+    natural: true,
     header: { type: ItemAbilityTypeEnum.Melee },
     effects: [
       {
@@ -923,6 +965,7 @@ function mistForm(cre: Creature, age: VampireAge, forms: Spell[]) {
   const spell = cre.addSpell({
     id: Ids.VampireMistForm,
     name: "monster.vampire.ability.mistForm.name",
+    xpAbility: "specialDefense",
     role: "reactive",
     description: "monster.vampire.ability.mistForm.description",
     memorizedCount: 1,
@@ -1117,7 +1160,7 @@ function sunlightEscape(age: VampireAge): PartialCustomCode[] {
 }
 
 /** The vampire's melee reach */
-const REACH = GLOBAL_CONFIG.bafConstants.meleeRange;
+const REACH = PLAYER_CONFIG.meleeRange;
 
 /** An enemy (ScriptTarget.token) the vampire's level drain works on */
 const DRAINABLE = triggerFactory.spellChecks(["levelDrain"]);
@@ -1158,6 +1201,7 @@ function vampireForm(cre: Creature, forms: string[]) {
   return cre.addSpell({
     id: Ids.VampireForm,
     name: "monster.vampire.ability.vampireForm.name",
+    xpAbility: null, // only ends another form
     role: "reactive",
     description: "monster.vampire.ability.vampireForm.description",
     memorizedCount: 1,
@@ -1229,7 +1273,7 @@ function batDive(bat: Spell): { takeOff: RawCreatureAbility; flight: PartialCust
         ...DRAINABLE,
         {
           name: "Range",
-          params: [ScriptTarget.token, GLOBAL_CONFIG.bafConstants.preferRange],
+          params: [ScriptTarget.token, PLAYER_CONFIG.preferRange],
           negation: true,
         },
       ],
@@ -1436,11 +1480,7 @@ export function vampireTrait(
     });
   }
   if (age.magicResistance) {
-    effects.push({
-      opcode: EffectTypeEnum.MagicResistanceModifier,
-      type: EffectStatisticModifierEnum.Set,
-      value: age.magicResistance,
-    });
+    effects.push(effectFactory.magicResistance(age.magicResistance));
   }
   effects.push(...(age.extraEffects ?? []));
   return {
@@ -1464,6 +1504,7 @@ export function vampire(entry: CreatureEntry<Creature>, age: VampireAge): Creatu
       bonusHp: age.bonusHp,
       strength: age.strength,
       exceptionalStrength: age.exceptionalStrength,
+      strength2e: age.strength2e,
       dexterity: age.dexterity,
       constitution: 9,
       intelligence: age.intelligence,
@@ -1471,7 +1512,7 @@ export function vampire(entry: CreatureEntry<Creature>, age: VampireAge): Creatu
       charisma: age.charisma,
       ac: age.ac ?? 1,
       apr: age.apr ?? 1,
-      xpv: age.xpv,
+      xpv2e: age.xpv2e,
       alignment: "CHAOTIC_EVIL",
       morale: 16,
       general: "UNDEAD",
@@ -1480,6 +1521,10 @@ export function vampire(entry: CreatureEntry<Creature>, age: VampireAge): Creatu
       size: { value: "Medium", tall: true, long: false },
       movement: age.movement,
       immunities: ["undead"],
+      // Table 32 powers the XP detection can't see: the wolf, bat and mist forms (special
+      // defense), the domination and bat swarm (special magical attack), the forms' own attacks
+      // (special non-magical attack)
+      xpAbilities: ["specialDefense", "specialMagicalAttack", "specialAttack"],
       moveSilent: 100,
       items: {
         remove: [
@@ -1615,7 +1660,7 @@ export function vampire(entry: CreatureEntry<Creature>, age: VampireAge): Creatu
 export const fledglingVampire = (entry: CreatureEntry<Creature>) => {
   const cre = vampire(entry, VAMPIRE_AGES[0]);
   cre.setAdjustments([
-    { files: ["YSCHVAM"], data: { level1: 6, xpv: 3000, script: { location: "None" } } },
+    { files: ["YSCHVAM"], data: { level1: 6, script: { location: "None" } } },
     {
       files: ["X#CUTVA1", "X#CUTVA2", "X#CUTVA3", "X#CUTVA4"],
       data: { spells: { removeMemorized: true } },

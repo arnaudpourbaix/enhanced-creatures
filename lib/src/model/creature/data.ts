@@ -16,9 +16,28 @@ import { Effect } from "../spell-item/effect";
 import { ProficiencyTypeEnum } from "../spell-item/effect.enums";
 import { EffectTypeEnum } from "../spell-item/effect.type";
 import type { SpellCombo } from "../spell-item/spell-combo";
+import type { XpAbility } from "../../services/experience/experience-table";
 import { WithRequired } from "../utility-types";
 import { EquippedItem } from "./item";
 import { Movement } from "./movement";
+
+/**
+ * The strength a creature's 2e entry gives (or implies), kept next to its 3e/5e `strength`;
+ * PLAYER_CONFIG.strengthEdition picks which plays (see strength-edition.service.ts and
+ * docs/superpowers/specs/2026-11-07-strength-2e-design.md).
+ */
+export interface Strength2e {
+  /** The 2e score; absent when the 2e entry gives no strength bonus at all */
+  strength?: number;
+  exceptionalStrength?: number;
+  /**
+   * To-hit the 2e table can't give with that score (the MM's value minus the score's), applied
+   * through THAC0: an ogre chieftain +1 (MM +4, 18/00 gives +3), an ogre -1
+   */
+  hit?: number;
+  /** Where it comes from: an MM quote, or "inferred: ..." for a judgment */
+  source: string;
+}
 
 export interface CreatureData {
   level1?: Level;
@@ -48,6 +67,11 @@ export interface CreatureData {
    * without needing to be recomputed by hand for each one.
    */
   bonusHpPerHitDie?: number;
+  /**
+   * Current hit points as a percentage of the maximum, written after it: a creature arriving
+   * wounded, like a quasi-real shadow copy (the game's demishadow fiend OHRSHFIE has 30 of 50).
+   */
+  currentHpPercent?: number;
   ac?: number;
   thac0?: number;
   apr?: number;
@@ -96,6 +120,23 @@ export interface CreatureData {
   resistCrushing?: number;
   resistPiercing?: number;
   resistMissile?: number;
+  /**
+   * 2e DMG special abilities (Table 32) the stats can't reveal, added to the detected ones when
+   * scoring experience. Never written to CRE files (not a CREATURE_DATA_FIELDS entry); an
+   * adjustment's list replaces the base list.
+   */
+  xpAbilities?: XpAbility[];
+  /**
+   * The 2e strength, played instead of `strength` when PLAYER_CONFIG.strengthEdition is "2e".
+   * Never written to CRE files (not a CREATURE_DATA_FIELDS entry): resolved in checkData.
+   */
+  strength2e?: Strength2e;
+  /**
+   * The base creature's 2e book XP (Monstrous Manual), kept next to the XP that plays. Base
+   * creatures only (adjustment XP comes from the DMG formula). Never written to CRE files: resolved
+   * into `xpv` in checkData.
+   */
+  xpv2e?: number;
   script: CreatureDataScript;
   proficiencies: CreatureDataProficiencies;
   immunities: ImmunityName[];
@@ -147,6 +188,11 @@ export interface CreatureScriptEdit {
    * (`"RH#DOM"`, which also hits decompiled `// SPIN883.SPL` comments). Applied after `replaces`.
    */
   removeBlocks?: string[];
+  /**
+   * BAF blocks put before the script's own (it runs them first), e.g. a power the script's quest
+   * target needs. Applied after `replaces` and `removeBlocks`, so they never touch it.
+   */
+  prepend?: string;
   /** Only on this game's installs (where its creatures get patched); every game if unset */
   game?: Game;
 }
@@ -626,6 +672,11 @@ export const CREATURE_DATA_FIELDS: {
   },
   {
     key: "bonusHpPerHitDie",
+  },
+  {
+    // after the maximum: patchCreature's currentHpPercent, or an adjustment's own write
+    key: "currentHpPercent",
+    value: (data) => weiduUtils.getIntegerValue(data.currentHpPercent),
   },
   {
     key: "script",

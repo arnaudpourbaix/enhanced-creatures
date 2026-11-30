@@ -10,6 +10,7 @@ import { CreatureKin } from "../../src/model/creature/kin";
 import { EntryEnum } from "../entry";
 import { KinEnum } from "../kin";
 import { Slime, SlimeIds } from "./kin";
+import effectFactory from "../../src/factories/effect.factory";
 
 class MustardJellyEntry extends CreatureEntry<Slime> {
   constructor(kin?: CreatureKin) {
@@ -47,7 +48,7 @@ class MustardJellyEntry extends CreatureEntry<Slime> {
         charisma: 10,
         ac: 4,
         apr: 1,
-        xpv: 4000,
+        xpv2e: 4000,
         alignment: "NEUTRAL",
         morale: 14,
         general: "MONSTER",
@@ -70,13 +71,7 @@ class MustardJellyEntry extends CreatureEntry<Slime> {
       description: "monster.ooze.trait.split.mustard",
       immunities: ["lightning", "nonMagicalWeapons", "magicMissile", "coldResistance"],
       // 5e: Immunity to magic damage
-      effects: [
-        {
-          opcode: EffectTypeEnum.MagicResistanceModifier,
-          value: 10,
-          type: EffectStatisticModifierEnum.Set,
-        },
-      ],
+      effects: [effectFactory.magicResistance(10)],
     });
     mustard.createSplit({
       id: SlimeIds.MustardJellySplit,
@@ -112,7 +107,6 @@ class MustardJellyEntry extends CreatureEntry<Slime> {
         files: [NEW_CREATURES.SplitMustardJelly],
         data: {
           hp: 56,
-          xpv: 2000,
           movement: 18,
           spells: {
             removeMemorized: [this.spell(SlimeIds.MustardJellySplit).file],

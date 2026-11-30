@@ -88,7 +88,7 @@ class BasiliskEntry extends CreatureEntry<Basilisk> {
         charisma: 7,
         ac: 4,
         apr: 1,
-        xpv: 1400,
+        xpv2e: 1400,
         alignment: "NEUTRAL",
         morale: 12,
         general: "MONSTER",
@@ -135,7 +135,7 @@ class BasiliskEntry extends CreatureEntry<Basilisk> {
         charisma: 11,
         ac: 2,
         apr: 3,
-        xpv: 7000,
+        xpv2e: 7000,
         alignment: "NEUTRAL",
         morale: 16,
         general: "MONSTER",
@@ -159,6 +159,7 @@ class BasiliskEntry extends CreatureEntry<Basilisk> {
         stringRef: "common.naturalWeapon.claws",
         equippedSlot: ["WEAPON1"],
         icon: MonsterItemIconEnum.Wolf,
+        natural: true,
         header: {
           type: ItemAbilityTypeEnum.Melee,
           diceThrown: 1,
@@ -177,6 +178,7 @@ class BasiliskEntry extends CreatureEntry<Basilisk> {
       castSpell: {
         spell: {
           name: "monster.basilisk.ability.foulBreath.name",
+          xpAbility: "breathWeapon",
           keywords: ["area"],
           description: "monster.basilisk.ability.foulBreath.description",
           secondaryType: ItemAbilitySecondaryTypeEnum.OffensiveDamage,
@@ -235,7 +237,6 @@ class BasiliskEntry extends CreatureEntry<Basilisk> {
         files: ["L#NSSULJ"],
         data: {
           level1: 15,
-          xpv: 10000,
         },
       },
     ]);

@@ -46,7 +46,7 @@ class BlackPuddingEntry extends CreatureEntry<Slime> {
         charisma: 1,
         ac: 6,
         apr: 1,
-        xpv: 2000,
+        xpv2e: 2000,
         alignment: "NEUTRAL",
         morale: 12,
         general: "MONSTER",
@@ -113,7 +113,6 @@ class BlackPuddingEntry extends CreatureEntry<Slime> {
         files: [NEW_CREATURES.SplitBlackPudding],
         data: {
           hp: 50, // a little less than half hp since it splits after taking some damage
-          xpv: 1000,
           spells: { removeMemorized: true },
         },
       },

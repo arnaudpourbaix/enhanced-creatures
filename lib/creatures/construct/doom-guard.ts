@@ -36,6 +36,7 @@ class DoomGuardEntry extends CreatureEntry<Construct> {
         category: ItemCategoryEnum.LargeSwords,
         proficiency: ProficiencyTypeEnum.PROFICIENCYLONGSWORD,
         enchantment: 1,
+        natural: false,
         header: {
           type: ItemAbilityTypeEnum.Melee,
           animationSwing: { backhand: 50, overhand: 50, thrust: 0 },
@@ -89,7 +90,7 @@ class DoomGuardEntry extends CreatureEntry<Construct> {
         charisma: 1,
         ac: 2,
         apr: 1,
-        xpv: 2000,
+        xpv2e: 2000,
         alignment: "NEUTRAL",
         morale: 20,
         general: "MONSTER",
@@ -126,7 +127,6 @@ class DoomGuardEntry extends CreatureEntry<Construct> {
         data: {
           level1: 8,
           ac: -3,
-          xpv: 3000,
         },
       },
     ]);

@@ -51,7 +51,7 @@ export function spectre(entry: CreatureEntry<Creature>): Creature {
       charisma: 11,
       ac: 2,
       apr: 1,
-      xpv: 3000,
+      xpv2e: 3000,
       alignment: "LAWFUL_EVIL",
       morale: 15,
       general: "UNDEAD",
@@ -62,10 +62,21 @@ export function spectre(entry: CreatureEntry<Creature>): Creature {
       movement: 30, // 15, FI 30 (B)
       immunities: ["undead"],
       items: {
-        remove: ["RING95", "immune1", "SPECTR", "bdspirit", "GHOST"],
+        remove: [
+          "RING95",
+          "immune1",
+          "SPECTR",
+          "bdspirit",
+          "GHOST",
+          "HSPECTRE",
+          "HELMNOAN",
+          "IMMCHS",
+          "WRAITH1",
+        ],
       },
       script: {
-        remove: ["DAO01"],
+        // MAGE20C: CtB's crown-made spectre (CBMALR6B) carries the vanilla level 20 mage script
+        remove: ["DAO01", "MAGE20C"],
       },
     },
   });
@@ -81,8 +92,15 @@ export function spectre(entry: CreatureEntry<Creature>): Creature {
     },
   });
   spectre.setAdjustments([
-    { files: ["SARSPIR", "L0MERCH", "L0SUMM5", "SPECTR01"], data: { level1: 10 } },
-    { files: ["SAHSPC01"], data: { level1: 10, xpv: 5000 } },
+    {
+      files: ["SARSPIR", "SAHSPC01", "L0MERCH", "L0SUMM5", "SPECTR01", "CBMALR6B"],
+      data: { level1: 10 },
+    },
+    {
+      // ISNF's Orion's and Selene's Voices: two attacks, 44% MR and see invisible of their own
+      files: ["ISNFV1", "ISNFV2"],
+      data: { level1: 10, apr: 2, resistMagic: 44, immunities: ["seeInvisible"] },
+    },
   ]);
   return spectre;
 }

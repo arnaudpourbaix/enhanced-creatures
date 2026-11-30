@@ -1,3 +1,4 @@
+import childProcess from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import logService from "./log.service";
@@ -7,10 +8,17 @@ export interface CopyTargets {
   bg2: boolean;
 }
 
+/** What `copy` does after copying: install the mod with WeiDU, then start the game. */
+export interface CopyActions {
+  install?: boolean;
+  start?: boolean;
+}
+
 /**
  * Narrows what the copied mod installs, to speed up testing. Entries and kins are matched against
- * their pnp-monster folder names, monsters as case-insensitive substrings of the creature name
- * comment in each entry's main.tpa (so "vampire" keeps every vampire age). Whatever is kept pulls
+ * their pnp-monster folder names, monsters as substrings of the creature name comment in each
+ * entry's main.tpa, ignoring case, spaces and punctuation (so "vampire" keeps every vampire age,
+ * and "shadowFiend" or "shadow-fiend" matches "Shadow Fiend"). Whatever is kept pulls
  * in what it needs: the kin of every kept entry and the entries it depends on (index.json).
  */
 export interface CopyFilter {
@@ -35,6 +43,17 @@ const MOD_SUBFOLDER = "enhanced_creatures";
 const PNP_FOLDER = path.join("lib", "pnp-monster");
 const INDEX_REL = path.join(PNP_FOLDER, "index.tpa");
 const INDEX_JSON_REL = path.join(PNP_FOLDER, "index.json");
+const TP2_FILE = "enhanced_creatures.tp2";
+// The component `copy --install` installs and `uninstall` removes (DESIGNATED in the tp2).
+const INSTALL_COMPONENT = "999";
+// WeiDU's own default log name for this tp2, so install/uninstall overwrite the usual one.
+const INSTALL_LOG = "SETUP-ENHANCED_CREATURES.DEBUG";
+
+// What --start runs: the EE launcher, which also loads EEex.
+const LAUNCHER = "InfinityLoader.exe";
+// Absolute, so --start never runs a cmd.exe found on PATH.
+const CMD = process.env.ComSpec ?? "C:\\Windows\\System32\\cmd.exe";
+
 // Group 3 is the folder under lib/pnp-monster: "kin/fey" for a kin, "dryad" for an entry.
 const GROUP_INCLUDE =
   /^([ \t]*)(INCLUDE "%MOD_FOLDER%\/lib\/pnp-monster\/((?:kin\/)?[^/"]+)\/main\.tpa"[^\r\n]*)$/gm;
@@ -47,14 +66,125 @@ class CopyService {
   configPath = path.join(this.repoRoot, "paths.local.json");
   exampleConfigPath = path.join(this.repoRoot, "paths.example.json");
 
-  async copy(targets: CopyTargets, filter?: CopyFilter): Promise<number> {
+  /**
+   * With `install`, WeiDU then installs component 999 in the copied game: that needs exactly one
+   * target, since each game is a separate install. `start` then launches that game, and needs
+   * `install` (a copy alone changes nothing in game).
+   */
+  async copy(
+    targets: CopyTargets,
+    filter?: CopyFilter,
+    { install = false, start = false }: CopyActions = {},
+  ): Promise<number> {
+    this.checkActions(targets, { install, start });
     const config = this.loadConfig();
     // Built from mod/ before copying anything, so a filter matching nothing fails early.
     const overrides = filter ? this.buildFilteredFiles(filter) : new Map<string, string>();
+    const chosen: [string, string | undefined][] = [];
+    if (targets.bg1) chosen.push(["BG1", config.bg1]);
+    if (targets.bg2) chosen.push(["BG2", config.bg2]);
     let copiedCount = 0;
-    if (targets.bg1 && (await this.copyToTarget("BG1", config.bg1, overrides))) copiedCount++;
-    if (targets.bg2 && (await this.copyToTarget("BG2", config.bg2, overrides))) copiedCount++;
+    for (const [label, destRoot] of chosen) {
+      if (!(await this.copyToTarget(label, destRoot, overrides))) continue;
+      copiedCount++;
+      // copyToTarget only succeeds with a configured, existing destRoot.
+      if (destRoot) this.runActions(label, destRoot, { install, start });
+    }
     return copiedCount;
+  }
+
+  private checkActions(targets: CopyTargets, { install, start }: CopyActions): void {
+    if (start && !install) {
+      throw new Error("--start needs --install");
+    }
+    if (install && targets.bg1 === targets.bg2) {
+      throw new Error("--install needs exactly one game: pass --bg1 or --bg2");
+    }
+  }
+
+  private runActions(label: string, gameRoot: string, { install, start }: CopyActions): void {
+    if (install) this.install(label, gameRoot);
+    if (start) this.start(label, gameRoot);
+  }
+
+  /** Runs the game's own weidu.exe on the copied tp2, (re)installing component 999 unattended. */
+  install(label: string, gameRoot: string): void {
+    this.runWeidu(label, gameRoot, "install");
+  }
+
+  /**
+   * Uninstalls component 999 from one game with its weidu.exe, using the tp2 a previous copy left
+   * there (WeiDU needs it to restore its backups). Nothing is copied.
+   */
+  uninstall(targets: CopyTargets): void {
+    if (targets.bg1 === targets.bg2) {
+      throw new Error("uninstall needs exactly one game: pass --bg1 or --bg2");
+    }
+    const config = this.loadConfig();
+    const [label, gameRoot] = targets.bg1 ? ["BG1", config.bg1] : ["BG2", config.bg2];
+    if (!gameRoot) {
+      throw new Error(`${label} path is not configured in paths.local.json`);
+    }
+    const tp2 = path.join(gameRoot, MOD_SUBFOLDER, TP2_FILE);
+    if (!fs.existsSync(tp2)) {
+      throw new Error(`${label}: ${tp2} not found, nothing to uninstall`);
+    }
+    this.runWeidu(label, gameRoot, "uninstall");
+  }
+
+  private runWeidu(label: string, gameRoot: string, action: "install" | "uninstall"): void {
+    const weidu = path.join(gameRoot, "weidu.exe");
+    if (!fs.existsSync(weidu)) {
+      throw new Error(`${label}: ${weidu} not found, cannot ${action}`);
+    }
+    const verb = action === "install" ? "Installing" : "Uninstalling";
+    logService.header(`${verb} component ${INSTALL_COMPONENT} in ${label}`);
+    const args = [
+      `${MOD_SUBFOLDER}/${TP2_FILE}`,
+      `--force-${action}`,
+      INSTALL_COMPONENT,
+      "--language",
+      "0",
+      "--skip-at-view",
+      "--noautoupdate",
+      "--no-exit-pause",
+      "--log",
+      INSTALL_LOG,
+    ];
+    try {
+      // inherit: WeiDU's progress shows live in the terminal.
+      childProcess.execFileSync(weidu, args, { cwd: gameRoot, stdio: "inherit" });
+    } catch (e: unknown) {
+      throw new Error(`${label}: WeiDU ${action} failed, see ${path.join(gameRoot, INSTALL_LOG)}`, {
+        cause: e,
+      });
+    }
+    const done = action === "install" ? "Installed" : "Uninstalled";
+    logService.log(`${done} component ${INSTALL_COMPONENT} in ${label}`);
+  }
+
+  /**
+   * Launches the game with InfinityLoader.exe through `start`, like a double click: a plain
+   * detached spawn starts it without a console and it never opens the game. /D makes the game
+   * folder its working directory; the empty "" is start's window title.
+   */
+  start(label: string, gameRoot: string): void {
+    const launcher = path.join(gameRoot, LAUNCHER);
+    if (!fs.existsSync(launcher)) {
+      throw new Error(`${label}: ${launcher} not found, cannot start`);
+    }
+    logService.log(`Starting ${label} (${launcher})`);
+    const quote = (p: string) => `"${path.resolve(p)}"`;
+    // Verbatim, so Node doesn't re-escape the quotes cmd needs around paths with spaces.
+    const args = ["/c", "start", '""', "/D", quote(gameRoot), quote(launcher)];
+    const result = childProcess.spawnSync(CMD, args, {
+      cwd: gameRoot,
+      stdio: "ignore",
+      windowsVerbatimArguments: true,
+    });
+    if (result.error || result.status !== 0) {
+      throw new Error(`${label}: could not start ${launcher}`, { cause: result.error });
+    }
   }
 
   /** Returns the rewritten contents (keyed by path relative to mod/) of the files the filter changes. */
@@ -63,7 +193,9 @@ class CopyService {
     const wanted = (names: string[]) => names.map((n) => n.toLowerCase());
     const entryNames = wanted(filter.entries);
     const kinNames = wanted(filter.kins);
-    const monsters = wanted(filter.monsters);
+    // Creature names are compared on letters and digits only: "shadowFiend" matches "Shadow Fiend".
+    const squash = (name: string) => name.toLowerCase().replace(/[^0-9a-z]/g, "");
+    const monsters = filter.monsters.map(squash).filter((m) => m);
     if (!entryNames.length && !kinNames.length && !monsters.length) return files;
 
     const index = this.readIndex();
@@ -93,7 +225,7 @@ class CopyService {
         const content = fs
           .readFileSync(mainPath, "utf-8")
           .replace(CREATURE_INCLUDE, (line: string, _include: string, name: string) => {
-            if (monsters.some((m) => name.toLowerCase().includes(m))) {
+            if (monsters.some((m) => squash(name).includes(m))) {
               keptNames.push(name);
               return line;
             }

@@ -53,6 +53,7 @@ class OgreMage extends Ogre {
         category: ItemCategoryEnum.Halberds,
         icon: "ISW1H44",
         proficiency: ProficiencyTypeEnum.PROFICIENCYHALBERD,
+        natural: false,
         header: {
           type: ItemAbilityTypeEnum.Melee,
           animationSwing: { backhand: 50, overhand: 50, thrust: 0 },
@@ -75,6 +76,7 @@ class OgreMage extends Ogre {
     return this.addSpell({
       id: Ids.Fly,
       name: "monster.ogre.ability.fly.name",
+      xpAbility: "flies",
       role: "buff",
       description: "monster.ogre.ability.fly.description",
       memorizedCount: 1,
@@ -150,6 +152,9 @@ class OgreMage extends Ogre {
     this.createItemGaseousForm();
     return this.addSpell({
       name: "monster.ogre.ability.gaseousForm.name",
+      worthLevel: 1, // an escape, not worth much in a fight (user)
+      // too short and weak an escape to be a special defense (user)
+      xpAbility: null,
       role: "reactive",
       description: "monster.ogre.ability.gaseousForm.description",
       memorizedCount: 1,
@@ -238,6 +243,8 @@ class OgreMage extends Ogre {
       description: "monster.ogre.ability.gaseousForm.description",
       immunities: ["poison", "cold", "magicDamage", "physicalDamage"],
       flags: [ItemFlagEnum.Displayable],
+      // the gaseous form's empty hands: no damage at all
+      natural: true,
       header: {
         type: ItemAbilityTypeEnum.Melee,
       },
@@ -294,6 +301,11 @@ function ogreMage(entry: CreatureEntry<OgreMage>): OgreMage {
       bonusHp: 2,
       strength: 18,
       exceptionalStrength: 100,
+      strength2e: {
+        strength: 18,
+        exceptionalStrength: 100,
+        source: "inferred (user): MM says ogre magi are taller than ogres, ogre leaders are 18/00",
+      },
       dexterity: 10,
       constitution: 17,
       intelligence: 16,
@@ -301,7 +313,7 @@ function ogreMage(entry: CreatureEntry<OgreMage>): OgreMage {
       charisma: 17,
       ac: 4,
       apr: 1,
-      xpv: 650,
+      xpv2e: 650,
       alignment: "LAWFUL_EVIL",
       morale: 14,
       general: "GIANTHUMANOID",
@@ -387,7 +399,6 @@ function chieftainVariant(entry: CreatureEntry<OgreMage>, base: Ogre): Variant {
     level2: 12,
     strength: 19,
     class: "FIGHTER_MAGE",
-    xpv: 3500,
     proficiencies: [{ type: ProficiencyTypeEnum.PROFICIENCYHALBERD, value: 5 }],
     spells: {
       memorized: [
@@ -419,7 +430,6 @@ function chieftainVariant(entry: CreatureEntry<OgreMage>, base: Ogre): Variant {
     ],
     data: {
       bonusHpPerHitDie: 2,
-      xpv: 975,
       spells: krotanChief.spells,
     },
     autoGenerate: {
@@ -438,7 +448,6 @@ function chieftainVariant(entry: CreatureEntry<OgreMage>, base: Ogre): Variant {
         data: {
           level1: 7,
           level2: 7,
-          xpv: 1400,
           class: "FIGHTER_MAGE",
           proficiencies: [{ type: ProficiencyTypeEnum.PROFICIENCYHALBERD, value: 4 }],
           spells: {
@@ -456,7 +465,6 @@ function chieftainVariant(entry: CreatureEntry<OgreMage>, base: Ogre): Variant {
         data: {
           level1: 9,
           level2: 9,
-          xpv: 2000,
           class: "FIGHTER_MAGE",
           proficiencies: [{ type: ProficiencyTypeEnum.PROFICIENCYHALBERD, value: 5 }],
           spells: {
@@ -483,7 +491,7 @@ function chieftainVariant(entry: CreatureEntry<OgreMage>, base: Ogre): Variant {
       },
       {
         files: ["KROTAN", "NTKROTAN"],
-        data: { ...krotanChief, level1: 15, level2: 15, xpv: 4000 },
+        data: { ...krotanChief, level1: 15, level2: 15 },
       },
     ],
   });

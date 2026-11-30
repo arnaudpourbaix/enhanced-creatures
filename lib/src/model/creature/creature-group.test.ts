@@ -1,3 +1,4 @@
+import { WARNING_CONFIG } from "../../../config/warning-config";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MonsterEnum } from "../../../creatures/monster";
 import { Item, Spell } from "../spell-item/spell-item";
@@ -11,6 +12,7 @@ import logService from "../../services/log.service";
 import monsterFilesService from "../../services/monster-files.service";
 import creatureFactory from "../../factories/creature.factory";
 import translationService from "../../services/translation.service";
+import experienceService from "../../services/experience/experience.service";
 
 class TestGroup extends CreatureGroup<Creature> {
   fileType: ResourceScope = "e";
@@ -231,6 +233,30 @@ describe("createFrom (abilities)", () => {
     expect(cre.behavior.abilities).toEqual([handWritten]);
     expect(cre.behavior.coveredAbilities).toEqual([]);
   });
+
+  it("leaves out what the source's scripted variants added to its behavior", () => {
+    const group = fakeGroup();
+    const own = { name: "own" };
+    const ownEntry = { abilityId: 1 };
+    const from = {
+      name: CREATURE_NAME_KEY,
+      data: { movement: {} },
+      attack: { dualWielding: false },
+      handWrittenAbilities: [own, { name: "variant" }],
+      behavior: { abilities: [own, { name: "variant" }], coveredAbilities: [] },
+      pendingAbilityEntries: [ownEntry, { abilityId: 2 }],
+      ownBehavior: {
+        behavior: { abilities: [own], coveredAbilities: [] },
+        entries: [ownEntry],
+      },
+    } as unknown as Creature;
+
+    const cre = group.createFrom({ name: CREATURE_NAME_KEY, monster: MonsterEnum.Ankheg, from });
+
+    expect(cre.behavior.abilities).toEqual([own]);
+    expect(cre.pendingAbilityEntries).toEqual([ownEntry]);
+    expect(cre.ownBehavior).toBeUndefined();
+  });
 });
 
 describe("create (game collapse)", () => {
@@ -382,7 +408,12 @@ describe("collapseFilesByGame", () => {
 });
 
 describe("create/createFrom (unvalidated creatures.csv guesses warning)", () => {
-  it("warns with the monster's unvalidated creatures.csv guesses", () => {
+  afterEach(() => {
+    WARNING_CONFIG.unvalidatedCreatures = false;
+  });
+
+  it("warns with the monster's unvalidated creatures.csv guesses when asked to", () => {
+    WARNING_CONFIG.unvalidatedCreatures = true;
     const group = fakeGroup();
     const logSpy = vi.spyOn(logService, "warn").mockImplementation(() => {});
 
@@ -393,6 +424,19 @@ describe("create/createFrom (unvalidated creatures.csv guesses warning)", () => 
     });
 
     expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("BDWYRML1"));
+  });
+
+  it("stays silent about them by default", () => {
+    const group = fakeGroup();
+    const logSpy = vi.spyOn(logService, "warn").mockImplementation(() => {});
+
+    group.create({
+      name: CREATURE_NAME_KEY,
+      monster: MonsterEnum.AlbinoWyrm,
+      data: {} as unknown as InputMainCreatureData,
+    });
+
+    expect(logSpy).not.toHaveBeenCalled();
   });
 
   it("does not warn when the monster has no unvalidated guesses at all", () => {
@@ -415,6 +459,7 @@ describe("addCreature", () => {
   it("builds, validates, and keeps the creature when nothing throws", () => {
     const group = fakeGroup();
     const validateSpy = vi.spyOn(creatureFactory, "validate").mockImplementation(() => {});
+    const applySpy = vi.spyOn(experienceService, "apply").mockImplementation(() => {});
     const errorSpy = vi.spyOn(logService, "error").mockImplementation(() => {});
 
     group.addCreature(() =>
@@ -427,6 +472,11 @@ describe("addCreature", () => {
 
     expect(group.creatures).toHaveLength(1);
     expect(validateSpy).toHaveBeenCalledWith(group.creatures[0]);
+    // XP is scored once validation resolved the abilities
+    expect(applySpy).toHaveBeenCalledWith(group.creatures[0]);
+    expect(applySpy.mock.invocationCallOrder[0]).toBeGreaterThan(
+      validateSpy.mock.invocationCallOrder[0],
+    );
     expect(errorSpy).not.toHaveBeenCalled();
   });
 

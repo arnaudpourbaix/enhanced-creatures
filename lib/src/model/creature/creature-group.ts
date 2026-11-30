@@ -1,6 +1,9 @@
+import { WARNING_CONFIG } from "../../../config/warning-config";
 import { MonsterEnum } from "../../../creatures/monster";
 import { TranslationKey } from "../../../translations/i18n";
 import creatureTypeHooksService from "../../services/creature-type-hooks.service";
+import { setSharedResources } from "../../services/experience/experience-detection";
+import experienceService from "../../services/experience/experience.service";
 import logService from "../../services/log.service";
 import monsterFilesService from "../../services/monster-files.service";
 import translationService from "../../services/translation.service";
@@ -55,6 +58,16 @@ export abstract class CreatureGroup<T extends Creature>
   logging = false;
 
   abstract createCreature(id: MonsterEnum): T;
+
+  /** Spells of the kin this group shares resources with (none for a kin itself). */
+  protected kinSpells(): Spell[] {
+    return [];
+  }
+
+  /** Items of the kin this group shares resources with (none for a kin itself). */
+  protected kinItems(): Item[] {
+    return [];
+  }
 
   /** Stamps a creature built by create() or createFrom() as a member of this group. */
   protected abstract adopt(creature: T): void;
@@ -130,8 +143,14 @@ export abstract class CreatureGroup<T extends Creature>
     cre.projectiles = [];
     cre.adjustments = [];
     cre.variants = [];
+    // the source's variants stay with it: so does the behavior they added to it
+    if (cre.ownBehavior) {
+      cre.behavior = structuredClone(cre.ownBehavior.behavior);
+      cre.pendingAbilityEntries = cre.ownBehavior.entries && [...cre.ownBehavior.entries];
+      cre.ownBehavior = undefined;
+    }
     // the source's resolved abilities are resolved again with the copy's own data
-    if (cre.handWrittenAbilities) cre.behavior.abilities = cre.handWrittenAbilities;
+    else if (cre.handWrittenAbilities) cre.behavior.abilities = cre.handWrittenAbilities;
     cre.behavior.coveredAbilities = [];
     if (p.removeAbilities === true) {
       cre.behavior.abilities = [];
@@ -140,6 +159,8 @@ export abstract class CreatureGroup<T extends Creature>
       cre.data.spells.memorized = [];
     }
     cre.valid = undefined;
+    cre.experience = [];
+    cre.baseExperience = undefined;
     if (p.from.attack.dualWielding) cre.data.apr++;
     this.creatures.push(cre);
     return cre;
@@ -186,6 +207,7 @@ export abstract class CreatureGroup<T extends Creature>
   }
 
   private warnUnvalidatedFiles(monster: MonsterEnum): void {
+    if (!WARNING_CONFIG.unvalidatedCreatures) return;
     const files = monsterFilesService.getUnvalidatedFiles(monster);
     if (files.length) {
       const labels = files.map((f) => (f.game ? `${f.name} (${f.game})` : f.name));
@@ -205,12 +227,22 @@ export abstract class CreatureGroup<T extends Creature>
     logService.beginCapture();
     try {
       creature = build();
+      creature.finalizeTrait();
       this.afterBuild(creature);
       creatureTypeHooksService.afterBuild(creature);
       this.applyCsvSummonFiles(creature);
       creature.validate();
+      // After validation: the XP formula reads the resolved behaviour abilities.
+      setSharedResources(creature, {
+        spells: [...this.spells, ...this.creatures.flatMap((c) => c.spells), ...this.kinSpells()],
+        items: [...this.items, ...this.creatures.flatMap((c) => c.items), ...this.kinItems()],
+      });
+      experienceService.apply(creature);
+      // unvalidated guesses are only something to act on when their warning is on
       const hasNothingToActOn =
-        !creature.files.length && !monsterFilesService.getUnvalidatedFiles(creature.id).length;
+        !creature.files.length &&
+        (!WARNING_CONFIG.unvalidatedCreatures ||
+          !monsterFilesService.getUnvalidatedFiles(creature.id).length);
       if (hasNothingToActOn) logService.discardCapture();
       else logService.commitCapture(creature);
     } catch (e: unknown) {

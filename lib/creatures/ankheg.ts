@@ -1,20 +1,16 @@
 import { MonsterItemIconEnum } from "../config/item";
 import { SPELLS } from "../config/spells/spell-database";
 import { CommonTargetLists } from "../config/target/common";
-import effectFactory from "../src/factories/effect.factory";
 import { ScriptTarget } from "../src/model/constants";
 import { Creature } from "../src/model/creature/creature";
 import { CreatureEntry } from "../src/model/creature/entry";
-import { Durations } from "../src/model/game-data/durations";
 import {
   AbilityDamageTypeEnum,
   EffectDamageTypeEnum,
   EffectFlagsEnum,
-  EffectTimingEnum,
   ItemAbilityFlagEnum,
   ItemAbilitySecondaryTypeEnum,
   ItemAbilityTypeEnum,
-  PortraitIconEnum,
   SaveTypeEnum,
 } from "../src/model/spell-item/effect.enums";
 import { EffectTypeEnum } from "../src/model/spell-item/effect.type";
@@ -25,6 +21,8 @@ enum Ids {
   Stream,
 }
 
+const ENZYMES = { type: EffectDamageTypeEnum.Acid, diceThrown: 1, diceSize: 4 };
+
 class Ankheg extends Creature {
   /**
    * Stream
@@ -32,6 +30,7 @@ class Ankheg extends Creature {
   createStream() {
     return this.addSpell({
       name: "monster.ankheg.enzymeStream.name",
+      xpAbility: "specialAttack",
       role: "damage",
       description: "monster.ankheg.enzymeStream.description",
       memorizedCount: 1,
@@ -99,7 +98,7 @@ class AnkhegEntry extends CreatureEntry<Ankheg> {
         charisma: 6,
         ac: 2,
         apr: 1,
-        xpv: 975,
+        xpv2e: 975,
         alignment: "NEUTRAL",
         morale: 9,
         general: "MONSTER",
@@ -123,6 +122,7 @@ class AnkhegEntry extends CreatureEntry<Ankheg> {
         stringRef: "monster.ankheg.weapon",
         equippedSlot: ["WEAPON1"],
         icon: MonsterItemIconEnum.Wolf,
+        natural: true,
         header: {
           type: ItemAbilityTypeEnum.Melee,
           diceThrown: 3,
@@ -130,55 +130,30 @@ class AnkhegEntry extends CreatureEntry<Ankheg> {
           damageType: AbilityDamageTypeEnum.Crushing,
           speed: 5,
           abilityflags: [ItemAbilityFlagEnum.AddStrengthBonus],
+          // acidic digestive enzymes
+          effects: [{ opcode: EffectTypeEnum.Damage, ...ENZYMES }],
         },
       },
-      grab: { rounds: 3 },
-      castSpells: [
-        {
-          spell: {
-            name: "monster.ankheg.digestiveEnzyme.name",
-            description: "monster.ankheg.digestiveEnzyme.description",
-            secondaryType: ItemAbilitySecondaryTypeEnum.OffensiveDamage,
-            headers: [
-              {
-                type: ItemAbilityTypeEnum.Melee,
-                range: 5,
-                effects: [
-                  {
-                    opcode: EffectTypeEnum.DisplayPortraitIcon,
-                    icon: PortraitIconEnum.Acid,
-                    duration: 4 * Durations.round,
-                  },
-                  ...effectFactory.repeatEffect(4, [
-                    {
-                      opcode: EffectTypeEnum.Damage,
-                      type: EffectDamageTypeEnum.Acid,
-                      diceThrown: 1,
-                      diceSize: 4,
-                    },
-                  ]),
-                  {
-                    opcode: EffectTypeEnum.ProtectionFromSpell,
-                    duration: 4 * Durations.round,
-                    timing: EffectTimingEnum.InstantLimited,
-                  },
-                ],
-              },
-            ],
-          },
-        },
-      ],
+      // a hit seizes the victim in the mandibles, crushed and dissolved every round it stays held
+      grab: {
+        trigger: "probability",
+        damagePerRound: [
+          { type: EffectDamageTypeEnum.Crushing, diceThrown: 3, diceSize: 6 },
+          ENZYMES,
+        ],
+        addStrengthBonus: true,
+      },
     });
     ankheg.setBehavior({
       abilities: { entries: [{ power: this.spell(Ids.Stream) }] },
     });
     ankheg.setAdjustments([
       { files: ["BDANKH01"], data: { level1: 10 } },
-      { files: ["L#MIMMI"], data: { level1: 12, xpv: 1200 } },
-      { files: ["OHDRANKH"], data: { level1: 15, xpv: 1500 } },
-      { files: ["L#NDC2"], data: { level1: 16, xpv: 1500 } },
-      { files: ["L#XZEANS"], data: { level1: 15, xpv: 2000, immunities: ["undead"] } },
-      { files: ["L#XZEANK"], data: { level1: 15, xpv: 2000, immunities: ["undead"] } },
+      { files: ["L#MIMMI"], data: { level1: 12 } },
+      { files: ["OHDRANKH"], data: { level1: 15 } },
+      { files: ["L#NDC2"], data: { level1: 16 } },
+      { files: ["L#XZEANS"], data: { level1: 15, immunities: ["undead"] } },
+      { files: ["L#XZEANK"], data: { level1: 15, immunities: ["undead"] } },
     ]);
     return ankheg;
   }

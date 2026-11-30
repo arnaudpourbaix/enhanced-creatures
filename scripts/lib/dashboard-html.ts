@@ -1,3 +1,13 @@
+import { ExperienceReportData } from "./experience-report";
+import { renderStrengthCard, StrengthRow } from "./strength-report";
+import {
+  AttackStrengthRow,
+  renderAttackStrengthCard,
+  renderUnsureWeaponsCard,
+  unsureWeapons,
+} from "./attack-strength-report";
+import { renderStrengthAuditCard, STRENGTH_AUDIT_STYLE, StrengthAuditRow } from "./strength-audit";
+import { EXPERIENCE_SCRIPT, EXPERIENCE_STYLE, renderExperienceTab } from "./experience-report-html";
 import {
   escapeHtml,
   renderStatsBody,
@@ -7,10 +17,10 @@ import {
 } from "./stats-report-html";
 
 // HTML rendering for scripts/dashboard.ts: a page of the mod docs (mod/docs/dashboard.html, shares
-// the site nav and main.css with the other docs pages; its own CSS + JS are inline) with three
-// tabs - Overview (creatures.csv and monster counts), Stats report (scripts/lib/stats-report-html.ts)
-// and Missing monsters (creatures.csv rows per missing, file-less or unvalidated MonsterEnum
-// member). The active tab is kept in the url hash. Content follows the OS light/dark preference.
+// the site nav and main.css with the other docs pages; its own CSS + JS are inline) with five
+// tabs - Overview (creatures.csv and monster counts), Stats report (scripts/lib/stats-report-html.ts),
+// Experience, Strength (2e strengths, strength on attacks and the weapons to review) and Missing
+// monsters (creatures.csv rows per missing, file-less or unvalidated MonsterEnum member). The active tab is kept in the url hash. Content follows the OS light/dark preference.
 
 /** creatures.csv rows grouped by MonsterId status. */
 export interface CsvSummary {
@@ -44,6 +54,13 @@ export interface DashboardData {
     unknown: MonsterRowCount[];
   };
   stats: StatsReportData;
+  experience: ExperienceReportData;
+  /** The 2e strengths recorded (Strength tab) */
+  strength: StrengthRow[];
+  /** Which attacks add strength, by edition (Strength tab) */
+  attackStrength: AttackStrengthRow[];
+  /** Strength damage against the game (Strength tab); gameRead false without a BG2 install */
+  strengthAudit: { rows: StrengthAuditRow[]; gameRead: boolean };
 }
 
 function pct(part: number, total: number): string {
@@ -82,7 +99,7 @@ function stackedBar(segments: Segment[]): string {
 }
 
 function renderOverview(d: DashboardData): string {
-  const { csv, monsters, stats } = d;
+  const { csv, monsters, stats, experience } = d;
   const missing = monsters.missing.length;
   const unvalidated = monsters.unvalidated.length;
   const noFiles = monsters.noFiles.length;
@@ -129,6 +146,15 @@ ${stat(stats.flagged.length, `of ${stats.monsters} monsters flagged`)}
 ${stat(new Set(stats.missing).size, "not compared")}
 </div>
 <p><a href="#stats">See stats report →</a></p>
+</section>
+<section class="card">
+<h2>Experience</h2>
+<div class="summary">
+${stat(experience.changed, "files whose XP changed", "good")}
+${stat(experience.lowered.length, "XP lowered", experience.lowered.length ? "warn" : "")}
+${stat(experience.conflicts.length, "base XP conflicts", experience.conflicts.length ? "bad" : "")}
+</div>
+<p><a href="#experience">See experience →</a></p>
 </section>`;
 }
 
@@ -280,7 +306,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
 `;
 
 const SCRIPT = `
-const tabs = ["overview", "stats", "missing"];
+const tabs = ["overview", "stats", "experience", "strength", "missing"];
 function showTab() {
   const hash = location.hash.slice(1);
   let current = tabs.includes(hash) ? hash : "overview";
@@ -301,7 +327,7 @@ const missingSearch = document.getElementById("missing-search");
 const hideEmpty = document.getElementById("missing-hide-empty");
 function filterCounts() {
   const q = missingSearch.value.trim().toLowerCase();
-  for (const row of document.querySelectorAll("table.counts tbody tr")) {
+  for (const row of document.querySelectorAll("#tab-missing table.counts tbody tr")) {
     const show = (!q || row.dataset.search.includes(q)) && !(hideEmpty.checked && row.dataset.rows === "0");
     row.classList.toggle("hidden", !show);
   }
@@ -313,14 +339,14 @@ for (const table of document.querySelectorAll("table.counts")) {
   for (const th of table.querySelectorAll("th[data-sort]")) {
     th.addEventListener("click", () => {
       const key = th.dataset.sort;
-      const asc = th.classList.contains("sorted") ? !th.classList.contains("asc") : key === "monster";
+      const asc = th.classList.contains("sorted") ? !th.classList.contains("asc") : key === "monster" || key === "file";
       table.querySelectorAll("th").forEach((h) => h.classList.remove("sorted", "asc"));
       th.classList.add("sorted");
       th.classList.toggle("asc", asc);
       const body = table.tBodies[0];
       const rows = [...body.rows].sort((a, b) => {
-        const diff = key === "monster"
-          ? a.dataset.monster.localeCompare(b.dataset.monster)
+        const diff = key === "monster" || key === "file"
+          ? a.dataset[key].localeCompare(b.dataset[key])
           : Number(a.dataset[key]) - Number(b.dataset[key]);
         return asc ? diff : -diff;
       });
@@ -344,7 +370,7 @@ export function renderDashboard(d: DashboardData): string {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <link href="main.css" rel="stylesheet" type="text/css">
-<style>${STATS_STYLE}${STYLE}</style>
+<style>${STATS_STYLE}${STYLE}${EXPERIENCE_STYLE}${STRENGTH_AUDIT_STYLE}</style>
 </head>
 <body>
 <header class="site-nav">
@@ -360,6 +386,8 @@ export function renderDashboard(d: DashboardData): string {
 <div class="tabs">
 <a href="#overview">Overview</a>
 <a href="#stats">Stats report<span class="badge">${d.stats.flagged.reduce((s, r) => s + r.flagged.length, 0)}</span></a>
+<a href="#experience">Experience<span class="badge">${d.experience.lowered.length}</span></a>
+<a href="#strength">Strength<span class="badge">${unsureWeapons(d.attackStrength).length}</span></a>
 <a href="#missing">Missing monsters<span class="badge">${d.monsters.missing.length}</span></a>
 </div>
 <span class="generated muted">Generated ${generated} UTC</span>
@@ -374,8 +402,15 @@ interesting to see what is done and what is coming. Terms such as <code>creature
 </aside>
 <section class="tab-panel" id="tab-overview"><div class="page">${renderOverview(d)}</div></section>
 <section class="tab-panel" id="tab-stats">${renderStatsBody(d.stats)}</section>
+<section class="tab-panel" id="tab-experience">${renderExperienceTab(d.experience)}</section>
+<section class="tab-panel" id="tab-strength"><div class="page">
+${renderStrengthAuditCard(d.strengthAudit.rows, d.strengthAudit.gameRead)}
+${renderUnsureWeaponsCard(d.attackStrength)}
+${renderAttackStrengthCard(d.attackStrength)}
+${renderStrengthCard(d.strength)}
+</div></section>
 <section class="tab-panel" id="tab-missing"><div class="page">${renderMissing(d)}</div></section>
-<script>${STATS_SCRIPT}${SCRIPT}</script>
+<script>${STATS_SCRIPT}${SCRIPT}${EXPERIENCE_SCRIPT}</script>
 </body>
 </html>
 `;

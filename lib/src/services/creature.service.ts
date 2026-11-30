@@ -1,7 +1,9 @@
 import figureSet from "figures";
+import { stableStringify } from "./utils/misc.func";
 import { SPELLS } from "../../config/spells/spell-database";
 import { getAllSpells } from "../model/spell-item/spell-reference";
-import { GLOBAL_CONFIG } from "../../config/generate";
+import { PLAYER_CONFIG } from "../../config/player-config";
+import { TPA_CONSTANTS } from "../../config/constants";
 import { CreatureAbility } from "../model/creature/ability";
 import { CreatureAdjustment } from "../model/creature/adjustment";
 import { CreatureFile, Game, gamesOverlap } from "../model/creature/game";
@@ -28,6 +30,7 @@ import { Actions } from "../model/script/actions";
 import { ItemAbilityLocationEnum, ProficiencyTypeEnum } from "../model/spell-item/effect.enums";
 import { Weapon } from "../model/spell-item/spell-item";
 import hitPointService from "./hit-point.service";
+import strengthEditionService, { naturalAttacksAddStrength } from "./strength-edition.service";
 import itemService from "./item.service";
 import kitService from "./kit.service";
 import logService from "./log.service";
@@ -41,6 +44,9 @@ import spellComboService from "./spell-combo.service";
 import { SpellCombo } from "../model/spell-item/spell-combo";
 import { KITS } from "../../config/kit-ability";
 import { WithRequired } from "../model/utility-types";
+
+/** The triggers an ability checks its spell is memorized with (see AbilityService) */
+const MEMORIZED_CHECKS = new Set(["HaveSpell", "HaveSpellRES"]);
 
 const ID_CAST_ACTION_NAMES = new Set(["Spell", "SpellNoDec", "ForceSpell", "ReallyForceSpell"]);
 type IdCastActionName = "Spell" | "SpellNoDec" | "ForceSpell" | "ReallyForceSpell";
@@ -67,12 +73,11 @@ const CSV_CHECK_META: Record<
 };
 
 const GENERIC_SCRIPTS_REMOVED = new Set(
-  [
-    ...GLOBAL_CONFIG.tpaConstants.genericScriptsToRemove,
-    ...GLOBAL_CONFIG.tpaConstants.genericScriptsToKeep,
-  ].map((s) => s.toUpperCase()),
+  [...TPA_CONSTANTS.genericScriptsToRemove, ...TPA_CONSTANTS.genericScriptsToKeep].map((s) =>
+    s.toUpperCase(),
+  ),
 );
-const GENERIC_SCRIPTS_REMOVED_RX = GLOBAL_CONFIG.tpaConstants.genericScriptsToRemoveRx;
+const GENERIC_SCRIPTS_REMOVED_RX = TPA_CONSTANTS.genericScriptsToRemoveRx;
 
 class CreatureService {
   check(creature: Creature) {
@@ -92,6 +97,7 @@ class CreatureService {
 
   checkData(p: { creature: Creature; base: BaseCreature; isAdjustment: boolean }): void {
     const data = p.base.data;
+    this.resolveExperience(data, p.isAdjustment);
     logService.log(
       `base files: ${JSON.stringify(
         p.isAdjustment ? (p.base as unknown as { files: string[] }).files : p.creature.fileNames,
@@ -114,6 +120,24 @@ class CreatureService {
       creature: p.creature,
       parent: p.isAdjustment ? p.creature.data : undefined,
     });
+    // after autoGenerate: the 2e to-hit correction applies to the generated THAC0
+    strengthEditionService.apply({
+      data,
+      parent: p.isAdjustment ? p.creature.data : undefined,
+      edition: PLAYER_CONFIG.strengthEdition,
+    });
+  }
+
+  /**
+   * A base creature plays its 2e book XP (xpv2e): it replaces an xpv a createFrom copy took from
+   * its source. Adjustment XP comes from the DMG formula (experience.service), never a book value.
+   */
+  private resolveExperience(data: Partial<CreatureData>, isAdjustment: boolean): void {
+    if (data.xpv2e === undefined) return;
+    if (isAdjustment) {
+      throw new Error(`xpv2e ${data.xpv2e} on an adjustment: only base creatures have a book XP`);
+    }
+    data.xpv = data.xpv2e;
   }
 
   checkWeapons(creature: Creature) {
@@ -244,7 +268,12 @@ class CreatureService {
         );
       }
     }
-    for (const resource of abilityResources) {
+    // an ability with memorizedSpellCheck false casts a spell it's never given on purpose (e.g. the
+    // sirine's Touch of Tranquility, scripted on charmed allies but never castable by a player)
+    const memorizedResources = new Set(
+      allAbilities.filter((a) => this.checksMemorized(a)).flatMap((a) => this.getAbilityCastFiles(a)),
+    );
+    for (const resource of memorizedResources) {
       if (memorizedFiles.has(resource)) continue;
       const spellName = spellService.getSpellName(resource);
       const spellText = spellName ? ` (${spellName})` : "";
@@ -258,7 +287,7 @@ class CreatureService {
     const seen = new Set<string>();
     for (const ability of creature.behavior.abilities) {
       const resolvedFile = this.getAbilityCastFiles(ability)[0];
-      const signature = this.stableStringify({
+      const signature = stableStringify({
         resource: resolvedFile,
         triggers: ability.triggers,
         targets: ability.targets,
@@ -270,7 +299,8 @@ class CreatureService {
         const spellText = spellName ? ` (${spellName})` : "";
         logService.error(
           `${translationService.from(creature.name)}: duplicate ability for '${ability.resource ?? ability.name}'${spellText} - the same spell and trigger context is listed twice.`,
-        );        continue;
+        );
+        continue;
       }
       seen.add(signature);
     }
@@ -332,6 +362,20 @@ class CreatureService {
     return ok;
   }
 
+  checkAdjustmentXp(creature: Creature): boolean {
+    let ok = true;
+    for (const adjustment of creature.adjustments) {
+      const xpv = adjustment.data.xpv;
+      if (xpv !== undefined && xpv !== 0) {
+        logService.error(
+          `${translationService.from(creature.name)}: adjustment for '${adjustment.files.join(", ")}' sets xpv ${xpv}; adjustment XP comes from the DMG formula (experience.service), only 0 is allowed.`,
+        );
+        ok = false;
+      }
+    }
+    return ok;
+  }
+
   private adjustmentHasUngatedEffects(a: CreatureAdjustment): boolean {
     const d = a.data;
     // `summon` is NOT in this list: weiduCreatureService.patchScripts gates a game-tagged summon
@@ -351,17 +395,9 @@ class CreatureService {
     /* eslint-enable @typescript-eslint/no-unnecessary-condition */
   }
 
-  private stableStringify(value: unknown): string {
-    return JSON.stringify(value, (_key: string, val: unknown) =>
-      val && typeof val === "object" && !Array.isArray(val)
-        ? Object.keys(val)
-            .sort((a, b) => a.localeCompare(b))
-            .reduce((sorted: Record<string, unknown>, k) => {
-              sorted[k] = (val as Record<string, unknown>)[k];
-              return sorted;
-            }, {})
-        : val,
-    );
+  /** Whether the ability only casts a memorized spell (memorizedSpellCheck, see AbilityService) */
+  checksMemorized(ability: CreatureAbility): boolean {
+    return ability.triggers.some((t) => "name" in t && MEMORIZED_CHECKS.has(t.name));
   }
 
   getAbilityCastFiles(ability: CreatureAbility): string[] {
@@ -479,6 +515,19 @@ class CreatureService {
       throw new Error(`strength not found in table: ${data.strength}/${exStrength}`);
     }
     return item;
+  }
+
+  /**
+   * Whether natural attacks (claws, bites, slams, a grip) add the strength damage bonus: not under
+   * the "3e+ weapons" strength edition, where only manufactured weapons do
+   */
+  naturalAttacksAddStrength(): boolean {
+    return naturalAttacksAddStrength(PLAYER_CONFIG.strengthEdition);
+  }
+
+  /** The strength damage bonus a natural attack adds by hand (an extra claw, a grip): 0 if none */
+  naturalStrengthDamage(data: Partial<CreatureData>): number {
+    return this.naturalAttacksAddStrength() ? this.getStrengthBonus(data).damage : 0;
   }
 
   // Melee THAC0 a player actually faces: the engine applies the strength to-hit bonus on top of
@@ -726,10 +775,18 @@ class CreatureService {
     for (const f of creature.files) {
       for (const row of monsterFilesService.getCreatureRows(f.name, f.game)) {
         const adjustments = this.adjustmentsForFile(creature, f.name, row.game);
+        // Removed items are handled, and so are items the definition equips again itself (e.g. a
+        // creature keeping its own better weapon in place of the base one).
+        const equipped = [
+          ...creature.data.items.equipped,
+          ...adjustments.flatMap((a) => a.data.items.equipped),
+        ];
         const removed = new Set(
-          [...creature.data.items.remove, ...adjustments.flatMap((a) => a.data.items.remove)].map(
-            (r) => r.toUpperCase(),
-          ),
+          [
+            ...creature.data.items.remove,
+            ...adjustments.flatMap((a) => a.data.items.remove),
+            ...equipped.map((e) => e.file),
+          ].map((r) => r.toUpperCase()),
         );
         // A `noWeapon` adjustment - or simply no adjustment/base data equipping anything in a
         // weapon1-weapon4 / shield slot for this file - deliberately leaves the creature wielding
@@ -737,10 +794,7 @@ class CreatureService {
         // not drift - don't warn.
         const noWeapon =
           adjustments.some((a) => a.noWeapon) ||
-          ![
-            ...creature.data.items.equipped,
-            ...adjustments.flatMap((a) => a.data.items.equipped),
-          ].some((it) => itemService.isEquippedWeapon(it));
+          !equipped.some((it) => itemService.isEquippedWeapon(it));
         const persisting = row.items.filter(
           (it) =>
             !removed.has(it.file.toUpperCase()) &&
@@ -820,10 +874,16 @@ class CreatureService {
     ) {
       return undefined;
     }
+    // A removed script is handled, and so is an edited one: the edit is the review of what of it
+    // stays (only edits that run on this row's game count).
+    const scripts = [creature.data.script, ...adjustments.map((a) => a.data.script)];
     const removed = new Set(
-      [...creature.data.script.remove, ...adjustments.flatMap((a) => a.data.script.remove)].map(
-        (s) => s.toUpperCase(),
-      ),
+      [
+        ...scripts.flatMap((s) => s.remove),
+        ...scripts.flatMap((s) =>
+          (s.edits ?? []).filter((e) => gamesOverlap(e.game, row.game)).flatMap((e) => e.files),
+        ),
+      ].map((s) => s.toUpperCase()),
     );
     const kept = row.scripts.filter((s) => {
       const v = s.value.toUpperCase();

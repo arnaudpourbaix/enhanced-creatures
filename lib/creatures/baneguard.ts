@@ -23,6 +23,7 @@ function blink(cre: Creature) {
     icon: SPELLS.Wizard.TeleportField.file,
     options: { renew: 14 },
     name: "monster.baneguard.ability.blink",
+    worthLevel: 3,
     role: "protection",
     id: Ids.Blink,
     memorizedCount: 1,
@@ -80,7 +81,7 @@ export function baneguard(entry: CreatureEntry<Creature>): Creature {
       charisma: 5,
       ac: 7,
       apr: 1, // 3 in vanilla
-      xpv: 975,
+      xpv2e: 975,
       alignment: "NEUTRAL_EVIL",
       morale: 12,
       general: "UNDEAD",

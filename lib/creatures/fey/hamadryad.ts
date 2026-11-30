@@ -2,6 +2,7 @@ import { GARGANTUAN_CREATURES, INCORPOREAL_CREATURES, NEW_CREATURES } from "../.
 import { SPELLS } from "../../config/spells/spell-database";
 import { BafExistingStringReference } from "../../config/stringRef";
 import actionFactory from "../../src/factories/action.factory";
+import effectFactory from "../../src/factories/effect.factory";
 import responseFactory from "../../src/factories/response.factory";
 import triggerFactory from "../../src/factories/trigger.factory";
 import { ScriptTarget } from "../../src/model/constants";
@@ -52,6 +53,7 @@ class HamadryadEntry extends CreatureEntry<Fey> {
     } satisfies BaseEffect;
     return this.addSpell({
       name: "monster.fey.ability.entangle.name",
+      worthLevel: 1,
       role: "disable",
       id: FeyIds.Entangle,
       description: "monster.fey.ability.entangle.description",
@@ -184,7 +186,7 @@ class HamadryadEntry extends CreatureEntry<Fey> {
         charisma: 18,
         ac: 6,
         apr: 1,
-        xpv: 1400,
+        xpv2e: 1400,
         alignment: "NEUTRAL",
         morale: 12,
         general: "HUMANOID",
@@ -232,13 +234,7 @@ class HamadryadEntry extends CreatureEntry<Fey> {
     });
     hamadryad.addTrait({
       immunities: ["entangle"],
-      effects: [
-        {
-          opcode: EffectTypeEnum.MagicResistanceModifier,
-          value: 75,
-          type: EffectStatisticModifierEnum.Set,
-        },
-      ],
+      effects: [effectFactory.magicResistance(75)],
     });
     hamadryad.setBehavior({
       restHeal: true,
@@ -274,7 +270,7 @@ class HamadryadEntry extends CreatureEntry<Fey> {
       },
       {
         files: ["WQXHAMA"],
-        data: { level1: 12, ac: -2, xpv: 3650 },
+        data: { level1: 12, ac: -2 },
       },
       {
         files: ["VAELASA"],

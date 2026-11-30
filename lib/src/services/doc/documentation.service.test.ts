@@ -34,6 +34,7 @@ interface DocumentationServicePrivate {
   fileIndex: FileIndexEntry[];
   replace(template: { text: string }, key: string, value: string | number | undefined): void;
   getResourceAbilities(creature: Creature): CreatureAbility[];
+  specializesBaseSpell(creature: Creature, file: string): boolean;
 }
 const service = documentationService as unknown as DocumentationServicePrivate;
 
@@ -125,6 +126,14 @@ describe("addCreature (Kit)", () => {
     documentationService.addCreature(creature);
     const html = service.monsters.at(-1) ?? "";
     expect(html).toContain('<div class="stat"><dt>Kit</dt><dd>Berserker</dd></div>');
+  });
+
+  it("omits the Kit stat when the kit is TRUECLASS (the engine's no-kit value)", () => {
+    const creature = fakeCreatureForAddCreature(false);
+    creature.data.kit = "TRUECLASS";
+    documentationService.addCreature(creature);
+    const html = service.monsters.at(-1) ?? "";
+    expect(html).not.toContain("Kit");
   });
 
   it("omits the Kit stat entirely when the creature has no kit", () => {
@@ -703,6 +712,9 @@ describe("entries", () => {
     "test.jujuZombie": "Juju Zombie",
     "test.ankheg": "Ankheg",
     "test.mummy": "Mummy",
+    "test.wolf": "Wolf",
+    "test.direWolf": "Dire Wolf",
+    "test.worg": "Worg",
     "doc.entry.zombie": "Zombie",
     "doc.entry.vampire": "Vampire",
   };
@@ -777,6 +789,36 @@ describe("entries", () => {
     expect(html.indexOf('id="e9"')).toBeLessThan(html.indexOf('id="m86"'));
     const sidebar = service.sidebar.join("");
     expect(sidebar.indexOf("#m1")).toBeLessThan(sidebar.indexOf('href="#e9">Zombie'));
+  });
+
+  it("lists grouped entries under a sidebar sub-category, the base name first", () => {
+    const wolf = (id: number, name: string, entry: EntryEnum) =>
+      documentationService.addGroup(group([member(id, name, { entry })]));
+    wolf(83, "test.direWolf", EntryEnum.DireWolf);
+    wolf(82, "test.wolf", EntryEnum.Wolf);
+    documentationService.addGroup(group([member(1, "test.ankheg")]));
+    documentationService.addGroup(group([member(2, "test.worg", { entry: EntryEnum.Worg })]));
+    service.renderEntries();
+
+    expect(service.sidebar).toHaveLength(3);
+    const [ankheg, wolves, worg] = service.sidebar;
+    expect(ankheg).toContain("#m1");
+    expect(wolves).toMatch(/^<li class="sidebar-group"><details><summary>Wolf/);
+    expect(wolves).toContain('<span class="group-count">2</span>');
+    expect(wolves.indexOf("#m82")).toBeLessThan(wolves.indexOf("#m83"));
+    expect(worg).toContain("#m2");
+    const html = service.monsters.join("");
+    expect(html.indexOf('id="m82"')).toBeLessThan(html.indexOf('id="m83"'));
+    expect(html.indexOf('id="m83"')).toBeLessThan(html.indexOf('id="m2"'));
+  });
+
+  it("keeps a group left with a single entry as a plain link", () => {
+    documentationService.addGroup(
+      group([member(83, "test.direWolf", { entry: EntryEnum.DireWolf })]),
+    );
+    service.renderEntries();
+
+    expect(service.sidebar.join("")).not.toContain("sidebar-group");
   });
 
   it("puts common parts in the entry box and omits them from member cards", () => {
@@ -1307,6 +1349,21 @@ describe("getSpellQuantity", () => {
 
   it("returns 'every N rounds' for a renew value above 1", () => {
     expect(documentationService.getSpellQuantity(3, 5)).toBe("every 5 rounds");
+    expect(documentationService.getSpellQuantity(3, 45)).toBe("every 45 rounds");
+  });
+
+  it("rounds a fractional renew value to whole rounds", () => {
+    expect(documentationService.getSpellQuantity(3, 4.6)).toBe("every 5 rounds");
+  });
+
+  it("shows turns for a multiple of 10 rounds", () => {
+    expect(documentationService.getSpellQuantity(3, 10)).toBe("every turn");
+    expect(documentationService.getSpellQuantity(3, 30)).toBe("every 3 turns");
+  });
+
+  it("rounds to the nearest turn from 50 rounds", () => {
+    expect(documentationService.getSpellQuantity(3, 51)).toBe("every 5 turns");
+    expect(documentationService.getSpellQuantity(3, 166.66666666666666)).toBe("every 17 turns");
   });
 });
 
@@ -1346,6 +1403,34 @@ describe("getResourceAbilities (private)", () => {
       "JABAT",
       "JAWOLF",
     ]);
+  });
+});
+
+describe("specializesBaseSpell (private)", () => {
+  const originalSpells = State.spells;
+  beforeEach(() => {
+    State.spells = [
+      { file: "JABASE" },
+      { file: "JAOWN", specializes: "JABASE" },
+    ] as unknown as typeof State.spells;
+  });
+  afterEach(() => {
+    State.spells = originalSpells;
+  });
+
+  it("is true for a variant's version of a power the base memorizes", () => {
+    const creature = fakeCreatureForSpells({}, { memorized: [{ file: "JABASE" }] });
+    expect(service.specializesBaseSpell(creature, "JAOWN")).toBe(true);
+  });
+
+  it("is false when the base doesn't memorize the specialized power", () => {
+    const creature = fakeCreatureForSpells({}, { memorized: [] });
+    expect(service.specializesBaseSpell(creature, "JAOWN")).toBe(false);
+  });
+
+  it("is false for a spell specializing nothing", () => {
+    const creature = fakeCreatureForSpells({}, { memorized: [{ file: "JABASE" }] });
+    expect(service.specializesBaseSpell(creature, "JABASE")).toBe(false);
   });
 });
 
@@ -1447,6 +1532,21 @@ describe("getCreatureSpell", () => {
 
     expect(html).toBe('<div class="ability-entry"><h5>Test Spell (3/day)</h5></div>');
     expect(html).not.toContain("trait-link");
+  });
+
+  it("shows the spell's docUsage in place of its renewal (a leap only from hiding)", () => {
+    const name = translationService.addCustomTranslation(["Test Leap"]);
+    const docUsage = translationService.addCustomTranslation(["from hiding"]);
+    State.spells = [
+      { file: "SPPR101", doc: "name", name, docUsage, options: { renew: 2 } },
+    ] as unknown as typeof State.spells;
+    const html = documentationService.getCreatureSpell(
+      fakeAbility("SPPR101"),
+      [{ file: "SPPR101", memorizedCount: 1 }],
+      "m1-ability-0",
+    );
+
+    expect(html).toBe('<div class="ability-entry"><h5>Test Leap (from hiding)</h5></div>');
   });
 });
 

@@ -11,7 +11,10 @@ export type SpellProtectionName =
   | "ANYONE"
   | "NOT_MALE_HUMANOID"
   | "DEATH_IMMUNITY"
-  | "UNDEAD_OR_GOLEM";
+  | "UNDEAD_OR_GOLEM"
+  | "HELD"
+  | "STRENGTH_EQUAL"
+  | "NOT_CHARMED";
 
 /**
  * If value is not set, it will generate -1
@@ -40,6 +43,24 @@ export const SPELL_PROTECTIONS: SpellProtection[] = [
     stat: SpellProtectionStat.Class,
     value: "CLERIC_ALL",
     relation: SpellProtectionRelation.Equal,
+  },
+  {
+    name: "HELD",
+    stat: "HELD",
+    value: 1,
+    relation: SpellProtectionRelation.GreaterOrEqual,
+  },
+  // the value is the effect's: one row for every Strength (a grab's Strength check)
+  {
+    name: "STRENGTH_EQUAL",
+    stat: "STR",
+    relation: SpellProtectionRelation.Equal,
+  },
+  {
+    name: "NOT_CHARMED",
+    stat: SpellProtectionStat.State,
+    value: "STATE_CHARMED",
+    relation: SpellProtectionRelation.BinaryNotMatch,
   },
   {
     name: "DEATH_IMMUNITY",

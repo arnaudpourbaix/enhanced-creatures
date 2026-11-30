@@ -8,10 +8,13 @@ import { KIN_FOLDERS, KinEnum } from "../../creatures/kin";
 import { kinFactories } from "../../creatures/kins";
 import { MonsterEnum } from "../../creatures/monster";
 import { ABILITY_PRESETS } from "../../config/ability-presets";
-import { SPELL_COMBOS } from "../../config/spells/spell-combos";
+import { COMBOS, SPELL_COMBOS } from "../../config/spells/spell-combos";
 import { SPELLS } from "../../config/spells/spell-database";
+import { Spellbooks } from "../../config/spellbooks/spellbook";
+import { SpellBook, spellBookVariants } from "../model/spell-item/spellbook";
+import { spellSequencer } from "../model/spell-item/spell-combo";
 import { Creature } from "../model/creature/creature";
-import { SpellTypeEnum } from "../model/spell-item/effect.enums";
+import { ItemAbilityPrimaryTypeEnum, SpellTypeEnum } from "../model/spell-item/effect.enums";
 import { SpellReference } from "../model/spell-item/spell-reference";
 import { CreatureEntry } from "../model/creature/entry";
 import { CreatureKin } from "../model/creature/kin";
@@ -22,6 +25,7 @@ import logService from "./log.service";
 import spellComboService from "./spell-combo.service";
 import mainService from "./main.service";
 import stateService from "./state.service";
+import translationService from "./translation.service";
 import weiduCreatureService from "./weidu/weidu-creature.service";
 
 // Several tests below spy on logService.log without restoring it themselves, relying on getting a
@@ -67,7 +71,111 @@ describe("checkSpellCombos", () => {
   it("accepts the registry", () => {
     expect(() => mainService.checkSpellCombos()).not.toThrow();
   });
+});
 
+describe("checkSpellbooks", () => {
+  const w = SPELLS.Wizard;
+  const books = [...Spellbooks];
+  const level = (n: number, base: SpellReference[]) => ({
+    level: n,
+    base,
+    additionnals: [],
+    repeat: [],
+  });
+  /** Leaves `book` as the only spellbook, so the real ones can't fail the test. */
+  const onlyBook = (book: Partial<SpellBook>) =>
+    Spellbooks.splice(0, Spellbooks.length, { name: "TestBook" as never, values: [], ...book });
+
+  beforeEach(() => vi.spyOn(logService, "section").mockImplementation(() => {}));
+  afterEach(() => {
+    Spellbooks.splice(0, Spellbooks.length, ...books);
+    vi.restoreAllMocks();
+  });
+
+  it("accepts the spellbooks", () => {
+    expect(() => mainService.checkSpellbooks()).not.toThrow();
+  });
+
+  it("rejects a spell listed under another level", () => {
+    onlyBook({ values: [level(1, [w.MagicMissiles]), level(9, [w.MagicMissiles])] });
+    expect(() => mainService.checkSpellbooks()).toThrow(
+      `Spellbook "TestBook" lists ${w.MagicMissiles.file} (level 1) in its level 9 spells.`,
+    );
+  });
+
+  it("checks explicit mod variants too", () => {
+    onlyBook({
+      values: [level(1, [w.MagicMissiles])],
+      variants: [{ mod: "FaithsAndPowers", values: [level(2, [w.MagicMissiles])] }],
+    });
+    expect(() => mainService.checkSpellbooks()).toThrow(
+      `Spellbook "TestBook" (FaithsAndPowers variant) lists ${w.MagicMissiles.file} (level 1) in its level 2 spells.`,
+    );
+  });
+
+  it("accepts a specialist's book without opposed spells", () => {
+    onlyBook({
+      specialization: ItemAbilityPrimaryTypeEnum.Necromancer,
+      values: [level(1, [w.MagicMissiles, w.LarlochMinorDrain])],
+    });
+    expect(() => mainService.checkSpellbooks()).not.toThrow();
+  });
+
+  it("rejects a spell of a school opposed to the specialization", () => {
+    onlyBook({
+      specialization: ItemAbilityPrimaryTypeEnum.Necromancer,
+      values: [level(2, [w.MirrorImages])],
+    });
+    expect(() => mainService.checkSpellbooks()).toThrow(
+      `Spellbook "TestBook" (Necromancer) lists MirrorImages (${w.MirrorImages.file}), of the opposed school Illusionist, in its level 2 base.`,
+    );
+  });
+
+  it("leaves out a level spell whose fallback is opposed, with a warning", () => {
+    const warn = vi.spyOn(logService, "warn").mockImplementation(() => {});
+    // Mordenkainen's Force Missiles falls back to Confusion (enchantment) without spell mods
+    const book: SpellBook = {
+      name: "TestBook" as never,
+      specialization: ItemAbilityPrimaryTypeEnum.Necromancer,
+      values: [level(4, [w.MordenkainenForceMissiles, w.IceStorm])],
+    };
+    onlyBook(book);
+    expect(() => mainService.checkSpellbooks()).not.toThrow();
+    const files = (mod: string) =>
+      spellBookVariants(book)
+        .find((v) => v.mod === mod)
+        ?.values[0].base.map((s) => s.file);
+    expect(files("AllSpellMods")).toEqual([w.MordenkainenForceMissiles.file, w.IceStorm.file]);
+    expect(files("Vanilla")).toEqual([w.IceStorm.file]);
+    expect(warn).toHaveBeenCalledWith(
+      `Spellbook "TestBook" (Necromancer): MordenkainenForceMissiles (${w.MordenkainenForceMissiles.file}) falls back to Confusion (${w.Confusion.file}) under Vanilla, of the opposed school Enchanter: left out of its spells.`,
+    );
+  });
+
+  it("leaves out a combo whose fallback is opposed, with a warning", () => {
+    const warn = vi.spyOn(logService, "warn").mockImplementation(() => {});
+    onlyBook({
+      specialization: ItemAbilityPrimaryTypeEnum.Necromancer,
+      spellSequencers: [
+        {
+          ...spellSequencer([w.MordenkainenForceMissiles, w.IceStorm, w.IceStorm]),
+          key: "TestForceMissiles",
+        },
+      ],
+    });
+    expect(() => mainService.checkSpellbooks()).not.toThrow();
+    expect(warn).toHaveBeenCalledWith(
+      `Spellbook "TestBook" (Necromancer): MordenkainenForceMissiles (${w.MordenkainenForceMissiles.file}) falls back to Confusion (${w.Confusion.file}) under Vanilla, of the opposed school Enchanter: its spellSequencer TestForceMissiles is left out.`,
+    );
+  });
+
+  it("rejects a combo holding an opposed spell", () => {
+    onlyBook({
+      specialization: ItemAbilityPrimaryTypeEnum.Necromancer,
+      minorSequencers: [COMBOS.MinorSequencers.MirrorBlur],
+    });
+    expect(() => mainService.checkSpellbooks()).toThrow(`in its minorSequencer MirrorBlur.`);
+  });
 });
 
 describe("checkSpellProfiles", () => {
@@ -151,6 +259,31 @@ describe("generateCreature", () => {
 
     expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining("weidu boom"));
     expect(creature.valid).toBe(false);
+  });
+});
+
+describe("checkPowerLevels", () => {
+  afterEach(() => {
+    State.spells = [];
+  });
+
+  it("logs an error for a created innate spell with neither a power level nor a tag", () => {
+    const errorSpy = vi.spyOn(logService, "error").mockImplementation(() => {});
+    vi.spyOn(translationService, "from").mockReturnValue("Leap");
+    const innate = {
+      type: SpellTypeEnum.Innate,
+      level: 1,
+      effects: [],
+      headers: [],
+      effectFiles: [],
+    };
+    State.spells = [
+      { ...innate, file: "LEAP", name: "monster.cat.ability.leap.name" },
+      { ...innate, file: "CHARM", worthLevel: 5 },
+    ] as never;
+    mainService.checkPowerLevels();
+    expect(errorSpy).toHaveBeenCalledTimes(1);
+    expect(errorSpy.mock.calls[0][0]).toMatch(/LEAP \(Leap\) needs a power level/);
   });
 });
 

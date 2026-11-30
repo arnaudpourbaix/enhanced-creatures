@@ -143,6 +143,7 @@ function createAnimateDead(cre: Creature) {
   }));
   return cre.addSpell({
     name: "monster.zombie.ability.animateDead.name",
+    worthLevel: 7, // save vs death or slain: Finger of Death
     role: "summon",
     description: "monster.zombie.ability.animateDead.description",
     id: Ids.ZombieAnimateDead,
@@ -179,6 +180,7 @@ function createStenchOfDecay(cre: Creature) {
   const dispelResistance = EffectDispelResistanceEnum.NaturalNonMagical;
   return cre.addSpell({
     name: "monster.zombie.ability.stenchOfDecay.name",
+    xpAbility: "specialAttack",
     description: "monster.zombie.ability.stenchOfDecay.description",
     id: Ids.ZombieStenchOfDecay,
     memorizedCount: 1,
@@ -274,6 +276,8 @@ function createOdorOfDeath(cre: Creature) {
   });
   return cre.addSpell({
     name: "monster.zombie.ability.odorOfDeath.name",
+    // One aura with random outcomes (weakness, disease, nausea, death): counts once, as a whole
+    xpAbility: "specialMagicalAttack",
     description: "monster.zombie.ability.odorOfDeath.description",
     id: Ids.ZombieOdorOfDeath,
     memorizedCount: 1,
@@ -585,7 +589,7 @@ export function zombie(entry: CreatureEntry<Creature>): Creature {
       charisma: 5,
       ac: 8,
       apr: 1,
-      xpv: 65,
+      xpv2e: 65,
       alignment: "NEUTRAL",
       morale: 15,
       general: "UNDEAD",
@@ -596,7 +600,18 @@ export function zombie(entry: CreatureEntry<Creature>): Creature {
       movement: 6,
       immunities: ["undead"],
       items: {
-        remove: ["ring94", "ring95", "b1-8", "immune1", "b3-12", "ghast1"],
+        remove: [
+          "ring94",
+          "ring95",
+          "b1-8",
+          "immune1",
+          "b3-12",
+          "ghast1",
+          "S1-8",
+          "B2-16",
+          "HELMNOAN",
+          "CBB1-8",
+        ],
       },
     },
   });
@@ -607,7 +622,10 @@ export function zombie(entry: CreatureEntry<Creature>): Creature {
     diceThrown: 1,
     diceSize: 8,
   });
-  zombie.setAdjustments([{ files: ["L#DEERZO"], data: { apr: 2 } }]);
+  zombie.setAdjustments([
+    { files: ["L#DEERZO"], data: { apr: 2 } },
+    { files: ["L#RVBBBH"], data: { level1: 9 } },
+  ]);
   return zombie;
 }
 
@@ -623,10 +641,12 @@ export function jujuZombie(entry: CreatureEntry<Creature>): Creature {
     thac0: 15,
     intelligence: 6,
     strength: 20,
+    // no strength bonus in 2e: its fists are the whole hit
+    strength2e: { source: "MM ju-ju zombie: damage 3-12, no strength" },
     dexterity: 16,
     movement: 9,
     ac: 6,
-    xpv: 975,
+    xpv2e: 975,
     alignment: "NEUTRAL_EVIL",
   });
   juju.addTrait({
@@ -657,7 +677,10 @@ export function jujuZombie(entry: CreatureEntry<Creature>): Creature {
         apr: 2,
       },
     },
-    { files: ["ESXSERM"], data: { level1: 15, apr: 3, ac: -2, xpv: 2250 } },
+    { files: ["ESXSERM"], data: { level1: 15, apr: 3, ac: -2 } },
+    { files: ["AC#W80BR"], data: { level1: 6 } },
+    { files: ["L#RVZOMB"], data: { level1: 7 } },
+    { files: ["LESTER"], data: { level1: 20 } },
   ]);
   juju.turnAs = "spectre";
   return juju;
@@ -676,7 +699,7 @@ export function zombieLord(entry: CreatureEntry<Creature>): Creature {
     intelligence: 9,
     alignment: "NEUTRAL_EVIL",
     ac: 6,
-    xpv: 650,
+    xpv2e: 650,
     morale: 9,
     apr: 2,
   });
@@ -710,7 +733,7 @@ export function seaZombie(entry: CreatureEntry<Creature>): Creature {
     intelligence: 6,
     alignment: "CHAOTIC_EVIL",
     ac: 7,
-    xpv: 420,
+    xpv2e: 420,
     morale: 19,
     items: {
       remove: ["zomsea", "SAHZOM01"],
@@ -763,7 +786,7 @@ function seaZombieLordVariant(base: Creature, entry: CreatureEntry<Creature>): V
       },
     },
     files: ["SAHZOM01"],
-    adjust: [{ files: ["SAHZOM01"], data: { level1: 12, ac: -3, xpv: 2000, apr: 3 } }],
+    adjust: [{ files: ["SAHZOM01"], data: { level1: 12, ac: -3, apr: 3 } }],
   });
 }
 
@@ -777,7 +800,7 @@ export function zombieMonster(entry: CreatureEntry<Creature>): Creature {
     level1: 6,
     movement: 9,
     ac: 6,
-    xpv: 650,
+    xpv2e: 650,
     size: { value: "Large", tall: true, long: false },
   });
   createClaws(monster, {

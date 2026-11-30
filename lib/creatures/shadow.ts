@@ -1,4 +1,6 @@
+import { AT_WILL } from "../config/common";
 import { EXISTING_ITEMS } from "../config/item";
+import { SPELLS } from "../config/spells/spell-database";
 import { JEWEL_SLOTS } from "../src/model/creature/item";
 import { EffectTypeEnum } from "../src/model/spell-item/effect.type";
 import { MonsterEnum } from "./monster";
@@ -24,7 +26,7 @@ export function shadow(entry: CreatureEntry<Creature>): Creature {
       charisma: 8,
       ac: 7,
       apr: 1,
-      xpv: 420,
+      xpv2e: 420,
       alignment: "CHAOTIC_EVIL",
       morale: 20,
       general: "MONSTER",
@@ -82,13 +84,34 @@ export function shadow(entry: CreatureEntry<Creature>): Creature {
     },
     {
       files: ["BDSHAD02", "L#GNOAL", "L#GNOEN"],
-      data: { level1: 5, xpv: 650, strength: 18 },
+      data: { level1: 5, strength: 18 },
     },
   ]);
+  shadowedSoul(shadow);
   shadow.setBehavior({
     restHeal: true,
   });
   return shadow;
+}
+
+/**
+ * SoD's Shadowed Soul: a shadow at the game's 7 HD (keeping its THAC0 13). Not a PnP monster, so
+ * it keeps its two SoD powers, the game's own spells, cast by our script instead of its BDSHSOUL.
+ */
+function shadowedSoul(shadow: Creature) {
+  shadow.variant("Shadowed Soul", {
+    files: ["BDSHSOUL"],
+    data: {
+      level1: 7,
+      script: { remove: ["BDSHSOUL"] },
+      spells: {
+        memorized: [
+          { file: SPELLS.Innate.ShadowedSoulDrainLife.file, memorizedCount: AT_WILL },
+          { file: SPELLS.Innate.ShadowedSoulShadowPact.file, memorizedCount: AT_WILL },
+        ],
+      },
+    },
+  });
 }
 
 export function greaterShadow(entry: CreatureEntry<Creature>): Creature {
@@ -105,7 +128,7 @@ export function greaterShadow(entry: CreatureEntry<Creature>): Creature {
     level1: 8,
     bonusHp: 8,
     apr: 8,
-    xpv: 3000,
+    xpv2e: 3000,
     animation: "SHADOW_LARGE",
     items: {
       remove: ["BDSHADGR", "BDSPECTQ", "BDSHADGA"],
@@ -132,7 +155,7 @@ export function greaterShadow5e(entry: CreatureEntry<Creature>): Creature {
       charisma: 12,
       ac: 7,
       apr: 1,
-      xpv: 3000,
+      xpv2e: 3000,
       alignment: "CHAOTIC_EVIL",
       morale: 20,
       general: "MONSTER",

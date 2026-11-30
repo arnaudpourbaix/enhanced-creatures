@@ -21,6 +21,11 @@ const TWO_STAR_CAP_PROFICIENCY_TYPES = new Set<ProficiencyTypeEnum>([
   ProficiencyTypeEnum.PROFICIENCYSINGLEWEAPON,
 ]);
 
+// The kit as the docs show it: TRUECLASS is the engine's "no kit" value, so it is hidden.
+export function documentedKit(kit: KitIdentifier | undefined): KitIdentifier | undefined {
+  return kit === "TRUECLASS" ? undefined : kit;
+}
+
 export interface AdjustmentField<T> {
   value: T;
   changed: boolean;
@@ -104,6 +109,14 @@ class AdjustmentService {
     return this.buildEffectiveForScope(creature, file, game, matching);
   }
 
+  /**
+   * The base creature's documented stats, with no adjustment folded in - what
+   * `getEffectiveForGame` returns for a file no adjustment covers.
+   */
+  getBaseEffective(creature: Creature): EffectiveAdjustment {
+    return { ...this.buildEffectiveForScope(creature, "", undefined, []), files: [] };
+  }
+
   private getAllFiles(adjustments: CreatureAdjustment[]): string[] {
     const seen = new Set<string>();
     const result: string[] = [];
@@ -117,6 +130,17 @@ class AdjustmentService {
     return result;
   }
 
+  /**
+   * The game scopes a file's adjustments split it into: one per game its adjustments are tagged
+   * for, else a single `undefined` scope (see getEffectiveDataForFile).
+   */
+  getGameScopes(creature: Creature, file: string): (Game | undefined)[] {
+    const taggedGames = [
+      ...new Set(creature.adjustments.filter((a) => a.files.includes(file)).map((a) => a.game)),
+    ].filter((g): g is Game => g !== undefined);
+    return taggedGames.length ? taggedGames : [undefined];
+  }
+
   // A file whose adjustments target more than one game (e.g. GORF: a bg1 lieutenant and a weaker
   // bg2 "Squisher") can never be folded into a single coherent creature - the two games never run
   // together. Split such a file into one effective per game scope, folding the game-agnostic
@@ -124,11 +148,7 @@ class AdjustmentService {
   // scope-less effective, exactly as before.
   private getEffectiveDataForFile(creature: Creature, file: string): EffectiveAdjustment[] {
     const all = creature.adjustments.filter((a) => a.files.includes(file));
-    const taggedGames = [...new Set(all.map((a) => a.game))].filter(
-      (g): g is Game => g !== undefined,
-    );
-    const scopes: (Game | undefined)[] = taggedGames.length ? taggedGames : [undefined];
-    return scopes.map((game) =>
+    return this.getGameScopes(creature, file).map((game) =>
       this.buildEffectiveForScope(
         creature,
         file,
@@ -238,8 +258,8 @@ class AdjustmentService {
         base.hideShadow,
       ),
       kit: this.field(
-        this.lastDefined(matching, (d) => d.kit),
-        base.kit,
+        documentedKit(this.lastDefined(matching, (d) => d.kit) ?? base.kit),
+        documentedKit(base.kit),
       ),
       immunities: this.getImmunities(matching, base),
       memorized: this.getMemorized(matching, base),

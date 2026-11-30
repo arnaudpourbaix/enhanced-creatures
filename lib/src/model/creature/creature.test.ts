@@ -1,15 +1,33 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from "vitest";
 import { MonsterItemIconEnum } from "../../../config/item";
 import poisonService from "../../services/effects/poison.service";
 import {
   AbilityDamageTypeEnum,
+  EffectTargetEnum,
+  EffectTimingEnum,
   ItemAbilityFlagEnum,
   ItemAbilityTypeEnum,
 } from "../spell-item/effect.enums";
+import { EffectTypeEnum } from "../spell-item/effect.type";
 import { Weapon, WeaponCastSpell } from "../spell-item/spell-item";
 import { MainCreatureData } from "./data";
 import { Creature } from "./creature";
 import { CreatureGrabConfig } from "./grab";
+import { JEWEL_SLOTS } from "./item";
+import { CreatureKin } from "./kin";
+import { KinEnum } from "../../../creatures/kin";
+import { State } from "../../state";
+import type { ImmunityConfig } from "../final/immunity";
+import { PLAYER_CONFIG } from "../../../config/player-config";
+
+// Natural attacks add strength unless the edition is "3e+ weapons": these tests play "3e+"
+const edition = PLAYER_CONFIG.strengthEdition;
+beforeAll(() => {
+  PLAYER_CONFIG.strengthEdition = "3e+";
+});
+afterAll(() => {
+  PLAYER_CONFIG.strengthEdition = edition;
+});
 
 function fakeCreature(): Creature {
   const creature = new Creature(1);
@@ -119,6 +137,7 @@ describe("addNaturalWeapon", () => {
     expect(weapon.header.damageType).toBe(AbilityDamageTypeEnum.Piercing);
     expect(weapon.header.type).toBe(ItemAbilityTypeEnum.Melee);
     expect(weapon.header.abilityflags).toContain(ItemAbilityFlagEnum.AddStrengthBonus);
+    expect(weapon.natural).toBe(true);
     expect(weapon.header.speed).toBe(3);
     expect(weapon.header.diceThrown).toBe(1);
     expect(weapon.header.diceSize).toBe(6);
@@ -202,5 +221,109 @@ describe("addNaturalWeapon", () => {
       animationSwing,
       damageBonus: 4,
     });
+  });
+});
+
+describe("addTraitEffects", () => {
+  const regeneration = {
+    opcode: EffectTypeEnum.Regeneration,
+    amount: 1,
+  } as const;
+  const contingency = { opcode: EffectTypeEnum.PlaySound, resource: "EFF_P11" } as const;
+  const traitOf = (creature: Creature) => creature.items.find((i) => i.trait);
+  const named = () => Object.assign(fakeCreature(), { name: "monster.ankheg.name" as const });
+
+  it("adds to an existing trait", () => {
+    const creature = named();
+    creature.addTrait({ effects: [regeneration] });
+    creature.addTraitEffects([contingency]);
+    expect(traitOf(creature)?.effects.map((e) => e.opcode)).toEqual([
+      EffectTypeEnum.Regeneration,
+      EffectTypeEnum.PlaySound,
+    ]);
+    expect(traitOf(creature)?.effects[1]).toMatchObject({
+      timing: EffectTimingEnum.InstantWhileEquipped,
+      target: EffectTargetEnum.Self,
+    });
+  });
+
+  it("keeps them for a trait added later", () => {
+    const creature = named();
+    creature.addTraitEffects([contingency]);
+    expect(traitOf(creature)).toBeUndefined();
+    creature.addTrait({ effects: [regeneration] });
+    expect(traitOf(creature)?.effects.map((e) => e.opcode)).toEqual([
+      EffectTypeEnum.PlaySound,
+      EffectTypeEnum.Regeneration,
+    ]);
+    creature.finalizeTrait();
+    expect(creature.items.filter((i) => i.trait)).toHaveLength(1);
+  });
+
+  it("creates the trait at the end of the build when the entry adds none", () => {
+    const creature = named();
+    creature.finalizeTrait();
+    expect(traitOf(creature)).toBeUndefined();
+    creature.addTraitEffects([contingency]);
+    creature.finalizeTrait();
+    expect(traitOf(creature)?.effects.map((e) => e.opcode)).toEqual([EffectTypeEnum.PlaySound]);
+  });
+});
+
+describe("shared traits", () => {
+  class TestKin extends CreatureKin {}
+  const named = () => Object.assign(fakeCreature(), { name: "monster.ankheg.name" as const });
+
+  it("counts a shared trait it equips, and its own trait never overrides it", () => {
+    const saved = State.immunities;
+    State.immunities = [
+      { name: "acid", immunities: [] },
+      { name: "cloudSpells", immunities: [] },
+    ] as unknown as ImmunityConfig[];
+    onTestFinished(() => {
+      State.immunities = saved;
+    });
+    const shared = new TestKin(KinEnum.Fey).addSharedTrait({
+      name: "monster.ankheg.name",
+      immunities: ["cloudSpells"],
+    });
+    const creature = named();
+    creature.data.immunities = [];
+    creature.data.items.equipped.push({ file: shared.file, slot: JEWEL_SLOTS });
+    creature.addTrait({ immunities: ["acid"] });
+    expect(creature.data.items.equipped.map((e) => e.file)).toContain(shared.file);
+    expect(creature.traits).toContain(shared);
+    expect(creature.hasImmunity("cloudSpells")).toBe(true);
+    expect(creature.hasImmunity("acid")).toBe(true);
+  });
+});
+
+describe("wieldsGrab", () => {
+  const grabber = () => {
+    const creature = fakeCreature();
+    creature.adjustments = [];
+    const weapon = creature.addWeapon({
+      weapon: { equippedSlot: [], header: { type: ItemAbilityTypeEnum.Melee, effects: [] } },
+    });
+    weapon.grab = true;
+    return { creature, weapon };
+  };
+
+  it("is false when the grabbing weapon isn't equipped", () => {
+    expect(grabber().creature.wieldsGrab()).toBe(false);
+  });
+
+  it("is true when the base or one of its adjustments equips it", () => {
+    const base = grabber();
+    base.weapon.equippedSlot = ["WEAPON1"];
+    expect(base.creature.wieldsGrab()).toBe(true);
+    const adjusted = grabber();
+    adjusted.creature.adjustments = [
+      {
+        files: ["X"],
+        data: { items: { equipped: [{ file: adjusted.weapon.file, slot: "SHIELD" }] } },
+      },
+    ] as unknown as Creature["adjustments"];
+    expect(adjusted.creature.wieldsGrab()).toBe(true);
   });
 });

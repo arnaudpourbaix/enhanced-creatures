@@ -1,4 +1,4 @@
-import { GLOBAL_CONFIG } from "../../../config/generate";
+import { BUILD_CONFIG } from "../../../config/build-config";
 import {
   DEFAULT_STATUS_ORDER,
   TARGET_LISTS,
@@ -8,7 +8,6 @@ import { TargetListName, TargetStatusName } from "../../../config/target/target-
 import triggerFactory from "../../factories/trigger.factory";
 import { PartialCreatureAttack } from "../../model/creature/attack";
 import { Creature } from "../../model/creature/creature";
-import { GRAB_DEFAULT_CONFIG } from "../../model/creature/grab";
 import { AlignIdentifier } from "../../model/ids/align";
 import { AllegianceIdentifier } from "../../model/ids/allegiance";
 import { ClassIdentifier } from "../../model/ids/class";
@@ -62,7 +61,7 @@ class TargetService {
   } {
     try {
       const result = this.getList(target as TargetListName);
-      if (randomOrder && GLOBAL_CONFIG.enableRandomTargetOrder) {
+      if (randomOrder && BUILD_CONFIG.enableRandomTargetOrder) {
         result.targets = utils.shuffleArray(result.targets);
       }
       if (limit) result.targets = result.targets.slice(0, limit);
@@ -182,8 +181,8 @@ class TargetService {
     const allStatus = DEFAULT_STATUS_ORDER.filter((status) => {
       const statusDetails = this.getStatusDetails(status);
       const validStatus =
-        status !== "Grabbed" ||
-        creature.spells.some((s) => s.name === GRAB_DEFAULT_CONFIG.grabStringRef);
+        (status !== "Grabbed" || creature.wieldsGrab()) &&
+        (status !== "Prone" || creature.wieldsTrip());
       const intelligence =
         !statusDetails.requireIntelligence ||
         (!!creature.data.intelligence && creature.data.intelligence >= 8);

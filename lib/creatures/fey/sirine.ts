@@ -86,6 +86,7 @@ class SirineEntry extends CreatureEntry<Fey> {
     });
     return this.addSpell({
       name: "monster.fey.ability.charmSong.name",
+      worthLevel: 7, // Dire Charm on everyone within 30 feet (user)
       role: "disable",
       id: FeyIds.CharmSong,
       description: "monster.fey.ability.charmSong.description",
@@ -143,6 +144,7 @@ class SirineEntry extends CreatureEntry<Fey> {
   private createFogCloud() {
     return this.addSpell({
       name: "monster.fey.ability.fogCloud.name",
+      worthLevel: 2,
       role: "disable",
       id: FeyIds.FogCloud,
       description: "monster.fey.ability.fogCloud.description",
@@ -195,13 +197,14 @@ class SirineEntry extends CreatureEntry<Fey> {
     } satisfies BaseEffect;
     return this.addSpell({
       name: "monster.fey.ability.touchOfTranquility.name",
+      worthLevel: 5, // Feeblemind
       id: FeyIds.TouchOfTranquility,
       // Only ever reached via the weapon's on-hit CastSpell effect (below) - it isn't a
       // memorized/learnable ability, so it never gets its own Abilities entry (see
       // documentation.service.ts's getCreatureSpell, which requires a `memorized` match). Without
       // `doc: false` it falls into documentation.service.ts's "documented elsewhere" branch and
-      // the attack description drops the spell's description entirely, same mechanism ankheg's
-      // digestiveEnzyme relies on via addWeapon's castSpells (see attachSpellToWeapon).
+      // the attack description drops the spell's description entirely (the mechanism addWeapon's
+      // castSpells relies on, see attachSpellToWeapon).
       doc: false,
       description: "monster.fey.ability.touchOfTranquility.description",
       // options: { renew: 1 },
@@ -325,7 +328,7 @@ class SirineEntry extends CreatureEntry<Fey> {
         charisma: 17,
         ac: 3,
         apr: 1,
-        xpv: 3000,
+        xpv2e: 3000,
         alignment: "NEUTRAL",
         morale: 12,
         general: "HUMANOID",
@@ -394,19 +397,14 @@ class SirineEntry extends CreatureEntry<Fey> {
     });
     sirine.addTrait({
       immunities: ["cloudSpells"],
-      effects: [
-        {
-          opcode: EffectTypeEnum.MagicResistanceModifier,
-          value: 20,
-          type: EffectStatisticModifierEnum.Set,
-        },
-      ],
+      effects: [effectFactory.magicResistance(20)],
     });
     sirine.addWeapon({
       weapon: {
         stringRef: "monster.fey.weapon.sirineTouch",
         equippedSlot: ["WEAPON1"],
         icon: MonsterItemIconEnum.Fist,
+        natural: true,
         header: {
           type: ItemAbilityTypeEnum.Melee,
           diceThrown: 1,
@@ -475,25 +473,25 @@ class SirineEntry extends CreatureEntry<Fey> {
     // its triggers keep it for when the sirine's own spells are spent
     sirine.setBehavior({
       abilities: [
-        ...abilityFactory.polymorphSelf({
-          triggers: [
-            {
-              name: "HaveSpellRES",
-              params: [this.spell(FeyIds.CharmSong).file],
-              negation: true,
-            },
-            {
-              name: "HaveSpellRES",
-              params: [this.spell(FeyIds.FogCloud).file],
-              negation: true,
-            },
-            {
-              name: "HaveSpellRES",
-              params: [SPELLS.Wizard.ImprovedInvisibility.file],
-              negation: true,
-            },
-          ],
-        }),
+        // ...abilityFactory.polymorphSelf({
+        //   triggers: [
+        //     {
+        //       name: "HaveSpellRES",
+        //       params: [this.spell(FeyIds.CharmSong).file],
+        //       negation: true,
+        //     },
+        //     {
+        //       name: "HaveSpellRES",
+        //       params: [this.spell(FeyIds.FogCloud).file],
+        //       negation: true,
+        //     },
+        //     {
+        //       name: "HaveSpellRES",
+        //       params: [SPELLS.Wizard.ImprovedInvisibility.file],
+        //       negation: true,
+        //     },
+        //   ],
+        // }),
       ],
     });
     sirine.setAdjustments([
@@ -502,7 +500,6 @@ class SirineEntry extends CreatureEntry<Fey> {
         files: ["AC#DT20S"],
         data: {
           level1: 11,
-          xpv: 5000,
           spells: {
             memorized: [{ file: this.spell(FeyIds.CharmSong).file, memorizedCount: 2 }],
           },
@@ -514,9 +511,22 @@ class SirineEntry extends CreatureEntry<Fey> {
           level1: 11,
           ac: -4,
           apr: 3,
-          xpv: 6000,
           spells: {
             memorized: [{ file: this.spell(FeyIds.CharmSong).file, memorizedCount: 2 }],
+          },
+        },
+      },
+      {
+        // Bloodied Stings of Barovia's Lady of the Bones Buried in Mud: a sirine ghost, so undead
+        // (Turn Undead) and incorporeal (the mod's 50% elemental and acid resistances), keeping
+        // its own +2 short bow.
+        files: ["L#RVLADY"],
+        data: {
+          level1: 8,
+          general: "UNDEAD",
+          immunities: ["undead", "incorporeal"],
+          items: {
+            equipped: [{ file: "BOW18", slot: "WEAPON2", undroppable: false }],
           },
         },
       },

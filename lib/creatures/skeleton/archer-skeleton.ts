@@ -1,5 +1,4 @@
 import { Variant } from "../../src/model/creature/variant";
-import spellService from "../../src/services/spell.service";
 import { MonsterEnum } from "../monster";
 import { Creature } from "../../src/model/creature/creature";
 import type { CreatureEntry } from "../../src/model/creature/entry";
@@ -20,7 +19,7 @@ export function archerSkeleton(entry: CreatureEntry<Creature>, base: Creature): 
   });
   archer.setData({
     level1: 2,
-    xpv: 175,
+    xpv2e: 175,
     morale: 20,
     script: {
       remove: ["0XUDDG"],
@@ -33,7 +32,7 @@ export function archerSkeleton(entry: CreatureEntry<Creature>, base: Creature): 
     {
       files: ["SKELACI", "SKELICE", "SKELFIRE"],
       // original thac0: 14-15
-      data: { level1: 2, xpv: 120 },
+      data: { level1: 2 },
     },
     {
       // Restless Dead
@@ -43,23 +42,21 @@ export function archerSkeleton(entry: CreatureEntry<Creature>, base: Creature): 
     {
       files: ["SKELDIS"],
       // original thac0: 12
-      data: { level1: 3, xpv: 120 },
+      data: { level1: 3 },
     },
   ]);
   greaterArcherSkeletonVariant(archer);
-  mageSkeletonVariant(archer);
   return archer;
 }
 
 function greaterArcherSkeletonVariant(base: Creature): Variant {
-  return base.variant("Greater Archer Skeleton", {
+  return base.variant("Greater Skeleton Archer", {
     data: {
       level1: 5,
       strength: 12,
       dexterity: 16,
       constitution: 11,
       ac: 6,
-      xpv: 420,
     },
     files: [
       "0XUDDG",
@@ -96,49 +93,11 @@ function greaterArcherSkeletonVariant(base: Creature): Variant {
           "D9ELARYY",
           "D9ELARZZ",
         ],
-        data: { level1: 6, xpv: 500 },
+        data: { level1: 6 },
       },
-      { files: ["0XUDDG"], data: { level1: 12, apr: 2, xpv: 750 } },
+      { files: ["0XUDDG"], data: { level1: 12, apr: 2 } },
     ],
   });
-}
-
-function mageSkeletonVariant(base: Creature): Variant {
-  const mage = base.variant("Mage Skeleton", {
-    data: {
-      level1: 5,
-      class: "MAGE",
-      spells: {
-        cumulative: false,
-        spellbooks: spellService.createSpellbooks({
-          name: "EvilUndeadMageNoFF",
-          casterLevel: 5,
-          type: "mage",
-        }),
-      },
-      script: {
-        remove: ["BDSKGR07"],
-      },
-      xpv: 900,
-    },
-    files: ["BDSKGR07"],
-  });
-  mage.variant("Greater Mage Skeleton", {
-    data: {
-      level1: 8,
-      spells: {
-        cumulative: false,
-        spellbooks: spellService.createSpellbooks({
-          name: "EvilUndeadMageNoFF",
-          casterLevel: 8,
-          type: "mage",
-        }),
-      },
-      xpv: 2000,
-    },
-    files: ["BDTEAM60"],
-  });
-  return mage;
 }
 
 export function createArcherSkeletonEntry(kins: Map<KinEnum, CreatureKin>) {

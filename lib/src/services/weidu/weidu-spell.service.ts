@@ -1,6 +1,7 @@
 import { CodeLine } from "../../model/misc";
 import { EffectDispelResistanceEnum } from "../../model/spell-item/effect.enums";
 import { Spell, SpellHeader } from "../../model/spell-item/spell-item";
+import spellComboService from "../spell-combo.service";
 import translationService from "../translation.service";
 import utils from "../utils/utils.service";
 import { AbstractWeiduService } from "./abstract-weidu.service";
@@ -16,7 +17,9 @@ class WeiduSpellService extends AbstractWeiduService {
   }
 
   createSpell(lines: CodeLine[], spell: Spell, tab: number) {
-    this.add(lines, `// ${translationService.from(spell.name)}`, tab);
+    const name = translationService.from(spell.name);
+    const spells = spellComboService.spellNamesOf(spell.file);
+    this.add(lines, `// ${name}${spells ? ": " + spells : ""}`, tab);
     weiduEffectService.createEffectFiles(lines, spell.effectFiles, tab);
     for (const projectile of spell.projectiles) {
       weiduProjectileService.createProjectile(lines, projectile);
@@ -64,7 +67,8 @@ class WeiduSpellService extends AbstractWeiduService {
   }
 
   private createSpellCommon(lines: CodeLine[], spell: Spell, tab: number) {
-    this.writeStringRef(lines, 0x8, spell.name, tab);
+    if (spell.hideName) this.write(lines, 0x8, 4, `"-1"`, tab);
+    else this.writeStringRef(lines, 0x8, spell.name, tab);
     this.write(lines, 0x10, 8, spell.castingSound, tab);
     this.writeFlag(lines, 0x18, 4, spell.flags, tab);
     this.write(lines, 0x1c, 2, spell.type, tab);

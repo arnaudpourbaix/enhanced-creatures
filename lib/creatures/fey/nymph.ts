@@ -105,6 +105,8 @@ class NymphEntry extends CreatureEntry<Fey> {
     });
     return this.addSpell({
       name: "monster.fey.ability.blindingBeauty.name",
+      // not a spell: a supernatural aura blinding every onlooker for good, like the nereid's
+      xpAbility: "specialMagicalAttack",
       // an aura, cast instantly on its own timer: always first, never held back (user)
       role: "reactive",
       id: FeyIds.BlindingBeauty,
@@ -198,7 +200,7 @@ class NymphEntry extends CreatureEntry<Fey> {
         charisma: 19,
         ac: 7,
         apr: 0,
-        xpv: 1400,
+        xpv2e: 1400,
         alignment: "NEUTRAL_GOOD",
         morale: 7,
         general: "HUMANOID",

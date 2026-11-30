@@ -36,6 +36,7 @@ import { Creature } from "../src/model/creature/creature";
 import type { CreatureEntry } from "../src/model/creature/entry";
 import { EntryEnum } from "./entry";
 import { SimpleEntry } from "../src/model/creature/simple-entry";
+import effectFactory from "../src/factories/effect.factory";
 
 enum Ids {
   DeathKnightFearAura,
@@ -214,6 +215,11 @@ export function deathKnight(entry: CreatureEntry<Creature>): Creature {
       level2: 20,
       strength: 18,
       exceptionalStrength: 100,
+      strength2e: {
+        strength: 18,
+        exceptionalStrength: 100,
+        source: "MM death knight: a strength of 18(00)",
+      },
       dexterity: 11,
       constitution: 9,
       intelligence: 18,
@@ -221,7 +227,7 @@ export function deathKnight(entry: CreatureEntry<Creature>): Creature {
       charisma: 10,
       ac: 0,
       apr: 1,
-      xpv: 6000,
+      xpv2e: 6000,
       alignment: "CHAOTIC_EVIL",
       morale: 17,
       general: "UNDEAD",
@@ -274,15 +280,8 @@ export function deathKnight(entry: CreatureEntry<Creature>): Creature {
   fireball(knight);
   knight.addTrait({
     immunities: ["turnUndead"],
-    effects: [
-      {
-        // Its magic resistance is 75%,
-        // and if an 11 or lower is rolled on the percentile roll, the spell is reflected back at the caster
-        opcode: EffectTypeEnum.MagicResistanceModifier,
-        value: 75,
-        type: EffectStatisticModifierEnum.Set,
-      },
-    ],
+    // magic resistance is 75% and if an 11 or lower is rolled on the percentile roll, the spell is reflected back at the caster
+    effects: [effectFactory.magicResistance(75)],
   });
   knight.setBehavior({
     restHeal: true,
@@ -366,14 +365,12 @@ export function deathKnight(entry: CreatureEntry<Creature>): Creature {
       files: ["AC#DTDKN"],
       data: {
         level1: 15,
-        xpv: 10000,
       },
     },
     {
       files: ["DEATHK", "NTDEATH1", "CB3579DK"],
       data: {
         level1: 15,
-        xpv: 10000,
       },
     },
     {
@@ -384,7 +381,6 @@ export function deathKnight(entry: CreatureEntry<Creature>): Creature {
       files: ["C0DEATHK", "DEATHKNI", "DECK615", "MELSUM02", "UDDEATH", "UDDEATH2", "O#DAEMAJ"],
       data: {
         level1: 18,
-        xpv: 12000,
       },
     },
   ]);

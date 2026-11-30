@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ABILITY_PRESETS } from "../../config/ability-presets";
-import { SEQUENCERS } from "../../config/spells/spell-combos";
+import { COMBOS } from "../../config/spells/spell-combos";
 import { SPELLS } from "../../config/spells/spell-database";
+import { WARNING_CONFIG } from "../../config/warning-config";
 import { EffectTypeEnum } from "../model/spell-item/effect.type";
 import {
   CastSpellOnConditionTargetEnum,
@@ -45,9 +46,11 @@ afterEach(() => {
 
 describe("comboFile", () => {
   it("names a registry combo in the common scope, shared by mods with the same content", () => {
-    const file = spellComboService.comboFile(SEQUENCERS.MagicMissiles, "Vanilla");
+    const file = spellComboService.comboFile(COMBOS.MinorSequencers.MagicMissiles, "Vanilla");
     expect(file).toMatch(/^jasc01[0-9a-z]{2}$/);
-    expect(spellComboService.comboFile(SEQUENCERS.MagicMissiles, "AllSpellMods")).toBe(file);
+    expect(spellComboService.comboFile(COMBOS.MinorSequencers.MagicMissiles, "AllSpellMods")).toBe(
+      file,
+    );
   });
 
   it("gives one SPL per distinct resolved content", () => {
@@ -105,7 +108,7 @@ describe("filesOf", () => {
       "SPWX112",
       "SPWX112",
     ]);
-    expect(spellComboService.filesOf(SEQUENCERS.MagicMissiles)).toHaveLength(1);
+    expect(spellComboService.filesOf(COMBOS.MinorSequencers.MagicMissiles)).toHaveLength(1);
   });
 
   it("skips mods where a contained spell isn't available", () => {
@@ -121,9 +124,71 @@ describe("filesOf", () => {
   });
 });
 
+describe("fallbacks", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  // the registry's own combos warn too
+  const fixtureWarnings = (warn: { mock: { calls: unknown[][] } }) =>
+    warn.mock.calls.filter(([message]) => String(message).includes("TestFallback"));
+
+  it("doesn't exist in a mod where every spell is left out", () => {
+    vi.spyOn(logService, "warn").mockImplementation(() => undefined);
+    const combo: SpellCombo = {
+      key: "TestFallback",
+      kind: "spellSequencer",
+      spells: [
+        { ...w.MagicMissiles, requiresMod: "AllSpellMods" as const, fallback: w.SpiritArmor },
+      ],
+    };
+    expect(spellComboService.spellsFor(combo, "Vanilla")).toBeUndefined();
+    expect(spellComboService.filesOf(combo)).toEqual([
+      spellComboService.comboFile(combo, "AllSpellMods"),
+    ]);
+  });
+
+  const withFallback = (fallback: SpellCombo["spells"][number]): SpellCombo => ({
+    key: "TestFallback",
+    kind: "spellSequencer",
+    spells: [
+      { ...w.MagicMissiles, requiresMod: "AllSpellMods" as const, fallback },
+      w.MagicMissiles,
+    ],
+  });
+
+  it("silently leaves out a fallback cast on the other side than the combo", () => {
+    const warn = vi.spyOn(logService, "warn").mockImplementation(() => undefined);
+    const combo = withFallback(w.SpiritArmor);
+    const file = spellComboService.comboFile(combo, "Vanilla");
+    expect(spellComboService.spellsFor(combo, "Vanilla")?.map((s) => s.file)).toEqual(["SPWI112"]);
+    expect(castResources(splOf(file))).toEqual(["SPWI112"]);
+    spellComboService.checkTargets(combo);
+    expect(fixtureWarnings(warn)).toHaveLength(0);
+  });
+
+  it("warns about a fallback left out when WARNING_CONFIG.comboFallbacks asks for it", () => {
+    const warn = vi.spyOn(logService, "warn").mockImplementation(() => undefined);
+    WARNING_CONFIG.comboFallbacks = true;
+    try {
+      spellComboService.checkTargets(withFallback(w.SpiritArmor));
+    } finally {
+      WARNING_CONFIG.comboFallbacks = false;
+    }
+    expect(fixtureWarnings(warn)).toHaveLength(1);
+  });
+
+  it("keeps a fallback cast on the combo's side", () => {
+    const warn = vi.spyOn(logService, "warn").mockImplementation(() => undefined);
+    const combo = withFallback(w.Horror);
+    const file = spellComboService.comboFile(combo, "Vanilla");
+    expect(castResources(splOf(file))).toEqual([w.Horror.file, "SPWI112"]);
+    spellComboService.checkTargets(combo);
+    expect(fixtureWarnings(warn)).toHaveLength(0);
+  });
+});
+
 describe("generated SPLs", () => {
   it("casts a sequencer's spells instantly, in order, at its smallest range", () => {
-    const file = spellComboService.comboFile(SEQUENCERS.MagicMissiles, "Vanilla");
+    const file = spellComboService.comboFile(COMBOS.MinorSequencers.MagicMissiles, "Vanilla");
     const spell = splOf(file);
     expect(spell.name).toBe("ability.MinorSequencer");
     expect(spell.level).toBe(1);
@@ -149,7 +214,7 @@ describe("generated SPLs", () => {
 
   it("targets the caster when the combo is self-targeted", () => {
     vi.spyOn(spellComboService, "isSelf").mockReturnValue(true);
-    const file = spellComboService.comboFile(SEQUENCERS.MagicMissiles, "Vanilla");
+    const file = spellComboService.comboFile(COMBOS.MinorSequencers.MagicMissiles, "Vanilla");
     expect(splOf(file).headers[0].target).toBe(ItemAbilityTargetEnum.Caster);
   });
 
@@ -209,7 +274,7 @@ describe("generated SPLs", () => {
 
 describe("spell protections", () => {
   it.each([
-    ["a sequencer", SEQUENCERS.MagicMissiles, false],
+    ["a sequencer", COMBOS.MinorSequencers.MagicMissiles, false],
     [
       "a self contingency",
       {
@@ -244,7 +309,7 @@ describe("allSpells", () => {
     const registry = spellComboService.allSpells().length;
     spellComboService.comboFile(combo, "Vanilla");
     spellComboService.comboFile(combo, "AllSpellMods");
-    spellComboService.comboFile(SEQUENCERS.MagicMissiles, "Vanilla");
+    spellComboService.comboFile(COMBOS.MinorSequencers.MagicMissiles, "Vanilla");
     const files = spellComboService.allSpells().map((s) => s.file);
     expect(new Set(files).size).toBe(files.length);
     // the registry's + the set-up and wrapper of the test contingency
@@ -255,7 +320,7 @@ describe("allSpells", () => {
 
 describe("labelOf", () => {
   it("names a combo SPL by its kind and key", () => {
-    const file = spellComboService.comboFile(SEQUENCERS.MagicMissiles, "Vanilla");
+    const file = spellComboService.comboFile(COMBOS.MinorSequencers.MagicMissiles, "Vanilla");
     expect(spellComboService.labelOf(file.toUpperCase())).toBe("Minor Sequencer (Magic Missiles)");
     expect(spellComboService.labelOf("SPWI112")).toBeUndefined();
   });
@@ -275,17 +340,35 @@ describe("labelOf", () => {
   });
 });
 
+describe("spellNamesOf", () => {
+  it("lists a combo's spells in order, counting the repeated ones", () => {
+    const combo: SpellCombo = {
+      key: "TestMixed",
+      kind: "sequencer",
+      spells: [w.MagicMissiles, w.Stoneskin, w.MagicMissiles],
+    };
+    const file = spellComboService.comboFile(combo, "Vanilla");
+    expect(spellComboService.spellNamesOf(file)).toBe("Magic Missiles x2, Stoneskin");
+  });
+
+  it("knows no spells for a file that isn't a combo", () => {
+    expect(spellComboService.spellNamesOf("SPWI112")).toBeUndefined();
+  });
+});
+
 describe("comboOfFile", () => {
   it("finds the combo a memorized SPL belongs to", () => {
-    const file = spellComboService.comboFile(SEQUENCERS.MagicMissiles, "Vanilla");
-    expect(spellComboService.comboOfFile(file.toUpperCase())).toBe(SEQUENCERS.MagicMissiles);
+    const file = spellComboService.comboFile(COMBOS.MinorSequencers.MagicMissiles, "Vanilla");
+    expect(spellComboService.comboOfFile(file.toUpperCase())).toBe(
+      COMBOS.MinorSequencers.MagicMissiles,
+    );
     expect(spellComboService.comboOfFile("SPWI112")).toBeUndefined();
   });
 
   it("names the registry first", () => {
-    const file = spellComboService.comboFile(SEQUENCERS.MagicMissiles, "Vanilla");
+    const file = spellComboService.comboFile(COMBOS.MinorSequencers.MagicMissiles, "Vanilla");
     spellComboService.reset();
-    expect(spellComboService.comboOfFile(file)).toBe(SEQUENCERS.MagicMissiles);
+    expect(spellComboService.comboOfFile(file)).toBe(COMBOS.MinorSequencers.MagicMissiles);
   });
 });
 
@@ -334,17 +417,39 @@ describe("checkTargets", () => {
     );
   });
 
-  it("warns when enemy spells have different target lists", () => {
+  it("warns when enemy spells have no target list in common", () => {
     const warn = vi.spyOn(logService, "warn").mockImplementation(() => undefined);
-    const combo = { key: "TestLists", ...spellSequencer([w.Slow, w.Contagion, w.Horror]) };
+    const combo = { key: "TestLists", ...minorSequencer([w.RayOfEnfeeblement, w.Blindness]) };
     spellComboService.checkTargets(combo);
     expect(warn).toHaveBeenCalledOnce();
     expect(warn.mock.calls[0][0]).toContain("TestLists");
   });
 
+  it("stays silent when the combo declares the spell it's aimed like", () => {
+    const warn = vi.spyOn(logService, "warn").mockImplementation(() => undefined);
+    const spells = [w.RayOfEnfeeblement, w.Blindness];
+    spellComboService.checkTargets({
+      key: "TestTargetsOf",
+      ...minorSequencer(spells, { targetsOf: w.Blindness }),
+    });
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("stays silent when the spells share a target list, whatever its key order", () => {
+    const warn = vi.spyOn(logService, "warn").mockImplementation(() => undefined);
+    spellComboService.checkTargets(COMBOS.SpellSequencers.ConfusionHopelessnessSlow);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("leaves an anySide spell (a summon) out of the comparison", () => {
+    const warn = vi.spyOn(logService, "warn").mockImplementation(() => undefined);
+    spellComboService.checkTargets(COMBOS.SpellSequencers.WebSummon);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it("stays silent for a repeated spell", () => {
     const warn = vi.spyOn(logService, "warn").mockImplementation(() => undefined);
-    spellComboService.checkTargets(SEQUENCERS.MagicMissiles);
+    spellComboService.checkTargets(COMBOS.MinorSequencers.MagicMissiles);
     expect(warn).not.toHaveBeenCalled();
   });
 

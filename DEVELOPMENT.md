@@ -29,7 +29,7 @@ I highly recommend [Visual Studio Code](https://code.visualstudio.com/) with the
 ## Dashboard
 
 A dashboard can be generated with `npm run dashboard`.
-It will create `mod/docs/dashboard.html`, which is shipped and published with the rest of the docs. This dashboard shows several interesting things.
+It will create `mod/docs/dashboard.html`, which is shipped and published with the rest of the docs. This dashboard shows several interesting things: the Overview, the Stats report, the Experience tab (the XP decided for every file, the XP drops to review and the base XP conflicts) and the missing monsters.
 
 ## Generate
 
@@ -66,6 +66,12 @@ The copy can be narrowed to speed up testing (the repo's `mod/` is never modifie
 Whatever is kept also keeps what it needs: the kin of each kept entry and, transitively, the entries it depends on (from `lib/pnp-monster/index.json`), whole even if `--monster` would narrow them. Unknown names are rejected with the list of valid ones. The former `--family` option is gone: use `--entry` (one monster) or `--kin` (a group of related monsters).
 
 Example: `npm run copy -- --bg2 --entry nereid --monster nereid`.
+
+Add `--install` to then install component 999 unattended with the game's own `weidu.exe` (`--force-install`, so an existing install is replaced; the log goes to the usual `SETUP-ENHANCED_CREATURES.DEBUG`). It needs exactly one game, `--bg1` or `--bg2`, and fails if WeiDU does. Example: `npm run copy -- --bg2 --entry nereid --install`.
+
+Add `--start` (with `--install`) to launch the game once the install succeeds: it runs the game's `InfinityLoader.exe`. The game runs detached, so the command returns at once. Example: `npm run copy -- --bg2 --install --start`.
+
+To remove component 999 again, run `npm run uninstall -- --bg1` or `npm run uninstall -- --bg2` (the `--` can be left out). It runs the game's own `weidu.exe` with `--force-uninstall` on the tp2 a previous copy left in the game folder, copies nothing, and needs exactly one game.
 
 ## Adding a monster
 

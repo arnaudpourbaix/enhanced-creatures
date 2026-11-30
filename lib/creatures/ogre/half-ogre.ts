@@ -18,6 +18,10 @@ function halfOgre(entry: CreatureEntry<Ogre>): Ogre {
       level1: 2,
       bonusHp: 6,
       strength: 17,
+      strength2e: {
+        strength: 18,
+        source: "MM half-ogre: an additional 2 points of damage, due to his mass",
+      },
       dexterity: 10,
       constitution: 14,
       intelligence: 9,
@@ -25,7 +29,7 @@ function halfOgre(entry: CreatureEntry<Ogre>): Ogre {
       charisma: 10,
       ac: 5,
       apr: 1,
-      xpv: 175,
+      xpv2e: 175,
       alignment: "CHAOTIC_EVIL",
       morale: 12,
       general: "GIANTHUMANOID",
@@ -74,7 +78,6 @@ function veteranVariant(base: Ogre): Variant {
       bonusHp: 3,
       strength: 18,
       ac: 3,
-      xpv: 520,
     },
     adjust: [
       {
@@ -122,7 +125,6 @@ function chieftainVariant(base: Ogre): Variant {
       ac: 10,
       class: "FIGHTER",
       morale: 20,
-      xpv: 4000,
     },
     adjust: [
       {
@@ -139,7 +141,6 @@ function chieftainVariant(base: Ogre): Variant {
         data: {
           ...berserkerKit,
           level1: 19,
-          xpv: 8000,
         },
       },
       {

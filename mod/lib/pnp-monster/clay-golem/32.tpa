@@ -6,11 +6,11 @@ COMPILE ~%MOD_FOLDER%/lib/pnp-monster/clay-golem/jabm3200.baf~
 // Greater Clay Golem traits
 CREATE ITM "jaim3200"
 	WRITE_LONG 0x64 0x72
-	WRITE_LONG 0x8 RESOLVE_STR_REF(@11162)
-	WRITE_LONG 0xc RESOLVE_STR_REF(@11162)
+	WRITE_LONG 0x8 RESOLVE_STR_REF(@11227)
+	WRITE_LONG 0xc RESOLVE_STR_REF(@11227)
 	WRITE_SHORT 0x1c 10
 	WRITE_ASCII 0x3a ~IRING15~ #8
-	WRITE_LONG 0x50 RESOLVE_STR_REF(@11163)
+	WRITE_LONG 0x50 RESOLVE_STR_REF(@11228)
 COPY_EXISTING ~jaim3200.itm~ ~override~
 	LPF magic_immunity END
 	LPF nonMagicalWeapons_immunity END
@@ -73,8 +73,8 @@ BEGIN
 			LPF clear_proficiencies END
 			LPF patchCreature
 				INT_VAR
-					xpv=8000
-					hp=226
+					xpv=11000
+					hp=170
 					ac=7
 					thac0=7
 					apr=1
@@ -85,7 +85,7 @@ BEGIN
 					saveSpell=8
 					level1=14
 					gender=IDS_OF_SYMBOL (~gender~ ~NIETHER~)
-					strength=22
+					strength=21
 					intelligence=3
 					wisdom=8
 					dexterity=9
@@ -104,11 +104,11 @@ BEGIN
 			CLEAR_ARRAY removeScripts
 			CLEAR_ARRAY files
 			PATCH_DEFINE_ARRAY removeScripts BEGIN GOLCLY01 BPFHT OHBNONIN O#BrynFi BDANIMN BDARCHNI BDENRAGE BDENSHTV BDFIG00 BDFIGH01 BDFIGH42 BDFIGH43 BDFMAG01 BDFMAG23 BDGRSHTV BDMAGE01 BDNONIN BDSHM00 BDSUM00 BPASIGHT BPSIGHT BPWDASGT BPWDRSGT BPWTRSGT BPWTSIGT DVMELEE GENSHT01 SHOUT WDASIGHT WDRUNSGT WTASIGHT wtrunsgt END
-			LPF patchCreatureScript INT_VAR logging=0 STR_VAR removeScripts removeScriptsRegexp="^DW#GP.+\|DW#MG.+\|DW1.+\|DW2.+\|DW3.+$" script=jabm3200 END
+			LPF patchCreatureScript INT_VAR logging=0 STR_VAR removeScripts removeScriptsRegexp="^DW#GP.+\|DW#MG.+\|DW#PR.+\|DW1.+\|DW2.+\|DW3.+$" script=jabm3200 END
 			PATCH_IF ("%SOURCE_RES%" STRING_EQUAL_CASE ~OHBGOL01~) BEGIN 
 				WRITE_LONG 0x14 0 // xpv
-				WRITE_SHORT 0x24 394 // hp
-				WRITE_SHORT 0x26 394 // hp
+				WRITE_SHORT 0x24 290 // hp
+				WRITE_SHORT 0x26 290 // hp
 				WRITE_SHORT 0x46 "-1" // ac
 				WRITE_SHORT 0x48 "-1" // ac
 				WRITE_BYTE 0x52 "-5" // thac0
@@ -118,6 +118,7 @@ BEGIN
 				WRITE_BYTE 0x57 4 // saveBreath
 				WRITE_BYTE 0x58 6 // saveSpell
 				WRITE_BYTE 0x234 26 // level1
+				WRITE_BYTE 0x238 22 // strength
 			END
 		BUT_ONLY_IF_IT_CHANGES
 	END

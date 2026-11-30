@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { PLAYER_CONFIG } from "../../config/player-config";
 import { MonsterEnum } from "../../creatures/monster";
 import { Creature } from "../model/creature/creature";
 import { CreatureData } from "../model/creature/data";
@@ -20,6 +21,23 @@ function fakeCreature(
 }
 
 describe("hitPointService.getHitPoints", () => {
+  const configured = PLAYER_CONFIG.constitutionAffectHitPoint;
+  beforeEach(() => {
+    PLAYER_CONFIG.constitutionAffectHitPoint = true;
+  });
+  afterEach(() => {
+    PLAYER_CONFIG.constitutionAffectHitPoint = configured;
+  });
+
+  it("adds no constitution bonus when constitutionAffectHitPoint is off", () => {
+    PLAYER_CONFIG.constitutionAffectHitPoint = false;
+    const value = hitPointService.getHitPoints({
+      data: { level1: { pnpValue: 5, value: 5, type: "none" }, constitution: 18 },
+      creature: fakeCreature(),
+    });
+    expect(value).toBe(40); // 5*8, con 18 ignored
+  });
+
   it("throws when level1 is unknown and there is no parent", () => {
     expect(() => hitPointService.getHitPoints({ data: {}, creature: fakeCreature() })).toThrow(
       /level1 is unknown/,
@@ -75,13 +93,34 @@ describe("hitPointService.getHitPoints", () => {
     expect(value).toBe(36); // 3 * 12
   });
 
-  it("keeps the base creature's die for an adjustment adding a type (zombie ankheg stays d10)", () => {
+  it("rolls the die of a type an adjustment adds (zombie ankheg: d12, not d10)", () => {
     const value = hitPointService.getHitPoints({
       data: { level1: { pnpValue: 15, value: 15, type: "none" }, immunities: ["undead"] },
       creature: fakeCreature({ immunities: ["magicalBeast"] }),
       parent: { immunities: ["magicalBeast"] } as unknown as CreatureData,
     });
-    expect(value).toBe(150); // 15 * 10
+    expect(value).toBe(180); // 15 * 12
+  });
+
+  it("recomputes at the base level an adjustment adding a type with another die (ettin revenant)", () => {
+    const value = hitPointService.getHitPoints({
+      data: { immunities: ["undead"] },
+      creature: fakeCreature(),
+      parent: {
+        level1: { pnpValue: 10, value: 10, type: "none" },
+        constitution: 18,
+      } as CreatureData,
+    });
+    expect(value).toBe(120); // 10 * 12, undead: no constitution bonus
+  });
+
+  it("leaves the hit points of an adjustment without a level or a new die to the base (0)", () => {
+    const value = hitPointService.getHitPoints({
+      data: { immunities: ["undead"] },
+      creature: fakeCreature({ immunities: ["undead"] }),
+      parent: { level1: { pnpValue: 10, value: 10, type: "none" } } as CreatureData,
+    });
+    expect(value).toBe(0);
   });
 
   it("adds a constitution bonus based on the creature's constitution score when not a player class", () => {
@@ -94,6 +133,17 @@ describe("hitPointService.getHitPoints", () => {
     });
     expect(value).toBe(60); // 40 (base) + 5*4 (con 18 -> warriorHp 4)
   });
+
+  it.each([["construct"], ["undead"]] as [ImmunityName][])(
+    "does not apply a constitution bonus to a non-living type (%s)",
+    (type) => {
+      const value = hitPointService.getHitPoints({
+        data: { level1: { pnpValue: 5, value: 5, type: "none" }, constitution: 18 },
+        creature: fakeCreature({ immunities: [type] }),
+      });
+      expect(value).toBe(type === "construct" ? 50 : 60); // 5 x d10 / 5 x d12, no con bonus
+    },
+  );
 
   it("does not apply a constitution bonus for player classes", () => {
     const value = hitPointService.getHitPoints({
@@ -176,6 +226,18 @@ describe("hitPointService.getDisplayHitPointBonus", () => {
       level: 9,
     });
     expect(value).toBe(45); // 9 * 5 (con 19 -> warriorHp 5)
+  });
+
+  it("returns the bonus even when constitutionAffectHitPoint is off (the engine always applies it)", () => {
+    const configured = PLAYER_CONFIG.constitutionAffectHitPoint;
+    PLAYER_CONFIG.constitutionAffectHitPoint = false;
+    const value = hitPointService.getDisplayHitPointBonus({
+      class: "FIGHTER",
+      constitution: 18,
+      level: 5,
+    });
+    PLAYER_CONFIG.constitutionAffectHitPoint = configured;
+    expect(value).toBe(20); // 5 * 4 (con 18 -> warriorHp 4)
   });
 
   it("returns 0 for a non-player class (getHitPoints already included the bonus there)", () => {

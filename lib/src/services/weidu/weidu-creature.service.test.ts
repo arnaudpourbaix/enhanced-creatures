@@ -10,7 +10,7 @@ import { ImmunityConfig, ImmunityName } from "../../model/final/immunity";
 import { State } from "../../state";
 import weiduCreatureService from "./weidu-creature.service";
 import spellComboService from "../spell-combo.service";
-import { SEQUENCERS } from "../../../config/spells/spell-combos";
+import { COMBOS } from "../../../config/spells/spell-combos";
 
 interface WeiduCreatureServicePrivate {
   removeEffects(lines: CodeLine[], tab: number, creature: Creature): void;
@@ -41,6 +41,15 @@ interface WeiduCreatureServicePrivate {
     creature: Creature;
   }): void;
   patchCreatures(lines: CodeLine[], tab: number, creature: Creature): void;
+  patchCreatureAdjustement(p: {
+    lines: CodeLine[];
+    tab: number;
+    data: Partial<CreatureData>;
+    autoGenerate: Partial<CreatureAutoGenerate>;
+    summon: boolean;
+    creature: Creature;
+  }): void;
+  removeScriptsFor(creature: Creature, files: string[] | ((file: string) => boolean)): string[];
   patchScripts(lines: CodeLine[], tab: number, creature: Creature): void;
   handleAdjustments(lines: CodeLine[], tab: number, creature: Creature): void;
   handleAdjustment(
@@ -150,6 +159,51 @@ describe("patchCreatures (private)", () => {
   });
 });
 
+describe("removeScriptsFor (private)", () => {
+  const creature = () =>
+    fakeCreature({
+      data: { script: { remove: ["BASE"] } } as Partial<CreatureData>,
+      adjustments: [
+        fakeAdjustment({
+          files: ["VAR1"],
+          data: { script: { remove: ["VARSCRIPT"] } } as Partial<CreatureData>,
+        }),
+        fakeAdjustment({
+          files: ["OTHER"],
+          data: { script: { remove: ["OTHERSCRIPT"] } } as Partial<CreatureData>,
+        }),
+      ],
+    });
+
+  it("adds the removals of the adjustments touching the files, case-insensitively", () => {
+    expect(service.removeScriptsFor(creature(), ["var1"])).toEqual(["BASE", "VARSCRIPT"]);
+  });
+
+  it("takes a file test for the base assignment", () => {
+    expect(service.removeScriptsFor(creature(), (f) => f !== "VAR1")).toEqual([
+      "BASE",
+      "OTHERSCRIPT",
+    ]);
+  });
+});
+
+describe("patchCreatureAdjustement (private)", () => {
+  it("writes currentHpPercent as a share of the maximum hit points", () => {
+    const lines: CodeLine[] = [];
+    service.patchCreatureAdjustement({
+      lines,
+      tab: 0,
+      data: { ...fullBaseData(), currentHpPercent: 40 },
+      autoGenerate: {},
+      summon: false,
+      creature: fakeCreature(),
+    });
+    expect(codes(lines)).toContain(
+      "WRITE_SHORT 0x24 (SHORT_AT 0x26 * 40 / 100) // currentHpPercent",
+    );
+  });
+});
+
 describe("removeEffects (private)", () => {
   it("removes all effects when creature.data.effects.remove is a boolean", () => {
     const lines: CodeLine[] = [];
@@ -237,7 +291,7 @@ describe("addMemorizedSpells (private)", () => {
   });
 
   it("labels a combo SPL by its kind and key", () => {
-    const file = spellComboService.comboFile(SEQUENCERS.MagicMissiles, "Vanilla");
+    const file = spellComboService.comboFile(COMBOS.MinorSequencers.MagicMissiles, "Vanilla");
     const lines: CodeLine[] = [];
     service.addMemorizedSpells(lines, 0, {
       spells: { memorized: [{ file, memorizedCount: 1 }] },
@@ -510,6 +564,42 @@ describe("handleScriptEdits (private)", () => {
     expect(result.some((c) => c.includes("FILE2"))).toBe(true);
     expect(result.some((c) => c.includes("REPLACE_TEXTUALLY ~BAZ~ ~QUX~"))).toBe(true);
   });
+
+  it("also processes an adjustment's edits, after the base's", () => {
+    const lines: CodeLine[] = [];
+    const creature = fakeCreature({
+      data: { script: { edits: [{ files: ["BASE1"], replaces: [["FOO", "BAR"]] }] } },
+      adjustments: [
+        {
+          files: ["ADJ1"],
+          data: { script: { edits: [{ files: ["ADJ1"], removeBlocks: ["Prep"] }] } },
+        },
+      ] as unknown as Creature["adjustments"],
+    });
+    service.handleScriptEdits(lines, creature);
+    const result = codes(lines);
+    const base = result.findIndex((c) => c.includes('"BASE1"'));
+    const adj = result.findIndex((c) => c.includes('"ADJ1"'));
+    expect(base).toBeGreaterThanOrEqual(0);
+    expect(adj).toBeGreaterThan(base);
+    expect(result.some((c) => c.includes("EXACT_MATCH ~Prep~"))).toBe(true);
+  });
+
+  it("scopes an adjustment's edit to the adjustment's game when the edit names none", () => {
+    const lines: CodeLine[] = [];
+    const creature = fakeCreature({
+      data: { script: {} },
+      adjustments: [
+        {
+          files: ["ADJ1"],
+          game: "bg2",
+          data: { script: { edits: [{ files: ["ADJ1"], replaces: [["A", "B"]] }] } },
+        },
+      ] as unknown as Creature["adjustments"],
+    });
+    service.handleScriptEdits(lines, creature);
+    expect(codes(lines)[0]).toMatch(/^ACTION_IF .*bg2ee/i);
+  });
 });
 
 describe("handleScriptEdit (private)", () => {
@@ -563,6 +653,32 @@ describe("handleScriptEdit (private)", () => {
     const loop = result.indexOf("WHILE (ec_pos >= 0) BEGIN");
     expect(loop).toBeGreaterThan(patchStart);
     expect(loop).toBeLessThan(butOnly);
+  });
+});
+
+describe("handleScriptEdit prepend (private)", () => {
+  it("inserts the blocks at the top of the script, after the other edits", () => {
+    const lines: CodeLine[] = [];
+    service.handleScriptEdit(lines, {
+      files: ["JAM01"],
+      removeBlocks: ["FOO"],
+      prepend: "IF\n  True()\nTHEN\n  RESPONSE #100\n    NoAction()\nEND\n",
+    });
+    const result = codes(lines);
+    const sprint = result.findIndex((c) => c.startsWith("SPRINT ec_top ~IF"));
+    expect(sprint).toBeGreaterThan(result.indexOf("WHILE (ec_pos >= 0) BEGIN"));
+    expect(result[sprint]).toBe(
+      "SPRINT ec_top ~IF\r\n  True()\r\nTHEN\r\n  RESPONSE #100\r\n    NoAction()\r\nEND\r\n\r\n~",
+    );
+    expect(result[sprint + 1]).toBe("INSERT_BYTES 0 STRING_LENGTH ~%ec_top%~");
+    expect(result[sprint + 2]).toBe("WRITE_ASCIIE 0 ~%ec_top%~");
+    expect(result.indexOf("BUT_ONLY")).toBeGreaterThan(sprint);
+  });
+
+  it("refuses blocks WeiDU would misread", () => {
+    expect(() =>
+      service.handleScriptEdit([], { files: ["JAM01"], prepend: "IF ~x~ THEN END" }),
+    ).toThrow(/~ or %/);
   });
 });
 

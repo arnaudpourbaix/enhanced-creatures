@@ -13,7 +13,12 @@ import {
 import { EntryEnum } from "../entry";
 import { KinEnum } from "../kin";
 import { MonsterEnum } from "../monster";
-import { Ogre, OgreKin } from "./kin";
+import { OGRE_CHIEFTAIN_STRENGTH_2E, Ogre, OgreKin } from "./kin";
+
+const BERSERKER_STRENGTH_2E = {
+  ...OGRE_CHIEFTAIN_STRENGTH_2E,
+  source: "user: not in the MM, as an ogre chieftain",
+};
 
 class OgreBerserker extends Ogre {
   /**
@@ -29,6 +34,7 @@ class OgreBerserker extends Ogre {
         category: ItemCategoryEnum.Flails,
         icon: "IBLUN13",
         proficiency: ProficiencyTypeEnum.PROFICIENCYFLAILMORNINGSTAR,
+        natural: false,
         header: {
           type: ItemAbilityTypeEnum.Melee,
           animationSwing: { backhand: 50, overhand: 50, thrust: 0 },
@@ -53,6 +59,7 @@ function berserker(entry: CreatureEntry<OgreBerserker>): OgreBerserker {
       bonusHp: 1,
       strength: 18,
       exceptionalStrength: 100,
+      strength2e: BERSERKER_STRENGTH_2E,
       dexterity: 8,
       constitution: 17,
       intelligence: 8,
@@ -60,7 +67,7 @@ function berserker(entry: CreatureEntry<OgreBerserker>): OgreBerserker {
       charisma: 7,
       ac: 3,
       apr: 1,
-      xpv: 650,
+      xpv2e: 650,
       alignment: "CHAOTIC_EVIL",
       morale: 12,
       general: "GIANTHUMANOID",
@@ -131,9 +138,9 @@ function chieftainVariant(_entry: CreatureEntry<OgreBerserker>, base: Ogre): Var
     ],
     data: {
       level1: 7,
-      xpv: 1400,
       strength: 19,
       exceptionalStrength: 0,
+      strength2e: BERSERKER_STRENGTH_2E,
       proficiencies: [{ type: ProficiencyTypeEnum.PROFICIENCYFLAILMORNINGSTAR, value: 4 }],
     },
     adjust: [
@@ -141,7 +148,6 @@ function chieftainVariant(_entry: CreatureEntry<OgreBerserker>, base: Ogre): Var
         files: ["BDSLUG", "BDSLUG2"],
         data: {
           level1: 9,
-          xpv: 2000,
           proficiencies: [{ type: ProficiencyTypeEnum.PROFICIENCYFLAILMORNINGSTAR, value: 5 }],
         },
       },
@@ -149,7 +155,6 @@ function chieftainVariant(_entry: CreatureEntry<OgreBerserker>, base: Ogre): Var
         files: ["BDBERTOR", "BDEINER"],
         data: {
           level1: 11,
-          xpv: 2000,
           proficiencies: [{ type: ProficiencyTypeEnum.PROFICIENCYFLAILMORNINGSTAR, value: 5 }],
         },
       },
@@ -157,7 +162,6 @@ function chieftainVariant(_entry: CreatureEntry<OgreBerserker>, base: Ogre): Var
         files: ["BDYAROK"],
         data: {
           level1: 11,
-          xpv: 2000,
           ac: 10,
           proficiencies: [{ type: ProficiencyTypeEnum.PROFICIENCYFLAILMORNINGSTAR, value: 5 }],
         },

@@ -16,6 +16,7 @@ function fake(p: {
   return {
     data: { general: p.general, immunities: p.immunities ?? [] },
     items: p.traitImmunities ? [{ trait: true, immunities: p.traitImmunities }] : [],
+    traits: [],
     adjustments: (p.adjustments ?? []).map(
       (data, i) => ({ files: [`ADJ${i}`], data }) as CreatureAdjustment,
     ),
@@ -74,6 +75,15 @@ describe("applyUndeadGeneral", () => {
     applyUndeadGeneral(ankheg);
     expect(ankheg.adjustments[0].data.general).toBe("MONSTER");
     expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it("makes UNDEAD a creature turned as undead without being one (shadow fiend)", () => {
+    const fiend = {
+      ...fake({ general: "MONSTER", immunities: ["outsider"] }),
+      turnedAsUndead: true,
+    };
+    applyUndeadGeneral(fiend as Creature);
+    expect(fiend.data.general).toBe("UNDEAD");
   });
 
   it("leaves a creature that isn't undead alone", () => {

@@ -1,5 +1,6 @@
 import { SpellKeyword } from "../../../config/spells/keyword";
 import { SpellRole, SpellTier } from "../../../config/spells/spell-role";
+import type { XpAbility } from "../../services/experience/experience-table";
 import { RawCreatureAbility } from "../creature/ability";
 import { ItemSlot } from "../creature/item";
 import { ImmunityName } from "../final/immunity";
@@ -35,12 +36,25 @@ export interface BaseSpell {
   file: string;
   type: SpellTypeEnum;
   level: number;
+  /** See SpellReference.school */
+  school?: ItemAbilityPrimaryTypeEnum;
   /** See SpellRole: how the cast order rules treat it (at-will powers declare it) */
   role?: SpellRole;
   /** What else the spell does, adding to its value */
   secondaryRoles?: SpellRole[];
   /** See SpellReference.worthLevel */
   worthLevel?: number;
+  /**
+   * How often the docs say it is used, in place of its count ("1/day", "every 2 rounds"): for a
+   * power its conditions limit more than its count does (a leap only from hiding)
+   */
+  docUsage?: StringReference;
+  /**
+   * The base creature's spell (file) this one specializes for a variant: the same power, reworked
+   * for that variant (a copy of itself it summons). Variant cards don't list it when the base
+   * memorizes the spell it specializes: the base card already shows that power.
+   */
+  specializes?: string;
   /** See SpellTier - decent when unset */
   tier?: SpellTier;
   /** An area spell hitting the caster's allies too (scripts/extract-spell-profile.ts) */
@@ -58,6 +72,11 @@ export interface BaseSpell {
    */
   power?: number;
   name?: StringReference;
+  /**
+   * The SPL file gets no name (-1), so casting it writes nothing in the combat log: a mechanism's
+   * inner spells (a grab's round). `name` still labels it in the docs and generated comments.
+   */
+  hideName?: boolean;
   /** See SpellReference.keywords */
   keywords?: SpellKeyword[];
   /** See SpellReference.range */
@@ -84,6 +103,11 @@ export interface Spell extends BaseSpell {
    * Used for retrieving a spell inside entry and kin factories
    */
   id?: number;
+  /**
+   * The 2e DMG Table 32 row this own power counts as for XP, when its role can't tell (a breath
+   * weapon, an escape form, an aura); `null` counts nothing. See experience-detection.ts.
+   */
+  xpAbility?: XpAbility | null;
 
   name: StringReference;
 
@@ -180,6 +204,27 @@ export interface Item {
    * Creature's trait (use for documentation)
    */
   trait: boolean;
+  /**
+   * A weapon's kind: true for a natural attack (claws, a bite, a slam), false for a manufactured
+   * weapon (a sword, a club). Under the "3e+ weapons" strength edition, a natural one doesn't add
+   * the strength bonus (itemService). A melee weapon left unset is reported.
+   */
+  natural?: boolean;
+  /**
+   * The natural weapon kind it was made as (claws, jaws: Creature.addNaturalWeapon), making it
+   * natural without doubt; a hand-built weapon's `natural` is a judgment, listed for review on
+   * the dashboard
+   */
+  naturalWeaponKind?: string;
+  /**
+   * A trait a kin owns and several creatures equip as their own (a revenant's, risen in an
+   * ettin's body too): a creature's own trait never overrides it
+   */
+  shared?: boolean;
+  /** Its hit grabs (see GrabService) */
+  grab?: boolean;
+  /** Its hit trips (see TripService) */
+  trip?: boolean;
 }
 
 export interface ItemSpellHeader {

@@ -3,6 +3,8 @@
 // Same displayed ability name shared by the dread wolf, ghoul, and mummy below - each has its own
 // mechanical description, but the in-game ability name is identical.
 const ROTTING_DISEASE_NAME = "Rotting Disease";
+// The leap attack of cats, spiders and the shadow fiend
+const LEAP_ATTACK_NAME = "Leap Attack";
 
 // Shared between ooze.ability.split (the in-game spell/ability text) and ooze.trait.split (the
 // docs-only trait entry, which also folds in the creature's immunity bullets - see the puddings'
@@ -18,11 +20,6 @@ export default {
   ankheg: {
     name: "Ankheg",
     weapon: "Mandibles",
-    digestiveEnzyme: {
-      name: "Digestive Enzymes",
-      description:
-        "The ankheg can secret acidic digestive enzymes to cause an additional 1d4 points of damage per round for 4 rounds.",
-    },
     enzymeStream: {
       name: "Stream of acidic enzymes",
       description: `The ankheg can squirt a stream of acidic enzymes once every six hours to a distance of 30 feet.
@@ -93,7 +90,7 @@ It must repeat the saving throw on the next round. On a success, the effect ends
       leap: {
         name: "Leap",
         description: `Leap on its target and strike with both forepaws and both rear claws.`,
-        attack: "Leap Attack",
+        attack: LEAP_ATTACK_NAME,
       },
     },
     weapon: { tentacles: "Tentacles" },
@@ -389,7 +386,7 @@ True sight`,
         description: "Leaps horizontally as far as 30 feet.",
       },
       leapAttack: {
-        name: "Leap Attack",
+        name: LEAP_ATTACK_NAME,
         description: `Leaps horizontally as far as 30 feet.
 Gains Impaling Attack ability for one round.
 If the attack is successful, the victim is struck by 4 legs. 
@@ -624,10 +621,12 @@ Humans save against mummies at an additional +2.`,
   skeleton: {
     name: {
       skeleton: "Skeleton",
-      archer: "Archer Skeleton",
+      archer: "Skeleton Archer",
       monster: "Skeleton Monster",
       giant: "Giant Skeleton",
       spike: "Spike Skeleton",
+      mage: "Skeleton Mage",
+      cleric: "Skeleton Cleric",
     },
   },
   skeletonWarrior: {
@@ -720,6 +719,15 @@ A vampire reduced to 0 hit points isn't destroyed either: it assumes gaseous for
       },
     },
   },
+  revenant: {
+    name: "Revenant",
+    ability: {
+      gaze: {
+        name: "Paralyzing Gaze",
+        description: `Those who stare into the revenant's eyes must save vs. spell or be paralyzed with terror for 2d4 rounds.`,
+      },
+    },
+  },
   wight: {
     name: "Wight",
     ability: {
@@ -797,6 +805,43 @@ In 2 rounds, the slain creature rises as a zombie under the zombie lord's comman
         name: "Foul Toxin",
         description: `The vampyre's bite inflicts 1d6 piercing damage, and its saliva carries a foul toxin.
 Those bitten must save vs. poison or be charmed for 1 turn, at a -1 penalty for every 2 points of damage done by the bite (rounded up).`,
+      },
+    },
+  },
+  shade: {
+    name: "Shade",
+    ability: {
+      shadowImages: {
+        name: "Shadow Images",
+        description: `Once a turn, the shade creates shadow images of itself, as a mirror image spell cast at its level, except that 1d4+3 images appear.`,
+      },
+      blink: "Shadow Blink",
+      quasiRealImages: {
+        name: "Quasi-Real Images",
+        description: `The shade creates 1d4 duplicates of itself, as a demishadow monsters spell cast at its level, under its mental control. 
+Drawn from the Plane of Shadow, they are partly real: they have only 40% of the shade's hit points, and deal 40% of its damage to those who see through them, its full damage to those who believe them (a save vs. spell when first hit).
+They share the shade's nature, but none of its spell-like abilities.`,
+      },
+    },
+  },
+  shadowFiend: {
+    name: "Shadow Fiend",
+    ability: {
+      leap: {
+        name: "Leap",
+        description: `When it surprises its victim from the shadows, the shadow fiend springs on it from up to 30 feet away and strikes with its four claws (1d6 each). It can't bite during the leap.`,
+        attack: LEAP_ATTACK_NAME,
+      },
+      magicJar: {
+        name: "Magic Jar",
+        description: `Once per encounter, the shadow fiend tries to take control of a creature within 30 feet. The target must save vs. spell or be dominated for 5 turns.
+If the target saves, the shadow fiend is stunned for 1 round.`,
+        // not the game's "Stunned": its stun immunity hides those
+        stunned: "Stunned!",
+      },
+      touch: {
+        name: "Draining Touch",
+        description: `Its claws drain one life energy level from the victim.`,
       },
     },
   },

@@ -275,7 +275,7 @@ export function mummy(entry: CreatureEntry<Creature>): Creature {
       charisma: 12,
       ac: 3,
       apr: 1,
-      xpv: 3000,
+      xpv2e: 3000,
       alignment: "LAWFUL_EVIL",
       morale: 15,
       general: "UNDEAD",
@@ -334,7 +334,7 @@ export function greaterMummy(entry: CreatureEntry<Creature>): Creature {
       charisma: 20,
       ac: -2,
       apr: 1,
-      xpv: 16000,
+      xpv2e: 16000,
       alignment: "LAWFUL_EVIL",
       morale: 18,
       general: "UNDEAD",
@@ -362,7 +362,7 @@ export function greaterMummy(entry: CreatureEntry<Creature>): Creature {
       },
       spells: {
         spellbooks: spellService.createSpellbooks({
-          name: "EvilUndeadCleric",
+          name: "UndeadCleric",
           casterLevel: 20,
           type: "cleric",
           wisdom: 22,
@@ -373,11 +373,7 @@ export function greaterMummy(entry: CreatureEntry<Creature>): Creature {
   greater.addTrait({
     immunities: ["physicalDamageResistance", "cold", "plusTwoWeapons"],
     effects: [
-      {
-        opcode: EffectTypeEnum.MagicResistanceModifier,
-        type: EffectStatisticModifierEnum.Set,
-        value: 20,
-      },
+      effectFactory.magicResistance(20),
       {
         opcode: EffectTypeEnum.FireResistanceModifier,
         type: EffectStatisticModifierEnum.Set,

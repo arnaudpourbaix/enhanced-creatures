@@ -15,6 +15,8 @@ function ogrillon(entry: CreatureEntry<Ogre>): Ogre {
       level1: 2,
       bonusHp: 4,
       strength: 17,
+      // 16 fits too: 17 for its size (user)
+      strength2e: { strength: 17, source: "MM ogrillon: each punch delivers 1d6+1" },
       dexterity: 9,
       constitution: 14,
       intelligence: 6,
@@ -22,7 +24,7 @@ function ogrillon(entry: CreatureEntry<Ogre>): Ogre {
       charisma: 7,
       ac: 6,
       apr: 2,
-      xpv: 175,
+      xpv2e: 175,
       alignment: "CHAOTIC_EVIL",
       morale: 10,
       general: "GIANTHUMANOID",
@@ -65,7 +67,6 @@ function veteranVariant(base: Ogre): Variant {
       strength: 18,
       exceptionalStrength: 95,
       constitution: 15,
-      xpv: 420,
     },
     files: ["GNARL", "HAIRTO"],
   });

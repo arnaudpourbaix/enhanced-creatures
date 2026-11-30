@@ -35,6 +35,7 @@ class Minotaur extends Creature {
         category: ItemCategoryEnum.Halberds,
         icon: "IAX1H17",
         proficiency: ProficiencyTypeEnum.PROFICIENCYHALBERD,
+        natural: false,
         header: {
           type: ItemAbilityTypeEnum.Melee,
           animationSwing: { backhand: 50, overhand: 50, thrust: 0 },
@@ -57,6 +58,7 @@ class Minotaur extends Creature {
       stringRef: "monster.minotaur.weapon.headbutt.name",
       id: Ids.Headbutt,
       icon: "IHELM14",
+      natural: true,
       header: {
         type: ItemAbilityTypeEnum.Melee,
         diceThrown: 4,
@@ -75,6 +77,7 @@ class Minotaur extends Creature {
     return this.addSpell({
       id: Ids.Charge,
       name: "monster.minotaur.ability.charge.name",
+      xpAbility: "specialAttack",
       role: "damage",
       description: "monster.minotaur.ability.charge.description",
       memorizedCount: 1,
@@ -141,6 +144,10 @@ class MinotaurEntry extends CreatureEntry<Minotaur> {
         level1: 6,
         bonusHp: 3,
         strength: 18,
+        strength2e: {
+          strength: 18,
+          source: "MM minotaur: equivalent human Strength of 18, weapon damage +2",
+        },
         dexterity: 11,
         constitution: 16,
         intelligence: 6,
@@ -148,7 +155,7 @@ class MinotaurEntry extends CreatureEntry<Minotaur> {
         charisma: 9,
         ac: 6,
         apr: 2,
-        xpv: 1400,
+        xpv2e: 1400,
         alignment: "CHAOTIC_EVIL",
         morale: 13,
         general: "GIANTHUMANOID",
@@ -193,7 +200,11 @@ class MinotaurEntry extends CreatureEntry<Minotaur> {
           level1: 8,
           bonusHp: 4,
           exceptionalStrength: 50,
-          xpv: 3000,
+          strength2e: {
+            strength: 18,
+            exceptionalStrength: 50,
+            source: "MM minotaur: an elder minotaur with 18/50 Strength",
+          },
         },
       },
       {
@@ -209,7 +220,6 @@ class MinotaurEntry extends CreatureEntry<Minotaur> {
         files: ["OHBMIN01"],
         data: {
           level1: 11,
-          xpv: 4000,
         },
       },
       {
@@ -222,14 +232,12 @@ class MinotaurEntry extends CreatureEntry<Minotaur> {
         files: ["OHNGHALL"],
         data: {
           level1: 14,
-          xpv: 5000,
         },
       },
       {
         files: ["GROMMIN"],
         data: {
           level1: 16,
-          xpv: 10000,
           class: "CLERIC",
           spells: {
             removeMemorized: false,
@@ -243,7 +251,6 @@ class MinotaurEntry extends CreatureEntry<Minotaur> {
         files: ["HLMAFER"],
         data: {
           level1: 17,
-          xpv: 6000,
         },
       },
       {
@@ -252,7 +259,6 @@ class MinotaurEntry extends CreatureEntry<Minotaur> {
         data: {
           level1: 20,
           exceptionalStrength: 100,
-          xpv: 10000,
           proficiencies: [
             { type: ProficiencyTypeEnum.PROFICIENCYAXE, value: 5 },
             { type: ProficiencyTypeEnum.PROFICIENCY2WEAPON, value: 3 },
@@ -264,7 +270,6 @@ class MinotaurEntry extends CreatureEntry<Minotaur> {
         data: {
           level1: 20,
           exceptionalStrength: 100,
-          xpv: 10000,
         },
       },
       {

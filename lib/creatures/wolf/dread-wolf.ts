@@ -40,6 +40,7 @@ class DreadWolf extends Wolf {
     this.addSpell({
       id: WolfIds.DreadWolfDownState,
       name: "monster.wolf.ability.dreadWolfDownState.name",
+      xpAbility: null,
       headers: [
         {
           target: ItemAbilityTargetEnum.Caster,
@@ -161,7 +162,7 @@ class DreadWolfEntry extends CreatureEntry<DreadWolf> {
         charisma: 8,
         ac: 6,
         apr: 1,
-        xpv: 650,
+        xpv2e: 650,
         alignment: "NEUTRAL_EVIL",
         morale: 18,
         general: "ANIMAL",

@@ -41,7 +41,7 @@ class WraithSpiderEntry extends CreatureEntry<Spider> {
         charisma: 1,
         ac: 5,
         apr: 1,
-        xpv: 1400,
+        xpv2e: 1400,
         alignment: "LAWFUL_EVIL",
         morale: 15,
         general: "MONSTER",
@@ -61,13 +61,7 @@ class WraithSpiderEntry extends CreatureEntry<Spider> {
     });
     wraith.addTrait({
       immunities: ["cold", "nonSilverNonMagicalWeapons"],
-      effects: [
-        {
-          opcode: EffectTypeEnum.MagicResistanceModifier,
-          value: 15,
-          type: EffectStatisticModifierEnum.Set,
-        },
-      ],
+      effects: [effectFactory.magicResistance(15)],
     });
     wraith.createJaws({
       diceThrown: 0,
@@ -78,7 +72,7 @@ class WraithSpiderEntry extends CreatureEntry<Spider> {
           type: EffectDamageTypeEnum.Cold,
           diceThrown: 1,
           diceSize: 4,
-          amount: creatureService.getStrengthBonus(wraith.data).damage,
+          amount: creatureService.naturalStrengthDamage(wraith.data),
         },
         ...effectFactory.levelDrain({ levels: 1 }),
       ],

@@ -21,6 +21,7 @@ import { ABILITY_PRESETS } from "../../config/ability-presets";
 import { SPELLS } from "../../config/spells/spell-database";
 import { KITS } from "../../config/kit-ability";
 import { SpellCombo } from "../model/spell-item/spell-combo";
+import { PLAYER_CONFIG } from "../../config/player-config";
 
 interface CreatureServicePrivate {
   transformAttackPerRound(data?: Partial<CreatureData>): void;
@@ -321,6 +322,103 @@ describe("checkData - attacks per round across adjustments", () => {
   });
 });
 
+describe("checkData - 2e strength", () => {
+  afterEach(() => {
+    PLAYER_CONFIG.strengthEdition = "3e+";
+  });
+
+  it("plays the 2e strength and corrects the auto-generated THAC0", () => {
+    PLAYER_CONFIG.strengthEdition = "2e";
+    const creature = {
+      data: {
+        movement: new Movement(9),
+        level1: { pnpValue: 5, value: 5, type: "none" },
+        strength: 19,
+        strength2e: { strength: 18, exceptionalStrength: 100, hit: -1, source: "MM" },
+        saveBreath: 10,
+        immunities: [],
+        items: { equipped: [] },
+      },
+      items: [],
+      adjustments: [],
+      attack: { dualWielding: false },
+      autoGenerate: { thac0: true, hitPoints: false, enchantment: false, meleeRange: false },
+    } as unknown as Creature;
+
+    creatureService.checkData({ creature, base: creature, isAdjustment: false });
+
+    // level 5: THAC0 15, one worse for the MM's +2 to hit (18/00 gives +3)
+    expect(creature.data).toMatchObject({ strength: 18, exceptionalStrength: 100, thac0: 16 });
+  });
+
+  it("corrects an adjustment's own generated THAC0 once, with the creature's to-hit", () => {
+    PLAYER_CONFIG.strengthEdition = "2e";
+    const creature = {
+      data: {
+        movement: new Movement(9),
+        level1: { pnpValue: 5, value: 5, type: "none" },
+        strength: 19,
+        strength2e: { strength: 18, exceptionalStrength: 100, hit: -1, source: "MM" },
+        saveBreath: 10,
+        immunities: [],
+        items: { equipped: [] },
+      },
+      items: [],
+      adjustments: [],
+      attack: { dualWielding: false },
+      autoGenerate: { thac0: true, hitPoints: false, enchantment: false, meleeRange: false },
+    } as unknown as Creature;
+    const adjustment = fakeBase({
+      level1: { pnpValue: 4, value: 4, type: "none" },
+      saveBreath: 10,
+    });
+
+    creatureService.checkData({ creature, base: creature, isAdjustment: false });
+    creatureService.checkData({ creature, base: adjustment, isAdjustment: true });
+
+    // level 4: THAC0 17, one worse for the inherited -1; its score is the creature's (18/00)
+    expect(adjustment.data.thac0).toBe(18);
+    expect(adjustment.data.strength).toBeUndefined();
+  });
+});
+
+describe("checkData - xpv2e", () => {
+  function baseWithXp(data: Record<string, unknown>): Creature {
+    return {
+      data: {
+        movement: new Movement(9),
+        saveBreath: 10,
+        immunities: [],
+        items: { equipped: [] },
+        ...data,
+      },
+      items: [],
+      adjustments: [],
+      attack: { dualWielding: false },
+      autoGenerate: { thac0: false, hitPoints: false, enchantment: false, meleeRange: false },
+    } as unknown as Creature;
+  }
+
+  it("a base creature plays its 2e book XP", () => {
+    const creature = baseWithXp({ xpv2e: 975 });
+    creatureService.checkData({ creature, base: creature, isAdjustment: false });
+    expect(creature.data.xpv).toBe(975);
+  });
+
+  it("the 2e book XP replaces an xpv a createFrom copy took from its source", () => {
+    const creature = baseWithXp({ xpv: 650, xpv2e: 975 });
+    creatureService.checkData({ creature, base: creature, isAdjustment: false });
+    expect(creature.data.xpv).toBe(975);
+  });
+
+  it("an adjustment doesn't take an xpv2e", () => {
+    const creature = baseWithXp({ xpv2e: 975 });
+    expect(() => {
+      creatureService.checkData({ creature, base: fakeBase({ xpv2e: 420 }), isAdjustment: true });
+    }).toThrow(/xpv2e/);
+  });
+});
+
 describe("autogenerateThac0 (private)", () => {
   const service = creatureService as unknown as CreatureServicePrivate;
 
@@ -452,6 +550,25 @@ describe("getSavingThrows (private)", () => {
       saveBreath: 13,
       saveSpell: 13, // 14 - 1
     });
+  });
+});
+
+describe("natural attacks and strength", () => {
+  const edition = PLAYER_CONFIG.strengthEdition;
+  afterEach(() => {
+    PLAYER_CONFIG.strengthEdition = edition;
+  });
+
+  it("add it in the 3e+ and 2e editions", () => {
+    for (const edition of ["3e+", "2e"] as const) {
+      PLAYER_CONFIG.strengthEdition = edition;
+      expect(creatureService.naturalStrengthDamage({ strength: 19 })).toBe(7);
+    }
+  });
+
+  it("don't add it in the 3e+ weapons edition: the dice are the whole hit", () => {
+    PLAYER_CONFIG.strengthEdition = "3e+ weapons";
+    expect(creatureService.naturalStrengthDamage({ strength: 19 })).toBe(0);
   });
 });
 
@@ -840,14 +957,16 @@ describe("convertMovement", () => {
   });
 });
 
-function fakeAbility(resource: string | undefined): CreatureAbility {
-  return { resource, actions: [] } as unknown as CreatureAbility;
+function fakeAbility(resource: string | undefined, memorizedSpellCheck = true): CreatureAbility {
+  const triggers = memorizedSpellCheck ? [{ name: "HaveSpellRES", params: [resource] }] : [];
+  return { resource, actions: [], triggers } as unknown as CreatureAbility;
 }
 
 function fakeIdCastAbility(id: string): CreatureAbility {
   return {
     resource: undefined,
     actions: [{ name: "Spell", params: ["Myself", id] }],
+    triggers: [{ name: "HaveSpell", params: [id] }],
   } as unknown as CreatureAbility;
 }
 
@@ -1034,6 +1153,17 @@ describe("checkSpellAbilities", () => {
     expect(warnSpy).toHaveBeenCalledTimes(1);
     expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("sppr999"));
     errorSpy.mockRestore();
+    warnSpy.mockRestore();
+  });
+
+  it("does not warn about an ability that casts without checking its spell is memorized", () => {
+    const creature = fakeSpellCreature({
+      memorized: [],
+      abilities: [fakeAbility("sppr999", false)],
+    });
+    const warnSpy = vi.spyOn(logService, "warn").mockImplementation(() => {});
+    creatureService.checkSpellAbilities(creature);
+    expect(warnSpy).not.toHaveBeenCalled();
     warnSpy.mockRestore();
   });
 
@@ -1362,6 +1492,29 @@ function fakeAdjustmentFilesCreature(files: string[], adjustmentFiles: string[])
   } as unknown as Creature;
 }
 
+describe("checkAdjustmentXp", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  function creatureWithXpv(xpv: number | undefined): Creature {
+    return {
+      name: "test",
+      files: [{ name: "KNOWN1" }],
+      adjustments: [{ files: ["KNOWN1"], data: { ...emptyAdjustmentData(), xpv } }],
+    } as unknown as Creature;
+  }
+
+  it("errors and fails when an adjustment sets a non-zero xpv", () => {
+    const errorSpy = vi.spyOn(logService, "error").mockImplementation(() => {});
+    expect(creatureService.checkAdjustmentXp(creatureWithXpv(2250))).toBe(false);
+    expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining("sets xpv 2250"));
+  });
+
+  it("allows xpv 0 and no xpv", () => {
+    expect(creatureService.checkAdjustmentXp(creatureWithXpv(0))).toBe(true);
+    expect(creatureService.checkAdjustmentXp(creatureWithXpv(undefined))).toBe(true);
+  });
+});
+
 describe("checkAdjustmentFiles", () => {
   it("passes when every adjustment file is known", () => {
     const creature = fakeAdjustmentFilesCreature(["KNOWN1"], ["KNOWN1"]);
@@ -1480,6 +1633,7 @@ function csvRow(over: Partial<CreatureCsvRow>): CreatureCsvRow {
     file: "F",
     game: undefined,
     level: undefined,
+    xpv: undefined,
     items: [],
     scripts: [],
     validatedLevel: false,
@@ -1496,6 +1650,7 @@ function creatureWith(p: {
   itemsEquipped?: { slot: string; file: string }[];
   scriptRemove?: string[];
   scriptLocation?: string;
+  scriptEdits?: { files: string[]; game?: Game }[];
   adjustments?: {
     files: string[];
     game?: Game;
@@ -1514,7 +1669,7 @@ function creatureWith(p: {
       level1:
         p.level1 === undefined ? undefined : { pnpValue: p.level1, value: p.level1, type: "none" },
       items: { remove: p.itemsRemove ?? [], equipped: p.itemsEquipped ?? [] },
-      script: { remove: p.scriptRemove ?? [], location: p.scriptLocation },
+      script: { remove: p.scriptRemove ?? [], location: p.scriptLocation, edits: p.scriptEdits },
     },
     adjustments: (p.adjustments ?? []).map((a) => ({
       files: a.files,
@@ -1600,11 +1755,31 @@ describe("creatureService.findPersistingItems", () => {
     expect(creatureService.findPersistingItems(cre)).toEqual([]);
   });
 
-  it("still reports an item that is only re-equipped, never removed", () => {
-    // re-equip is modelled elsewhere; the finder only inspects `remove`
+  it("still reports an item that is neither removed nor equipped", () => {
     mockRows(csvRow({ file: "AAA", items: [{ slot: "helmet", file: "HELM01" }] }));
     const cre = creatureWith({ files: [{ name: "AAA" }], level1: 3, itemsRemove: [] });
     expect(creatureService.findPersistingItems(cre)).toHaveLength(1);
+  });
+
+  it("treats an item an adjustment equips again as handled", () => {
+    mockRows(
+      csvRow({
+        file: "AAA",
+        items: [
+          { slot: "weapon2", file: "BOW18" },
+          { slot: "amulet", file: "AMUL01" },
+        ],
+      }),
+    );
+    const cre = creatureWith({
+      files: [{ name: "AAA" }],
+      level1: 3,
+      itemsEquipped: [{ slot: "WEAPON2", file: "BOW05" }],
+      adjustments: [{ files: ["AAA"], itemsEquipped: [{ slot: "WEAPON2", file: "bow18" }] }],
+    });
+    expect(creatureService.findPersistingItems(cre)).toEqual([
+      { file: "AAA", game: undefined, check: "items", detail: "amulet=AMUL01" },
+    ]);
   });
 
   it("skips files with no csv row", () => {
@@ -1811,6 +1986,32 @@ describe("creatureService.findOriginalScripts", () => {
     const cre = creatureWith({ files: [{ name: "AAA" }], level1: 3 });
     expect(creatureService.findOriginalScripts(cre)).toEqual([
       { file: "AAA", game: undefined, check: "scripts", detail: OVERRIDE_0X1DG_DETAIL },
+    ]);
+  });
+
+  it("is cleared when the script is edited (case-insensitive)", () => {
+    mockRows(
+      csvRow({ file: "AAA", game: "bg2", scripts: [{ slot: "overrideScript", value: "0x1dg" }] }),
+    );
+    const cre = creatureWith({
+      files: [{ name: "AAA" }],
+      level1: 3,
+      scriptEdits: [{ files: ["0X1DG"], game: "bg2" }],
+    });
+    expect(creatureService.findOriginalScripts(cre)).toEqual([]);
+  });
+
+  it("still reports a script whose edit only runs on another game", () => {
+    mockRows(
+      csvRow({ file: "AAA", game: "bg1", scripts: [{ slot: "overrideScript", value: "0X1DG" }] }),
+    );
+    const cre = creatureWith({
+      files: [{ name: "AAA" }],
+      level1: 3,
+      scriptEdits: [{ files: ["0X1DG"], game: "bg2" }],
+    });
+    expect(creatureService.findOriginalScripts(cre)).toEqual([
+      { file: "AAA", game: "bg1", check: "scripts", detail: OVERRIDE_0X1DG_DETAIL },
     ]);
   });
 
@@ -2044,7 +2245,8 @@ describe("checkAdjustmentSpells", () => {
   });
 
   it("allows the spells a kit grants", () => {
-    const rage = KITS.flatMap((k) => k.abilities).find((a) => a.resource !== "SPCL321")?.resource ?? "";
+    const rage =
+      KITS.flatMap((k) => k.abilities).find((a) => a.resource !== "SPCL321")?.resource ?? "";
     const creature = spellCreature([{ files: ["F1"], data: memorizing(rage) }]);
     expect(() => creatureService.checkAdjustmentSpells(creature)).not.toThrow();
   });

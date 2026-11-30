@@ -70,6 +70,7 @@ function carrionStench(cre: Creature) {
   };
   return cre.addSpell({
     name: "monster.ghast.ability.carrionStench.name",
+    xpAbility: "specialAttack",
     role: "disable",
     keywords: ["area"],
     description: "monster.ghast.ability.carrionStench.description",
@@ -138,7 +139,7 @@ export function ghast(entry: CreatureEntry<Creature>): Creature {
       charisma: 6,
       ac: 4,
       apr: 3,
-      xpv: 650,
+      xpv2e: 650,
       alignment: "CHAOTIC_EVIL",
       morale: 14,
       general: "UNDEAD",
@@ -183,14 +184,13 @@ export function ghast(entry: CreatureEntry<Creature>): Creature {
 
 function greaterGhastVariant(base: Creature): Variant {
   return base.variant("Greater Ghast", {
-    data: { level1: 8, strength: 18, exceptionalStrength: 100, xpv: 975 },
+    data: { level1: 8, strength: 18, exceptionalStrength: 100 },
     files: ["CD41COR", "BDJUNIA2", "GRAEL", "GRON", "GMAYOR", "THESHAL", "GHASTGSU", "WICULT1"],
     adjust: [
       {
         files: ["GRAEL"],
         data: {
           level1: 15,
-          xpv: 5000,
           ac: -4,
         },
       },
@@ -211,7 +211,7 @@ function lacedonVariant(base: Creature): Variant {
 
 function greaterLacedonVariant(lacedon: Variant): Variant {
   return lacedon.variant("Greater Lacedon", {
-    data: { level1: 9, strength: 19, xpv: 1800 },
+    data: { level1: 9, strength: 19 },
     files: ["AC#DT01L", "LACEDO02"],
   });
 }

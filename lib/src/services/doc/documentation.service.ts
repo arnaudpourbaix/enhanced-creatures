@@ -1,6 +1,6 @@
 import { AT_WILL } from "../../../config/common";
 import * as fs from "fs";
-import { ENTRY_NAMES, EntryEnum } from "../../../creatures/entry";
+import { ENTRY_GROUPS, ENTRY_NAMES, EntryEnum } from "../../../creatures/entry";
 import { TranslationKey } from "../../../translations/i18n";
 import { TYPE_TRAITS } from "../../../config/creature-types";
 import { SPELLBOOK_MODS } from "../../../config/mods";
@@ -29,9 +29,13 @@ import translationService from "../translation.service";
 import spellComboService, { KIND_NAMES } from "../spell-combo.service";
 import utils from "../utils/utils.service";
 import { toCode } from "../utils/misc.func";
-import adjustmentService, { EffectiveAdjustment } from "./adjustment.service";
+import adjustmentService, { documentedKit, EffectiveAdjustment } from "./adjustment.service";
 import { AbilityPart, CardOmissions, CardPart, CardParts, WeaponPart } from "./card-parts";
-import { ContingencyTarget, ContingencyTrigger, SpellCombo } from "../../model/spell-item/spell-combo";
+import {
+  ContingencyTarget,
+  ContingencyTrigger,
+  SpellCombo,
+} from "../../model/spell-item/spell-combo";
 import { SpellbookModName } from "../../../config/spells/spellbook-mod-name";
 import { readModVersion, stampVersion } from "./doc-version";
 import { getCommonKeys } from "./entry-common";
@@ -115,6 +119,19 @@ const SPELL_LEVEL_PATTERN = /^(?:SPWI|SPPR)(\d)/;
 
 // Stat labels shared by the creature card, the panel's base card and the adjustment cards.
 const ARMOR_CLASS_LABEL = "Armor Class";
+/**
+ * Equipped items with the off-hand (SHIELD slot) after the main hand, otherwise in equipped order:
+ * a createFrom copy keeps its source's items first (the baby wyvern's jaws, off-hand) before its
+ * own main weapon (its stinger), and the Attacks section always lists the main weapon first.
+ */
+function mainHandFirst<T>(items: T[], equippedOf: (item: T) => EquippedItem): T[] {
+  const offHand = (item: T): boolean => {
+    const slot = equippedOf(item).slot;
+    return Array.isArray(slot) ? slot.length === 1 && slot[0] === "SHIELD" : slot === "SHIELD";
+  };
+  return [...items.filter((i) => !offHand(i)), ...items.filter(offHand)];
+}
+
 const APR_LABEL = "Attacks per Round";
 
 // THAC0 as stored on the CRE, followed by the melee THAC0 once the engine adds the strength
@@ -192,8 +209,8 @@ class DocumentationService {
   }
 
   // Groups the collected creatures into monster entries (a creature without entry is its own),
-  // sorted A-Z by name with members in declaration order, and renders the creature column, the
-  // sidebar menu and the type filter bar. An entry left with one valid member renders as a plain
+  // sorted A-Z by name (or by ENTRY_GROUPS sub-category) with members in declaration order, and
+  // renders the creature column, the sidebar menu and the type filter bar. An entry left with one valid member renders as a plain
   // card named after that creature.
   private getEntryName(entry: EntryEnum): TranslationKey {
     const name = ENTRY_NAMES[entry];
@@ -215,17 +232,58 @@ class DocumentationService {
         members.length > 1 && members[0].entry !== undefined
           ? translationService.from(this.getEntryName(members[0].entry))
           : translationService.from(members[0].name),
+      group: this.getEntryGroup(members[0].entry),
     }));
-    entries.sort((a, b) => a.name.localeCompare(b.name, "en"));
+    // A group left with a single entry is no sub-category: that entry stays a plain link.
+    const groupSizes = new Map<string, number>();
+    for (const { group } of entries) {
+      if (group) groupSizes.set(group, (groupSizes.get(group) ?? 0) + 1);
+    }
+    for (const entry of entries) {
+      if (entry.group && (groupSizes.get(entry.group) ?? 0) < 2) entry.group = undefined;
+    }
+    // A group sorts by its own name, its entries A-Z under it with the one named after the
+    // group first ("Wolf" before "Dire Wolf"); the cards follow the sidebar order.
+    const sortKey = (e: { name: string; group?: string }) =>
+      e.group ? [e.group, e.name === e.group ? "" : e.name] : [e.name, ""];
+    entries.sort((a, b) => {
+      const [ka, kb] = [sortKey(a), sortKey(b)];
+      return ka[0].localeCompare(kb[0], "en") || ka[1].localeCompare(kb[1], "en");
+    });
     const typeCounts = new Map<ImmunityName, number>();
-    for (const { members, name } of entries) {
+    let groupItems: string[] = [];
+    entries.forEach(({ members, name, group }, index) => {
       const types = members.map((m) => creatureTypeService.getCreatureTypes(m));
       for (const t of types.flat()) typeCounts.set(t, (typeCounts.get(t) ?? 0) + 1);
       if (members.length === 1) this.renderSingleEntry(members[0], types[0]);
       else this.renderMultiEntry(name, members, types);
-      this.sidebar.push(this.getEntryMenu(name, members, types));
-    }
+      const item = this.getEntryMenu(name, members, types);
+      if (!group) {
+        this.sidebar.push(item);
+        return;
+      }
+      groupItems.push(item);
+      if (entries[index + 1]?.group !== group) {
+        this.sidebar.push(this.getGroupMenu(group, groupItems));
+        groupItems = [];
+      }
+    });
     this.typeFilter = this.getTypeFilter(typeCounts);
+  }
+
+  private getEntryGroup(entry: EntryEnum | undefined): string | undefined {
+    const key = entry !== undefined ? ENTRY_GROUPS[entry] : undefined;
+    return key ? translationService.from(key) : undefined;
+  }
+
+  // A collapsible sidebar sub-category; docs/monsters.js hides it when the filters leave none of
+  // its links, and opens it while a filter is on.
+  private getGroupMenu(name: string, items: string[]): string {
+    return (
+      `<li class="sidebar-group"><details><summary>${name}` +
+      `<span class="group-count">${items.length}</span></summary>` +
+      `<ul>${items.join("")}</ul></details></li>`
+    );
   }
 
   private getTypeTags(types: ImmunityName[]): string {
@@ -452,7 +510,7 @@ class DocumentationService {
     // XP Value is omitted entirely when it's 0 (or unset) - a detected summon is folded in with
     // xpv 0 and showing "XP Value 0" carries no documentation value.
     if (d.xpv) parts.push(stat("XP Value", d.xpv));
-    if (d.kit) parts.push(stat("Kit", this.formatEnumLabel(d.kit)));
+    if (documentedKit(d.kit)) parts.push(stat("Kit", this.formatEnumLabel(d.kit)));
     const special = this.getSpecialText(creature);
     if (special) parts.push(stat("Special", special, "stat stat-half"));
     return parts;
@@ -508,7 +566,7 @@ class DocumentationService {
     // main hand and how many of the attacks it actually got.
     const dualWielding = creature.attack.dualWielding;
     const mainHandAttacks = this.getEffectiveApr(creature) - (dualWielding ? 1 : 0);
-    for (const equippedItem of creature.data.items.equipped) {
+    for (const equippedItem of mainHandFirst(creature.data.items.equipped, (e) => e)) {
       const weapon = itemService.isEquippedWeapon(equippedItem)
         ? State.items.find((i) => i.file === equippedItem.file)
         : undefined;
@@ -982,7 +1040,7 @@ class DocumentationService {
       cell("Alignment", this.formatEnumLabel(d.alignment)) +
       cell("Size", d.size.value) +
       (d.xpv ? cell("XP Value", d.xpv) : "") +
-      (d.kit ? cell("Kit", this.formatEnumLabel(d.kit)) : "")
+      (documentedKit(d.kit) ? cell("Kit", this.formatEnumLabel(d.kit)) : "")
     );
   }
 
@@ -1181,7 +1239,7 @@ class DocumentationService {
     const dualWielding = creature.attack.dualWielding;
     const mainHandAttacks = effective.apr.value - (dualWielding ? 1 : 0);
     const docWeapons: { item: EquippedItem; weapon: Item; changed: boolean }[] = [];
-    for (const { item, changed } of effective.equipped) {
+    for (const { item, changed } of mainHandFirst(effective.equipped, (e) => e.item)) {
       const weapon = itemService.isEquippedWeapon(item)
         ? State.items.find((i) => i.file === item.file)
         : undefined;
@@ -1267,6 +1325,12 @@ class DocumentationService {
   }
 
   // Diff view: only abilities whose memorized count this adjustment changed.
+  /** A variant's own version of a power the base card already shows (see BaseSpell.specializes) */
+  private specializesBaseSpell(creature: Creature, file: string): boolean {
+    const base = State.spells.find((s) => s.file === file)?.specializes;
+    return !!base && creature.data.spells.memorized.some((m) => m.file === base);
+  }
+
   private getAdjustmentSpells(
     creature: Creature,
     effective: EffectiveAdjustment,
@@ -1276,7 +1340,7 @@ class DocumentationService {
     const entries: { ability?: CreatureAbility; html: string }[] = [];
     this.getResourceAbilities(creature).forEach((ability, index) => {
       const entry = effective.memorized.find((m) => m.spell.file === ability.resource);
-      if (!entry?.changed) return;
+      if (!entry?.changed || this.specializesBaseSpell(creature, entry.spell.file)) return;
       const html = this.getCreatureSpell(
         ability,
         memorizedList,
@@ -1705,7 +1769,9 @@ class DocumentationService {
     const infiniteUse = ability.infiniteUse ? 1 : undefined;
     if (spell && spell.doc && memorized) {
       const rounds = spell.options?.renew ?? infiniteUse;
-      const quantity = this.getSpellQuantity(memorized.memorizedCount, rounds);
+      const quantity = spell.docUsage
+        ? translationService.from(spell.docUsage)
+        : this.getSpellQuantity(memorized.memorizedCount, rounds);
       const name = translationService.from(spell.name);
       const description =
         spell.doc !== "name" ? translationService.fromOptional(spell.description) : "";
@@ -1779,7 +1845,19 @@ class DocumentationService {
     if (memorizedCount === AT_WILL) return "at will";
     if (!renew) return `${memorizedCount}/day`;
     if (renew <= 1) return "at will";
-    return `every ${renew} rounds`;
+    return `every ${this.getRenewPeriod(renew)}`;
+  }
+
+  // A renew period in rounds, shown in turns (1 turn = 10 rounds) when it is a whole number of
+  // turns or long enough (50+ rounds) that rounding to the nearest turn reads better than an exact
+  // round count; fractional periods are rounded (166.67 rounds -> 17 turns).
+  private getRenewPeriod(renew: number): string {
+    const rounds = Math.round(renew);
+    if (rounds >= 50 || rounds % 10 === 0) {
+      const turns = Math.round(rounds / 10);
+      return turns === 1 ? "turn" : `${turns} turns`;
+    }
+    return `${rounds} rounds`;
   }
 
   private replace(template: { text: string }, key: string, value: string | number | undefined) {

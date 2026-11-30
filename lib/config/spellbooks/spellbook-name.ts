@@ -1,2 +1,1 @@
-export type SpellBookName =
-  "EvilUndeadCleric" | "EvilUndeadMage" | "EvilUndeadMageNoFF" | "VampireNecromancerSpellbook";
+export type SpellBookName = "UndeadCleric" | "UndeadNecromancer" | "VampireNecromancerSpellbook";

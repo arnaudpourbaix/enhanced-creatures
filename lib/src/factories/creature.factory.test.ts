@@ -111,6 +111,47 @@ describe("setAdjustments", () => {
     expect(creature.adjustments[0].game).toBe("bg2");
     expect(creature.adjustments[0].files).toEqual(["TEST_ADJ"]);
   });
+
+  it("carries declared xpAbilities, which no CREATURE_DATA_FIELDS entry covers", () => {
+    const creature = fakeCreature();
+    const adjustment = {
+      files: ["test_adj"],
+      data: { xpAbilities: ["flies"] },
+    } as unknown as PartialCreatureAdjustment;
+    creatureFactory.setAdjustments(creature, [adjustment]);
+    expect(creature.adjustments[0].data.xpAbilities).toEqual(["flies"]);
+  });
+
+  it("carries xpv2e, which no CREATURE_DATA_FIELDS entry covers", () => {
+    expect(creatureFactory.getData(undefined, { xpv2e: 975 }, false).xpv2e).toBe(975);
+  });
+
+  it("carries strength2e, which no CREATURE_DATA_FIELDS entry covers", () => {
+    const creature = fakeCreature();
+    const strength2e = { strength: 18, exceptionalStrength: 100, hit: 1, source: "MM" };
+    const adjustment = {
+      files: ["test_adj"],
+      data: { strength2e },
+    } as unknown as PartialCreatureAdjustment;
+    creatureFactory.setAdjustments(creature, [adjustment]);
+    expect(creature.adjustments[0].data.strength2e).toEqual(strength2e);
+  });
+});
+
+describe("getData", () => {
+  it("gives move silently the hide in shadows value", () => {
+    expect(creatureFactory.getData(undefined, { hideShadow: 90 }, false).moveSilent).toBe(90);
+    expect(creatureFactory.getData(undefined, { hideShadow: 90 }, true).moveSilent).toBe(90);
+  });
+
+  it("keeps an explicit move silently", () => {
+    const data = creatureFactory.getData(undefined, { hideShadow: 90, moveSilent: 40 }, false);
+    expect(data.moveSilent).toBe(40);
+  });
+
+  it("leaves move silently alone without hide in shadows", () => {
+    expect(creatureFactory.getData(undefined, { level1: 3 }, false).moveSilent).toBeUndefined();
+  });
 });
 
 describe("setBehavior", () => {

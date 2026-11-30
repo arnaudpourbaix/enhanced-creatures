@@ -26,6 +26,7 @@ class MagicGolem extends Golem {
         stringRef: "monster.golem.weapon.magicalBlast",
         icon: MonsterItemIconEnum.FireElemental,
         equippedSlot: ["WEAPON1"],
+        natural: true,
         header: {
           range: 50,
           diceThrown: 0,
@@ -135,7 +136,7 @@ class MagicGolemEntry extends CreatureEntry<MagicGolem> {
         charisma: 1,
         ac: -2,
         apr: 1,
-        xpv: 8000,
+        xpv2e: 8000,
         alignment: "NEUTRAL",
         morale: 20,
         general: "GIANTHUMANOID",

@@ -51,7 +51,7 @@ class CarrionCrawlerEntry extends CreatureEntry<Crawler> {
         class: "CARRIONCRAWLER",
         gender: "NIETHER",
         size: { value: "Large", tall: false, long: true },
-        xpv: 420,
+        xpv2e: 420,
         movement: 12,
         items: {
           remove: ["CARRIO1", "BDCCRAW1"],
@@ -66,6 +66,7 @@ class CarrionCrawlerEntry extends CreatureEntry<Crawler> {
         stringRef: "monster.carrionCrawler.weapon",
         icon: MonsterItemIconEnum.Jelly,
         equippedSlot: ["WEAPON1"],
+        natural: true,
         header: {
           type: ItemAbilityTypeEnum.Melee,
           diceThrown: 1,
@@ -84,7 +85,7 @@ class CarrionCrawlerEntry extends CreatureEntry<Crawler> {
       targetPriorities: [{ status: ["Able"] }],
     });
     carrionCrawler.setAdjustments([
-      { files: ["CRYPTCRA"], data: { level1: 9, xpv: 650 } },
+      { files: ["CRYPTCRA"], data: { level1: 9 } },
       { files: ["BDCRAWMU"], data: { level1: 7 } },
       { files: ["CARRIOSU"], data: { level1: 5 } },
     ]);

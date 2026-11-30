@@ -9,14 +9,15 @@ interface GrabSharedConfig {
    */
   probability: number;
 
+  /**
+   * The victim's save: on the hit unless `trigger` is "probability" (a success avoids the grab),
+   * and every round with `escape` "save" (a success frees it)
+   */
   saveType: SaveTypeEnum;
   saveBonus: number;
-
-  /**
-   * Grab duration in rounds
-   */
-  rounds: number;
 }
+
+export type GripDamage = Omit<DamageEffect, "opcode">;
 
 export interface GrabGlobalConfig extends GrabSharedConfig {
   grabbedState: string;
@@ -24,7 +25,6 @@ export interface GrabGlobalConfig extends GrabSharedConfig {
   grabStringRef: TranslationKey;
   grabbedStringRef: TranslationKey;
   startSound: string;
-  endSound: string;
   visualEffect: string;
 }
 
@@ -43,9 +43,49 @@ export interface CreatureGrabConfig extends Partial<GrabSharedConfig> {
   trigger?: "probability" | "save" | "both";
 
   /**
-   * Damage per round
+   * How the victim breaks free (default "none"):
+   * - "save": a save every round, a success frees it
+   * - "strength": a Strength check every round, d20 at or under its Strength frees it
+   * - "none": never, the grip ends only when the grabber dies or kills it
    */
-  damagePerRound?: Omit<DamageEffect, "opcode">;
+  escape?: "save" | "strength" | "none";
+
+  /**
+   * Damage per round dealt by the grip itself (one entry per damage type), every round the
+   * victim stays held (fails its save or Strength check, if it escapes by one): the grabber then makes no attack while it holds (its attacks per
+   * round are set to 0). The check deals it, so a grab held at once on a hit (`trigger`
+   * "probability") deals it from the next round only: the hit deals the weapon's own damage.
+   */
+  damagePerRound?: GripDamage | GripDamage[];
+
+  /**
+   * The grabber's Strength damage bonus adds to the grip's first damage, like a weapon with
+   * the AddStrengthBonus flag
+   */
+  addStrengthBonus?: boolean;
+
+  /**
+   * The grip takes one hand only: the grabber keeps its attacks while the grip deals its damage
+   * (a huge ettin revenant grips with one hand and strikes with the club in the other)
+   */
+  freeHand?: boolean;
+
+  /**
+   * The grip steals life: the grabber heals as much as each round's grip damage (vampiric wolf)
+   */
+  lifeDrain?: boolean;
+
+  /**
+   * The grip holds the victim's weapon arm: it can not attack (its attacks per round are set to
+   * 0) nor cast a wizard or priest spell (no gesture) while held. Innate abilities stay
+   */
+  victimNoAttack?: boolean;
+
+  /**
+   * The grab seizes a limb (an arm, a leg), not the whole body: it reaches a victim one size
+   * bigger than the grabber. Otherwise only a victim its own size or smaller.
+   */
+  limb?: boolean;
 }
 
 /**
@@ -68,12 +108,10 @@ export const GRAB_DEFAULT_CONFIG: GrabGlobalConfig = {
   probability: 100,
   grabbedState: SPELL_STATES.grabbed,
   grabbingState: SPELL_STATES.grabbing,
-  rounds: 2,
   saveType: SaveTypeEnum.ParalyzePoisonDeath,
   saveBonus: 99, // will be calculated
   grabStringRef: "spell.grab.grab",
   grabbedStringRef: "spell.grab.grabbed",
   startSound: "CRE_P01",
-  endSound: "EFF_M22A",
   visualEffect: "rr#cnstr",
 };

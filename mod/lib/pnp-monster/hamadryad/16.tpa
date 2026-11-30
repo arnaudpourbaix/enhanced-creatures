@@ -7,18 +7,18 @@ COMPILE ~%MOD_FOLDER%/lib/pnp-monster/hamadryad/jabm1601.baf~
 // Hamadryad traits
 CREATE ITM "jaim1600"
 	WRITE_LONG 0x64 0x72
-	WRITE_LONG 0x8 RESOLVE_STR_REF(@11200)
-	WRITE_LONG 0xc RESOLVE_STR_REF(@11200)
+	WRITE_LONG 0x8 RESOLVE_STR_REF(@11265)
+	WRITE_LONG 0xc RESOLVE_STR_REF(@11265)
 	WRITE_SHORT 0x1c 10
 	WRITE_ASCII 0x3a ~IRING15~ #8
-	WRITE_LONG 0x50 RESOLVE_STR_REF(@11201)
+	WRITE_LONG 0x50 RESOLVE_STR_REF(@11266)
 COPY_EXISTING ~jaim1600.itm~ ~override~
 	LPF ADD_ITEM_EQEFFECT INT_VAR opcode=166 target=1 global=1 parameter1=75 parameter2=1 timing=2 probability1=100 END
 	LPF entangle_immunity END
 
 COPY ~%MOD_FOLDER%/lib/pnp-monster/hamadryad/assets/jacm1600.cre~ ~override/jacm1600.cre~
-	WRITE_LONG 0x8 RESOLVE_STR_REF(@10186)
-	WRITE_LONG 0xc RESOLVE_STR_REF(@10186)
+	WRITE_LONG 0x8 RESOLVE_STR_REF(@10184)
+	WRITE_LONG 0xc RESOLVE_STR_REF(@10184)
 DEFINE_ACTION_FUNCTION jam16_patch
 STR_VAR file = ~~
 BEGIN
@@ -44,7 +44,7 @@ BEGIN
 			SET_BG2_PROFICIENCY ~PROFICIENCYDAGGER~ 2
 			LPF patchCreature
 				INT_VAR
-					xpv=1400
+					xpv=2500
 					hp=24
 					ac=10
 					thac0=17
@@ -78,7 +78,7 @@ BEGIN
 			PATCH_DEFINE_ARRAY skipFiles BEGIN JACM1600 HAMASU END
 			CLEAR_ARRAY forceFiles
 			PATCH_DEFINE_ARRAY forceFiles BEGIN jacm1600 END
-			LPF patchCreatureScript INT_VAR logging=0 STR_VAR removeScripts skipFiles forceFiles removeScriptsRegexp="^DW#GP.+\|DW#MG.+\|DW1.+\|DW2.+\|DW3.+$" script=jabm1600 END
+			LPF patchCreatureScript INT_VAR logging=0 STR_VAR removeScripts skipFiles forceFiles removeScriptsRegexp="^DW#GP.+\|DW#MG.+\|DW#PR.+\|DW1.+\|DW2.+\|DW3.+$" script=jabm1600 END
 			// Assigning jabm1601
 			CLEAR_ARRAY skipFiles
 			CLEAR_ARRAY removeScripts
@@ -87,7 +87,7 @@ BEGIN
 			PATCH_DEFINE_ARRAY files BEGIN JACM1600 HAMASU END
 			CLEAR_ARRAY forceFiles
 			PATCH_DEFINE_ARRAY forceFiles BEGIN jacm1600 END
-			LPF patchCreatureScript INT_VAR logging=0 STR_VAR files removeScripts forceFiles removeScriptsRegexp="^DW#GP.+\|DW#MG.+\|DW1.+\|DW2.+\|DW3.+$" script=jabm1601 END
+			LPF patchCreatureScript INT_VAR logging=0 STR_VAR files removeScripts forceFiles removeScriptsRegexp="^DW#GP.+\|DW#MG.+\|DW#PR.+\|DW1.+\|DW2.+\|DW3.+$" script=jabm1601 END
 			PATCH_IF ("%SOURCE_RES%" STRING_EQUAL_CASE ~JACM1600~) BEGIN 
 				WRITE_LONG 0x14 0 // xpv
 			END
@@ -103,7 +103,6 @@ BEGIN
 				WRITE_BYTE 0x234 8 // level1
 			END
 			PATCH_IF ("%SOURCE_RES%" STRING_EQUAL_CASE ~WQXHAMA~) BEGIN 
-				WRITE_LONG 0x14 3650 // xpv
 				WRITE_SHORT 0x24 72 // hp
 				WRITE_SHORT 0x26 72 // hp
 				WRITE_SHORT 0x46 "-2" // ac
@@ -132,6 +131,24 @@ BEGIN
 			END
 			PATCH_IF ("%SOURCE_RES%" STRING_EQUAL_CASE ~HAMASU~) BEGIN 
 				WRITE_LONG 0x14 0 // xpv
+			END
+			PATCH_IF ("%SOURCE_RES%" STRING_EQUAL_CASE ~WQXHAMA~) BEGIN 
+				WRITE_LONG 0x14 11000 // xpv
+			END
+			PATCH_IF ("%SOURCE_RES%" STRING_EQUAL_CASE ~VAELASA~) BEGIN 
+				WRITE_LONG 0x14 8000 // xpv
+			END
+			PATCH_IF ("%SOURCE_RES%" STRING_EQUAL_CASE ~BDHAMADR~) BEGIN 
+				WRITE_LONG 0x14 2500 // xpv
+			END
+			PATCH_IF ("%SOURCE_RES%" STRING_EQUAL_CASE ~DRYADHA~) BEGIN 
+				WRITE_LONG 0x14 2500 // xpv
+			END
+			PATCH_IF ("%SOURCE_RES%" STRING_EQUAL_CASE ~WIDRYAD1~) BEGIN 
+				WRITE_LONG 0x14 6000 // xpv
+			END
+			PATCH_IF ("%SOURCE_RES%" STRING_EQUAL_CASE ~WIDRYAD2~) BEGIN 
+				WRITE_LONG 0x14 6000 // xpv
 			END
 		BUT_ONLY_IF_IT_CHANGES
 	END

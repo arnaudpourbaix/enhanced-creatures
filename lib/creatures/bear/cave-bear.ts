@@ -37,7 +37,7 @@ class CaveBearEntry extends CreatureEntry<Bear> {
         charisma: 7,
         ac: 6,
         apr: 3,
-        xpv: 650,
+        xpv2e: 650,
         alignment: "NEUTRAL",
         morale: 9,
         general: "ANIMAL",
@@ -61,8 +61,8 @@ class CaveBearEntry extends CreatureEntry<Bear> {
       walk: true,
     });
     cave.setAdjustments([
-      { files: ["BD328OSO"], data: { level1: 8, xpv: 900 } },
-      { files: ["BDBEARCA"], data: { level1: 9, xpv: 975 } },
+      { files: ["BD328OSO"], data: { level1: 8 } },
+      { files: ["BDBEARCA"], data: { level1: 9 } },
       { files: ["OHDANIM1"], data: { script: { location: "None" } } },
     ]);
     return cave;
