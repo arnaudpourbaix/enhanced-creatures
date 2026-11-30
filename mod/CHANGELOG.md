@@ -6,6 +6,68 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Doc: show long spell renew periods in turns
+- HP: drop the constitution hit point house rule
+- Spells: combo groups, random combo pick, spellbook level check
+- Dashboard: experience tab
+- XP: a power level or a tag on every created spell
+- Strength: 2e strengths recorded next to the 3e/5e ones, `strengthEdition` setting (3e+ by default)
+- XP: `experience2e` setting, base creatures play their 2e book XP instead of the formula (off by default)
+- Dashboard: XP proposals with the threat comparison and both strength editions, legend of the experience statuses
+- XP: round damage tiers and refined DMG rows
+- Spells: spell schools, specialist spellbooks and thematic combos
+- Docs: sidebar sub-categories for entries sharing a base name
+- Grab: a save every round, release on the grabber's death
+- Ankheg: its bite seizes the victim, crushed and dissolved by acid every round it stays held; the grip's damage comes with each round's failed save
+- Revenant: Revenant and the SotSC ettin revenant
+- Copy: --install runs WeiDU for component 999, --start launches the game
+- Grab: vampiric wolf trips and grasps, Strength check escape, generic trip
+- Revenant: a strangled victim can't attack nor cast
+- Docs: Cat sidebar group replaces Lion
+- Shadow-fiend: Shadow Fiend, PnP cat +1s, Strength tab on the dashboard
+- Shadow-fiend: Shadow Creature boss variant, demishadow summons
+- Undead: giant skeleton, wraith and zombie file reviews; edited scripts count as handled
+- Shade: Blackhearts shades, quasi-real images, currentHpPercent
+- Shadow-fiend: quasi-real demishadow fiends; shade images as a base power
+- Copy: uninstall command for component 999
+- Shade: quasi-real damage by belief; shadow images open the fight
+- Map more undead to their PnP templates
+- Shade kin, Saarixal variant, more undead mappings, ISNF spectre
+- Shadowed Soul keeps its SoD powers, ISNF Selene's Voice, zombie items
+- Toggle unvalidated-creature and trait-override warnings, summary line in terminal
+- Lady of the Bones as a ghost sirine, Ixjan as a ghoul lord
+- Devil Shades as elite shadow fiends, Alabaster Sands' ghost
+
+### Changed
+
+- Skeleton: mage and cleric variants move to their own entries
+- XP: experience of adjusted creatures now follows the AD&D 2e DMG rule (Hit Dice + special abilities), even when that gives less XP than the original game; a few story bosses (Bodhi in her lair) keep their original XP
+- 2e strengths found, and the design to keep them next to the 3e/5e ones
+- XP: the threat system is a comparison only
+- Skeleton: Skeleton Archer, Mage and Cleric names
+- Plan: vampiric wolf grab rework
+- Shade: drop class-level TODOs (level 10 is the caster level)
+- Use factory for magic resistance
+
+### Fixed
+
+- Doc: Attacks list the main hand before the off-hand
+- Doc: attacks go to Common to all only as a whole set
+- Ooze: puddings and mustard jelly split again
+- Docs: creature search finds monsters with adjustments
+- Doc: hide the engine's TRUECLASS kit
+- Vampire: the abomination extends the Ravenloft age table
+- Treants
+- Copy monster issue with spaces
+- Shadow-fiend: hiding works, magic jar backfire is a 1-round "Stunned!" pause
+- Spell combo warnings, combos keep their spells' allies check
+- Sound Burst falls back to Agannazar's Scorcher, not Deafness
+- No "has no name" warning for a union spell protection's rows
+- No "isn't memorized" warning for abilities without memorizedSpellCheck
+- Apply variant/adjustment script edits, re-equipped items aren't drift
+
 ## [0.5.0] - 2026-11-04
 
 ### Added
@@ -42,34 +104,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - AI: spell entries are placed by score, with their own configuration
 - AI: a cleric's priorities: Hold Person, party buffs, Command last
 - AI: auras first, split heals, worth levels, no duplicate abilities
-- Doc: show long spell renew periods in turns
-- HP: drop the constitution hit point house rule
-- Spells: combo groups, random combo pick, spellbook level check
-- Dashboard: experience tab
-- XP: a power level or a tag on every created spell
-- XP: round damage tiers and refined DMG rows
-- Spells: spell schools, specialist spellbooks and thematic combos
-- Docs: sidebar sub-categories for entries sharing a base name
-- Grab: a save every round, release on the grabber's death
-- Ankheg: its bite seizes the victim, crushed and dissolved by acid every round it stays held; the grip's damage comes with each round's failed save
-- Revenant: Revenant and the SotSC ettin revenant
-- Copy: --install runs WeiDU for component 999, --start launches the game
-- Grab: vampiric wolf trips and grasps, Strength check escape, generic trip
-- Revenant: a strangled victim can't attack nor cast
-- Docs: Cat sidebar group replaces Lion
-- Shadow-fiend: Shadow Fiend, PnP cat +1s, Strength tab on the dashboard
-- Shadow-fiend: Shadow Creature boss variant, demishadow summons
-- Undead: giant skeleton, wraith and zombie file reviews; edited scripts count as handled
-- Shade: Blackhearts shades, quasi-real images, currentHpPercent
-- Shadow-fiend: quasi-real demishadow fiends; shade images as a base power
-- Copy: uninstall command for component 999
-- Shade: quasi-real damage by belief; shadow images open the fight
-- Map more undead to their PnP templates
-- Shade kin, Saarixal variant, more undead mappings, ISNF spectre
-- Shadowed Soul keeps its SoD powers, ISNF Selene's Voice, zombie items
-- Toggle unvalidated-creature and trait-override warnings, summary line in terminal
-- Lady of the Bones as a ghost sirine, Ixjan as a ghoul lord
-- Devil Shades as elite shadow fiends, Alabaster Sands' ghost
 
 ### Changed
 
@@ -102,14 +136,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Creatures: every spell placed by score
 - Vampire: one necromancer variant helper; DX#DALID at level 16
 - Vampire: Bodhi is a variant of the abomination age
-- Skeleton: mage and cleric variants move to their own entries
-- XP: experience of adjusted creatures now follows the AD&D 2e DMG rule (Hit Dice + special abilities), even when that gives less XP than the original game; a few story bosses (Bodhi in her lair) keep their original XP
-- 2e strengths found, and the design to keep them next to the 3e/5e ones
-- XP: the threat system is a comparison only
-- Skeleton: Skeleton Archer, Mage and Cleric names
-- Plan: vampiric wolf grab rework
-- Shade: drop class-level TODOs (level 10 is the caster level)
-- Use factory for magic resistance
 
 ### Fixed
 
@@ -120,19 +146,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Scripts: keep abilities for spells granted in game; location slots per script
 - Fey: Speak with Plants is reactive, cast once entangled
 - Vampire patriarch
-- Doc: Attacks list the main hand before the off-hand
-- Ooze: puddings and mustard jelly split again
-- Docs: creature search finds monsters with adjustments
-- Doc: hide the engine's TRUECLASS kit
-- Vampire: the abomination extends the Ravenloft age table
-- Treants
-- Copy monster issue with spaces
-- Shadow-fiend: hiding works, magic jar backfire is a 1-round "Stunned!" pause
-- Spell combo warnings, combos keep their spells' allies check
-- Sound Burst falls back to Agannazar's Scorcher, not Deafness
-- No "has no name" warning for a union spell protection's rows
-- No "isn't memorized" warning for abilities without memorizedSpellCheck
-- Apply variant/adjustment script edits, re-equipped items aren't drift
 
 ## [0.4.0] - 2026-10-09
 
